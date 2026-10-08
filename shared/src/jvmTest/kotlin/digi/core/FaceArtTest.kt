@@ -65,4 +65,22 @@ class FaceArtTest {
         val gif = LcdGif.encode(FaceArt.idleLoop(data, 56), cell = 10)
         assertTrue(gif.size < 64_000, "GIF ${gif.size} bytes")
     }
+
+    @Test
+    fun sleepAndDarkLooks() {
+        val sleep = FaceArt.loop(data, 56, FaceArt.Look.SLEEP)
+        assertEquals(2, sleep.size, "two sleeping images")
+        assertEquals(listOf(2000, 2000), sleep.map { it.durationMs })
+        val sleepDark = FaceArt.loop(data, 56, FaceArt.Look.SLEEP_DARK)
+        assertEquals(2, sleepDark.size)
+        assertEquals(LcdFrame.of(data.system("sleeping1"), 0), sleepDark[0].lcd.let { LcdFrame(it.rows) })
+        val dark = FaceArt.loop(data, 56, FaceArt.Look.DARK)
+        assertEquals(1, dark.size, "light off is a still image")
+        assertEquals(FaceArt.idleLoop(data, 56), FaceArt.loop(data, 56, FaceArt.Look.AWAKE))
+        val pet = Pet(number = 56, lightOn = false, asleep = true)
+        assertEquals(FaceArt.Look.SLEEP_DARK, FaceArt.Look.of(pet))
+        assertEquals(FaceArt.Look.DARK, FaceArt.Look.of(pet.copy(asleep = false)))
+        assertEquals(FaceArt.Look.SLEEP, FaceArt.Look.of(pet.copy(lightOn = true)))
+        assertEquals(FaceArt.Look.AWAKE, FaceArt.Look.of(pet.copy(lightOn = true, asleep = false)))
+    }
 }

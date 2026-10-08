@@ -1,11 +1,15 @@
 package digi.wear.face
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.wear.watchfacepush.WatchFacePushManagerFactory
 import com.google.android.wearable.watchface.validator.client.DwfValidatorFactory
+import digi.core.FaceArt
 import digi.core.GameData
+import digi.core.Pet
+import digi.wear.LcdTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -15,16 +19,19 @@ import java.io.File
 /**
   * Replaces the watch face with the current Digimon (Watch Face Push, Wear OS 6+).
  *
+  * What it shows is a [FaceKey]: species + look (awake / asleep / light off, so it follows bedtime and the light switch) + LCD theme.
+  * Synced from the app while it runs and from the status complication every few minutes when it doesn't (pets fall asleep and
+  * wake on their own).
+  *
   * Lightweight:
-  * - Called only when the species changes (hatch, evolution, switch, death). Does nothing for the same species
-  * - Built APKs and validation tokens are cached per species (faces/<species>.apk + .token) -> the same species is never rebuilt or revalidated
-  *   (the same APK needs no revalidation; tokens do not expire)
+  * - Does nothing when the key is unchanged
+  * - Built APKs and validation tokens are cached per key (faces/<key>.apk + .token) -> never rebuilt or revalidated
+  *   (the same APK needs no revalidation; tokens do not expire). [prebuild] fills the cache ahead of time so later swaps are quick
   * - Activation (setWatchFaceAsActive) is rate-limited, so only once on first install
  */
 class FacePush(private val context: Context, private val data: GameData) {
     private val dir = File(context.filesDir, "faces").apply { mkdirs() }
     private val prefs = context.getSharedPreferences("face_push", Context.MODE_PRIVATE)
-    private val lock = Mutex()
 
     val supported: Boolean get() = WatchFacePushManagerFactory.isSupported()
 
@@ -32,27 +39,24 @@ class FacePush(private val context: Context, private val data: GameData) {
     private val template: ByteArray by lazy { context.assets.open(TEMPLATE).use { it.readBytes() } }
     private val templateStamp: String by lazy { java.util.zip.CRC32().apply { update(template) }.value.toString(16) + ":" + template.size }
 
-    /** Species currently on the watch face (-1 if none). -1 if the template changed -> rebuilt even for the same species */
-    val pushedSpecies: Int
+    /** Key currently on the watch face (null if none). null if the template changed -> rebuilt even for the same key */
+    val pushed: String?
         get() {
-            if (prefs.getString(KEY_TEMPLATE, null) != templateStamp) return -1
-            return prefs.getInt(KEY_SPECIES, -1)
+            if (prefs.getString(KEY_TEMPLATE, null) != templateStamp) return null
+            return prefs.getString(KEY_FACE, null)
         }
 
     /**
-      * Sets the watch face to species [number]. Returns immediately if already that species.
+      * Sets the watch face to [key]. Returns immediately if already showing it.
       * @return failure reason (null on success)
      */
-    suspend fun sync(number: Int): String? = lock.withLock {
+    suspend fun sync(key: FaceKey): String? = lock.withLock {
         if (!supported) return "Watch Face Push not supported (needs Wear OS 6+)"
-        if (number == pushedSpecies) return null
+        if (key.id == pushed) return null
         withContext(Dispatchers.IO) {
-            if (prefs.getString(KEY_TEMPLATE, null) != templateStamp) {
-                // Template changed (app update): drop caches built from the old template
-                dir.listFiles()?.forEach { it.delete() }
-            }
+            dropStaleCache()
             runCatching {
-                val (apk, token) = prepare(number)
+                val (apk, token) = prepare(key)
                 val manager = WatchFacePushManagerFactory.createWatchFacePushManager(context)
                 val installed = manager.listWatchFaces().installedWatchFaceDetails.firstOrNull()
                 ParcelFileDescriptor.open(apk, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
@@ -62,7 +66,7 @@ class FacePush(private val context: Context, private val data: GameData) {
                         manager.addWatchFace(fd, token)
                     }
                 }
-                prefs.edit().putInt(KEY_SPECIES, number).putString(KEY_TEMPLATE, templateStamp).apply()
+                prefs.edit().putString(KEY_FACE, key.id).putString(KEY_TEMPLATE, templateStamp).apply()
                 activateOnce()
             }.exceptionOrNull()?.let { e ->
                 Log.w(TAG, "Watch face update failed", e)
@@ -91,12 +95,37 @@ class FacePush(private val context: Context, private val data: GameData) {
         }
     }
 
-    /** Per-species APK + token (reuses the cache if present) */
-    private fun prepare(number: Int): Pair<File, String> {
-        val apk = File(dir, "$number.apk")
-        val tokenFile = File(dir, "$number.token")
-        if (apk.exists() && tokenFile.exists()) return apk to tokenFile.readText()
-        FaceBuilder(template, data).build(number, apk)
+    /** Builds (and validates) the faces for [keys] ahead of time, so a later [sync] to one of them only has to push */
+    suspend fun prebuild(keys: List<FaceKey>) = lock.withLock {
+        if (!supported) return
+        withContext(Dispatchers.IO) {
+            dropStaleCache()
+            for (k in keys) runCatching { prepare(k) }.onFailure { Log.w(TAG, "Prebuild ${k.id} failed: ${it.message}") }
+        }
+    }
+
+    /** Template changed (app update): drop caches built from the old template */
+    private fun dropStaleCache() {
+        if (prefs.getString(KEY_TEMPLATE, null) != templateStamp && prefs.getString(KEY_CACHE_TEMPLATE, null) != templateStamp) {
+            dir.listFiles()?.forEach { it.delete() }
+            prefs.edit().putString(KEY_CACHE_TEMPLATE, templateStamp).apply()
+        }
+    }
+
+    /** Per-key APK + token (reuses the cache if present) */
+    private fun prepare(key: FaceKey): Pair<File, String> {
+        val apk = File(dir, "${key.id}.apk")
+        val tokenFile = File(dir, "${key.id}.token")
+        if (apk.exists() && tokenFile.exists()) {
+            apk.setLastModified(System.currentTimeMillis())
+            return apk to tokenFile.readText()
+        }
+        val scenery = if (key.theme in 1 until LcdTheme.COUNT) {
+            BitmapFactory.decodeResource(context.resources, LcdTheme.BACKGROUNDS[key.theme - 1])
+        } else {
+            null
+        }
+        FaceBuilder(template, data).build(key, scenery, apk)
         val result = DwfValidatorFactory.create().validate(apk, context.packageName)
         if (result.failures().isNotEmpty()) {
             apk.delete()
@@ -104,15 +133,15 @@ class FacePush(private val context: Context, private val data: GameData) {
         }
         val token = result.validationToken()
         tokenFile.writeText(token)
-        trimCache(keep = number)
+        trimCache(keep = key.id)
         return apk to token
     }
 
     /** Keep caches for only the last few species (oldest deleted first) */
-    private fun trimCache(keep: Int) {
+    private fun trimCache(keep: String) {
         val apks = dir.listFiles { f -> f.name.endsWith(".apk") }?.sortedByDescending { it.lastModified() } ?: return
         apks.drop(CACHE_SIZE).forEach { f ->
-            if (f.nameWithoutExtension != keep.toString()) {
+            if (f.nameWithoutExtension != keep) {
                 f.delete()
                 File(dir, f.nameWithoutExtension + ".token").delete()
             }
@@ -122,11 +151,19 @@ class FacePush(private val context: Context, private val data: GameData) {
     companion object {
         private const val TAG = "DigiFacePush"
         private const val TEMPLATE = "face_template.apk"
-        private const val KEY_SPECIES = "species"
+        private const val KEY_FACE = "face"
+        private const val KEY_CACHE_TEMPLATE = "cache_template"
         private const val KEY_ACTIVATED = "activated"
         private const val KEY_TEMPLATE = "template"
         const val PERMISSION_SET_ACTIVE = "com.google.wear.permission.SET_PUSHED_WATCH_FACE_AS_ACTIVE"
-        /** 3 pets + roughly the previous evolution stage */
-        private const val CACHE_SIZE = 6
+        /** 3 pets × 4 looks, plus a few spare (e.g. the previous evolution stage) */
+        private const val CACHE_SIZE = 16
+
+        /** One lock for the whole process: the app and the complication service may both sync */
+        private val lock = Mutex()
+
+        /** The face for [pet] right now (null while there's nothing to show: dead, or an egg not chosen yet) */
+        fun keyFor(pet: Pet, theme: Int): FaceKey? =
+            if (pet.isDead || (pet.isEgg && pet.life == 0L)) null else FaceKey(pet.number, FaceArt.Look.of(pet), theme)
     }
 }

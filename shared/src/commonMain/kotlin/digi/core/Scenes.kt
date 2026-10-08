@@ -309,6 +309,16 @@ internal class Scenes(private val data: GameData) {
 
     fun full(name: String): Dots = Dots().enter(-8, sys(name))
 
+    /** New: pedometer random encounter — "BATTLE" and the wild opponent take turns every 500 ms until you accept */
+    fun encounter(opponent: Int, elapsed: Long): Dots = Dots().apply {
+        if ((elapsed / Motion.DELAY_MS) % 2 == 0L) {
+            enter(-8, sys("battle"))
+            closeBannerTop()
+        } else {
+            enter(0, spr(opponent, SpriteKind.MOVE0))
+        }
+    }
+
     /** Barcode wait screen: the "search" image with its banner closed at the top */
     fun search(): Dots = Dots().apply { enter(-8, sys("search")); closeBannerTop() }
 

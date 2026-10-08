@@ -677,6 +677,60 @@ class DigiviceTest {
     }
 
     @Test
+    fun pedometerEncounterAfterEnoughSteps() {
+        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; dp = 20 })
+        d.addSteps(Digivice.ENCOUNTER_STEPS_MIN - 1L, t0 + 100)
+        assertFalse(d.save.encounterPending, "not enough steps yet")
+        assertTrue(d.screen.idle)
+        d.addSteps(Digivice.ENCOUNTER_STEPS_MAX.toLong(), t0 + 200)
+        d.tick(t0 + 200)
+        // The encounter shows up right away on the home screen
+        assertFalse(d.save.encounterPending)
+        assertFalse(d.screen.idle, "encounter on screen")
+        assertTrue(Cue.ALARM in d.drainCues())
+        assertFrame(Expect.place(sys("battle"), 0), d.screen.lcd, "BATTLE banner first")
+        // Accept: READY -> COUNT (taps) -> battle against the wild opponent, results recorded
+        d.press(Button.B, t0 + 1_000)
+        for (k in 0 until 4) d.shake(t0 + 1_000 + 3_500 + k * 200L)
+        d.tick(t0 + 1_000 + 7_000)
+        d.tick(t0 + 1_000 + 7_100)
+        assertEquals(1, d.slot.pet.battleTotal)
+        assertEquals(18, d.slot.pet.dp, "costs DP like a barcode battle")
+        assertTrue(d.save.seen.isNotEmpty(), "the opponent goes in the dex")
+    }
+
+    @Test
+    fun pedometerEncounterWaitsUntilThePetCanBattleAndRunsAwayIfIgnored() {
+        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; lightOn = false })
+        d.addSteps(Digivice.ENCOUNTER_STEPS_MAX.toLong(), t0 + 100)
+        assertTrue(d.save.encounterPending, "lights off: it waits")
+        d.slot.pet.lightOn = true
+        d.tick(t0 + 200)
+        assertFalse(d.save.encounterPending)
+        assertFalse(d.screen.idle)
+        d.tick(t0 + 200 + Digivice.ENCOUNTER_TIMEOUT_MS)
+        assertTrue(d.screen.idle, "ignored for a minute: it runs away")
+        assertEquals(0, d.slot.pet.battleTotal)
+        // Back also runs away
+        d.addSteps(Digivice.ENCOUNTER_STEPS_MAX.toLong(), t0 + 70_000)
+        d.tick(t0 + 70_000)
+        assertFalse(d.screen.idle)
+        d.back(t0 + 70_100)
+        assertTrue(d.screen.idle)
+        assertEquals(0, d.slot.pet.battleTotal)
+    }
+
+    @Test
+    fun encounterOpponentIsSameStageAndBattleCapable() {
+        val rng = Rng.of(Random(3))
+        repeat(50) {
+            val n = assertNotNull(Battle.encounterOpponent(data, 4, rng))
+            assertEquals(4, data.species(n).stage)
+            assertTrue(data.species(n).battle)
+        }
+    }
+
+    @Test
     fun selectAndSearchBannersAreClosedOnTop() {
         val d = device()
         d.selectMenu(2, t0 + 100)

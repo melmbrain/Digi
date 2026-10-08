@@ -165,6 +165,12 @@ data class SaveGame(
     val seen: MutableSet<Int> = mutableSetOf(),
     /** Last viewed pet slot (reopening the app starts from this pet) */
     var currentSlotId: String? = null,
+    /** Pedometer (new): last raw step-counter reading (-1 = not read yet). The counter keeps counting while the app is closed */
+    var stepCounterLast: Long = -1,
+    /** Pedometer: steps left until the next random encounter (0 = pick a new distance) */
+    var stepsToEncounter: Int = 0,
+    /** Pedometer: a random encounter is waiting; it shows up once the current pet is able to battle */
+    var encounterPending: Boolean = false,
 ) {
     companion object {
         const val MAX_PETS = 3

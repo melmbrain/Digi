@@ -24,6 +24,8 @@ import digi.core.Rng
 import digi.core.SlotSummary
 import digi.core.Sprite
 import digi.wear.MainActivity
+import digi.wear.face.FacePush
+import kotlinx.coroutines.withTimeoutOrNull
 import digi.wear.SaveStore
 import digi.wear.loadGameData
 import digi.wear.systemClock
@@ -41,12 +43,26 @@ class StatusComplicationService : SuspendingComplicationDataSourceService() {
         if (request.complicationType != ComplicationType.SMALL_IMAGE) return null
         val device = loadDevice(this)
         val slots = device.slots()
-        return image(
+        val result = image(
             this,
             StatusArt.render(slots, device::needIcon, dim = false),
             StatusArt.render(slots, device::needIcon, dim = true),
             describe(slots),
         )
+        syncFace(device)
+        return result
+    }
+
+    /**
+     * While the app is closed, pets still fall asleep and wake up on their own: this runs every few minutes,
+     * so swap the watch face look here (usually prebuilt by the app, so it's just a push)
+     */
+    private suspend fun syncFace(device: Digivice) {
+        if (MainActivity.visible) return
+        val key = FacePush.keyFor(device.slot.pet, device.save.settings.theme) ?: return
+        val push = FacePush(this, device.data)
+        if (!push.supported || key.id == push.pushed) return
+        withTimeoutOrNull(FACE_SYNC_TIMEOUT_MS) { push.sync(key) }
     }
 
     private fun describe(slots: List<SlotSummary>): String {
@@ -55,6 +71,8 @@ class StatusComplicationService : SuspendingComplicationDataSourceService() {
     }
 
     companion object {
+        private const val FACE_SYNC_TIMEOUT_MS = 20_000L
+
         /** Request a watch face update when status changes in the app */
         fun requestUpdate(context: Context) {
             ComplicationDataSourceUpdateRequester

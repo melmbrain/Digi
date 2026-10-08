@@ -299,6 +299,39 @@ object Battle {
         return out
     }
 
+    /**
+     * New: pedometer random encounter. A wild opponent of the same stage (battle-capable, not one of the special
+     * barcode exclusions); null if there is none for this stage.
+     */
+    fun encounterOpponent(data: GameData, stage: Int, rng: Rng): Int? {
+        val pool = data.species.filter { it.battle && it.stage == stage && it.number !in Barcode.EXCLUDED }
+        return if (pool.isEmpty()) null else pool[rng.nextInt(pool.size)].number
+    }
+
+    /**
+     * New: battle against a random encounter. Same formula and results as a barcode battle against that species
+     * (no barcode cooldown, no Lucemon/Impmon specials).
+     */
+    fun encounterBattle(save: SaveGame, pet: Pet, data: GameData, opponent: Int, clickCount: Long, rng: Rng): BattleOutcome {
+        if (pet.isEgg || pet.isDead) return BattleOutcome.NotReady("not available")
+        if (pet.injured || pet.dp < 1) return BattleOutcome.NotReady("injured or no DP")
+        if (pet.sick) return BattleOutcome.NotReady("sick")
+        val species = data.species(pet.number)
+        val opp = data.species(opponent)
+        val clicks = if (pet.battleWin == 999) species.megahit.toLong() else clickCount
+        var up = pet.power + 1
+        var cp = (opponentCp(opp.stage) + 1).toLong()
+        val (meDown, oppDown) = typeDisadvantage(species.type, opp.type)
+        if (meDown) up = reduce(up)
+        if (oppDown) cp = reduce(cp)
+        val chance = winChance(up, cp)
+        val rounds = simulateRounds(chance, clicks, species.megahit, rng)
+        val won = won(rounds)
+        save.seen += opponent
+        val (injured, forced) = applyResult(pet, species, won, opponent, false, rng)
+        return BattleOutcome.Fought(BattleReport(opponent, cp, up, chance, rounds, won, injured, null, forced))
+    }
+
     /** Original: 43200000 < now - countDown. Here cooldownUntil = countDown + 12h */
     fun memoryAvailable(mem: DigiMemory, nowEpoch: Long): Boolean = nowEpoch > mem.cooldownUntilEpoch
 

@@ -22,7 +22,7 @@ import kotlin.random.Random
 class Digivice(
     val save: SaveGame,
     slotId: String,
-    private val data: GameData,
+    val data: GameData,
     private val clock: LocalClock,
     private val rng: Rng,
     private val evolution: EvolutionRule = OriginalEvolution,
@@ -79,6 +79,7 @@ class Digivice(
         data object Barcode : Purpose
         data class Memory(val species: Int) : Purpose
         data class PetBattle(val partnerSlotId: String) : Purpose
+        data class Encounter(val opponent: Int) : Purpose
     }
 
     private class PartnerOption(val number: Int, val partner: Jogress.Partner)
@@ -99,6 +100,8 @@ class Digivice(
         data class Memories(val list: List<Int>, val cursor: Int) : Mode
         data class MemoryAction(val species: Int, val cursor: Int) : Mode
         data class EggSelect(val cursor: Int) : Mode
+        /** Pedometer random encounter waiting for you to accept (tap) or run (back) */
+        data class Encounter(val opponent: Int, val start: Long) : Mode
         class Playing(val anim: Anim, val start: Long, val next: (Long) -> Mode) : Mode {
             var cueIndex = 0
         }
@@ -430,6 +433,11 @@ class Digivice(
                 finishReady(m, m.start + READY_MS + COUNT_MS)
                 continue
             }
+            // An encounter nobody answers runs away (no penalty)
+            if (m is Mode.Encounter && now - m.start >= ENCOUNTER_TIMEOUT_MS) {
+                mode = Mode.Idle
+                continue
+            }
             val q = pending.firstOrNull()
             if (q != null && (q.interrupt || m == Mode.Idle) && !p.dying) {
                 pending.removeFirst()
@@ -473,6 +481,8 @@ class Digivice(
             closeMenu()
             icon = null
         }
+
+        maybeStartEncounter(now)
     }
 
     private fun isTimeoutable(m: Mode): Boolean = when (m) {
@@ -552,7 +562,7 @@ class Digivice(
             is Mode.Feed -> { feedCursor = (m.cursor + 1) % 4; mode = Mode.Feed(feedCursor) }
             is Mode.Train -> mode = Mode.Train((m.cursor + 1) % 3)
             is Mode.Gauge -> stopGauge(m, now)
-            is Mode.Ready, is Mode.AwaitBarcode -> Unit
+            is Mode.Ready, is Mode.AwaitBarcode, is Mode.Encounter -> Unit
             is Mode.BattleMenu -> mode = Mode.BattleMenu((m.cursor + 1) % 2)
             is Mode.Partners -> mode = m.copy(cursor = (m.cursor + 1) % m.options.size)
             is Mode.Clean -> { cleanCursor = (m.cursor + 1) % 2; mode = Mode.Clean(cleanCursor) }
@@ -580,6 +590,7 @@ class Digivice(
             is Mode.Train -> train(m.cursor, now)
             is Mode.Gauge -> stopGauge(m, now)
             is Mode.Ready, is Mode.AwaitBarcode -> Unit
+            is Mode.Encounter -> startReady(Purpose.Encounter(m.opponent), now)
             is Mode.BattleMenu -> battleMenu(m.cursor, now)
             is Mode.Partners -> partner(m, now)
             is Mode.Clean -> if (m.cursor == 0) clean(now) else mode = Mode.Light(0)
@@ -678,6 +689,41 @@ class Digivice(
                 return
             }
         }
+    }
+
+    // ── Pedometer (new) ─────────────────────────────────
+
+    /**
+     * Steps walked since the last call. Every few hundred steps ([ENCOUNTER_STEPS_MIN]..[ENCOUNTER_STEPS_MAX]) a random
+     * encounter becomes due; it shows up on the home screen once the current pet can battle (at most one waits at a time).
+     */
+    fun addSteps(steps: Long, nowMillis: Long) {
+        if (steps <= 0) return
+        update(nowMillis)
+        if (save.stepsToEncounter <= 0) save.stepsToEncounter = nextEncounterDistance()
+        val left = save.stepsToEncounter - steps.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        if (left <= 0) {
+            save.encounterPending = true
+            save.stepsToEncounter = nextEncounterDistance()
+        } else {
+            save.stepsToEncounter = left
+        }
+        // The next tick shows it (the UI refreshes on tick)
+        update(nowMillis)
+    }
+
+    private fun nextEncounterDistance(): Int = ENCOUNTER_STEPS_MIN + rng.nextInt(ENCOUNTER_STEPS_MAX - ENCOUNTER_STEPS_MIN + 1)
+
+    /** A waiting encounter appears when the pet is on the home screen and able to battle */
+    private fun maybeStartEncounter(now: Long) {
+        if (!save.encounterPending || mode != Mode.Idle || icon != null || pending.isNotEmpty()) return
+        val p = pet
+        if (p.isEgg || p.isDead || p.dying || p.asleep || Battle.readyForPetBattle(p, data.species(p.number)) != null) return
+        save.encounterPending = false
+        val opponent = Battle.encounterOpponent(data, p.stage, rng) ?: return
+        cues += Cue.ALARM
+        lastInput = now
+        mode = Mode.Encounter(opponent, now)
     }
 
     /** Original C (:4100~4120): process_stage = 0, imsi = 0, imsi2 = 0. Icon selection remains */
@@ -832,6 +878,10 @@ class Digivice(
                     else -> play(scenes.deny(p.number, p.sick, p.injured), at)
                 }
             }
+            is Purpose.Encounter -> when (val out = Battle.encounterBattle(save, p, data, pp.opponent, count, rng)) {
+                is BattleOutcome.Fought -> play(scenes.battle(p.number, pp.opponent, out.report.rounds), at)
+                else -> play(scenes.deny(p.number, p.sick, p.injured), at)
+            }
         }
     }
 
@@ -922,6 +972,7 @@ class Digivice(
             is Mode.Gauge -> scenes.gauge(gaugeValue(m, now)).frame()
             is Mode.Ready -> scenes.ready(now - m.start >= READY_MS).frame()
             is Mode.AwaitBarcode -> scenes.search().frame()
+            is Mode.Encounter -> scenes.encounter(m.opponent, now - m.start).frame()
             is Mode.BattleMenu -> scenes.twoLineMenu("BJ", m.cursor).frame()
             is Mode.Partners -> scenes.pick(m.options[m.cursor].number, m.options.size > 1).frame()
             is Mode.Clean -> scenes.twoLineMenu("TL", m.cursor).frame()
@@ -1011,6 +1062,13 @@ class Digivice(
         const val COUNT_MS = 4_000L
         /** Events older than this are skipped without animation */
         const val LIVE_MS = 5_000L
+
+        /** Pedometer: steps between random encounters (picked at random in this range) */
+        const val ENCOUNTER_STEPS_MIN = 400
+        const val ENCOUNTER_STEPS_MAX = 1_200
+
+        /** An unanswered encounter runs away after this long */
+        const val ENCOUNTER_TIMEOUT_MS = 60_000L
 
         /** Speed hack: game seconds per real second while C is held (5 game minutes per second) */
         const val SPEED_HACK_RATE = 300L

@@ -22,6 +22,47 @@ object FaceArt {
         return merge(raw.map { Frame(it, Motion.DELAY_MS.toInt()) })
     }
 
+    /**
+     * What the watch face shows (new). The face is re-pushed when this changes, so it follows bedtime and the light switch.
+     * Sickness, poop etc. are left to the status complication.
+     */
+    enum class Look {
+        /** Walking around (default screen) */
+        AWAKE,
+        /** Asleep with the light on: sleeping pose + Zz */
+        SLEEP,
+        /** Asleep with the light off: the dark "sleeping" screen */
+        SLEEP_DARK,
+        /** Awake but the light is off: the dark "light off" screen */
+        DARK;
+
+        companion object {
+            fun of(pet: Pet): Look = when {
+                !pet.lightOn && pet.asleep -> SLEEP_DARK
+                !pet.lightOn -> DARK
+                pet.asleep -> SLEEP
+                else -> AWAKE
+            }
+        }
+    }
+
+    /** One loop of the default screen for [look] (same drawing as the app's home screen) */
+    fun loop(data: GameData, number: Int, look: Look): List<Frame> {
+        if (look == Look.AWAKE) return idleLoop(data, number)
+        val species = data.species(number)
+        val pet = Pet(number = number, stage = species.stage, life = 1).apply {
+            asleep = look == Look.SLEEP || look == Look.SLEEP_DARK
+            lightOn = look == Look.SLEEP
+        }
+        val scenes = Scenes(data)
+        // Sleep screens change every 2 s (two images); the light-off screen is still
+        val length = if (look == Look.DARK) Motion.DELAY_MS else SLEEP_LOOP_MS
+        val raw = (0 until (length / Motion.DELAY_MS).toInt()).map { i -> scenes.idle(pet, i * Motion.DELAY_MS).frame() }
+        return merge(raw.map { Frame(it, Motion.DELAY_MS.toInt()) })
+    }
+
+    private const val SLEEP_LOOP_MS = 4_000L
+
     /** Merge consecutive identical images (delays summed). If first and last match, leave them, since they join when the GIF loops */
     internal fun merge(frames: List<Frame>): List<Frame> {
         val out = ArrayList<Frame>()

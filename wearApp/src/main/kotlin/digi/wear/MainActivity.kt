@@ -74,6 +74,8 @@ import digi.core.SaveGame
 import digi.core.Screen
 import digi.core.SlotSummary
 import digi.wear.complication.StatusComplicationService
+import digi.core.FaceArt
+import digi.wear.face.FaceKey
 import digi.wear.face.FacePush
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
@@ -86,6 +88,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var store: SaveStore
     private lateinit var device: Digivice
     private lateinit var facePush: FacePush
+    private lateinit var steps: StepCounter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -97,18 +100,41 @@ class MainActivity : ComponentActivity() {
         device = Digivice(save, start.id, data, systemClock, Rng.of())
 
         facePush = FacePush(this, data)
-        // Setting the watch face as active requires user permission (Wear OS 6+). If denied, it can still be picked from the watch face list
-        if (facePush.supported && !facePush.canActivate()) {
-            registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-                if (granted) lifecycleScope.launch { facePush.activateOnce() }
-            }.launch(FacePush.PERMISSION_SET_ACTIVE)
+        steps = StepCounter(this, { device.save }) { walked -> device.addSteps(walked, System.currentTimeMillis()) }
+        // Permissions, asked together on first launch:
+        // - setting the watch face as active (Wear OS 6+). If denied, it can still be picked from the watch face list
+        // - the step counter for random encounters. If denied, there are simply no encounters
+        val ask = buildList {
+            if (facePush.supported && !facePush.canActivate()) add(FacePush.PERMISSION_SET_ACTIVE)
+            if (steps.available && !steps.permitted()) add(android.Manifest.permission.ACTIVITY_RECOGNITION)
+        }
+        if (ask.isNotEmpty()) {
+            registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+                if (granted[FacePush.PERMISSION_SET_ACTIVE] == true) lifecycleScope.launch { facePush.activateOnce() }
+                if (granted[android.Manifest.permission.ACTIVITY_RECOGNITION] == true) steps.start()
+            }.launch(ask.toTypedArray())
         }
         setContent { DigiviceApp(device, persist = { store.save(device.save) }, facePush = facePush) }
     }
 
+    override fun onResume() {
+        super.onResume()
+        visible = true
+        steps.start()
+    }
+
     override fun onPause() {
         super.onPause()
+        visible = false
+        steps.stop()
         store.save(device.save)
+    }
+
+    companion object {
+        /** The app is on screen (then it keeps the watch face in sync itself; the complication service leaves it alone) */
+        @Volatile
+        var visible = false
+            private set
     }
 }
 
@@ -196,8 +222,9 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
         focus.requestFocus()
         var lastSave = System.currentTimeMillis()
         var lastStatus = ""
-        // Watch face species swap: when the current pet species has stayed changed for 30s (avoid building multiple times during evolution animations or rapid switching)
-        var faceWanted = -1
+        // Watch face swap: when what it should show (species / awake-asleep-light / theme) has stayed changed for 30s
+        // (avoid building multiple times during evolution animations, rapid switching or flicking the light)
+        var faceWanted: FaceKey? = null
         var faceWantedSince = 0L
         // Retry interval on swap failure (e.g. transient watch service connection failure): from 30s, doubling, up to 10 min
         var faceRetryMs = FACE_DEBOUNCE_MS
@@ -211,16 +238,18 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
                 lastStatus = status
                 StatusComplicationService.requestUpdate(context)
             }
-            val species = device.slot.pet.let { if (it.isDead || (it.isEgg && it.life == 0L)) -1 else it.number }
-            if (species != faceWanted) {
-                faceWanted = species
+            val wanted = FacePush.keyFor(device.slot.pet, device.save.settings.theme)
+            if (wanted != faceWanted) {
+                faceWanted = wanted
                 faceWantedSince = now
-            } else if (species >= 0 && species != facePush.pushedSpecies && now - faceWantedSince >= faceRetryMs) {
+            } else if (wanted != null && wanted.id != facePush.pushed && now - faceWantedSince >= faceRetryMs) {
                 faceWantedSince = Long.MAX_VALUE / 2 // don't retry while in progress
                 launch {
-                    val error = facePush.sync(species)
+                    val error = facePush.sync(wanted)
                     if (error == null) {
                         faceRetryMs = FACE_DEBOUNCE_MS
+                        // Have the other looks of this pet ready, so bedtime/light swaps (often from the background) are quick
+                        facePush.prebuild(FaceArt.Look.entries.filter { it != wanted.look }.map { wanted.copy(look = it) })
                     } else {
                         android.util.Log.w("DigiFacePush", "$error (retry in ${faceRetryMs / 1000}s)")
                         faceWantedSince = System.currentTimeMillis()

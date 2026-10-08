@@ -31,7 +31,10 @@ fun main(args: Array<String>) {
     val walk = LcdGif.encode(frames, cell, gap = if (cell > 1) 1 else 0)
     File(drawable, "digimon_walk.gif").writeBytes(walk)
     // The background grid is a single still image, so always sharp 10px cells (independent of the walking GIF scale)
-    File(drawable, "lcd_bg.gif").writeBytes(LcdGif.background(LcdFrame.WIDTH, BG_CELL))
+    // PNG (not GIF) so the watch can swap in a full-colour theme background (FaceBuilder)
+    File(drawable, "lcd_bg.gif").delete()
+    val bg = ImageIO.read(java.io.ByteArrayInputStream(LcdGif.background(LcdFrame.WIDTH, BG_CELL)))
+    ImageIO.write(bg, "png", File(drawable, "lcd_bg.png"))
     // Still image for always-on display/list: first frame's lit dots only (transparent-background PNG)
     ImageIO.write(litOnly(frames.first().lcd, cell, LcdGif.DEFAULT.dotOn), "png", File(drawable, "digimon_thumb.png"))
     // Watch face list preview: black background + LCD
