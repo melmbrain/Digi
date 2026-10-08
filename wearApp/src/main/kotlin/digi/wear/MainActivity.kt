@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.border
@@ -370,7 +371,12 @@ private fun PetScreen(screen: Screen, onTap: (row: Int, col: Int) -> Unit, onBac
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        SlotDots(screen, onSlots)
+        val title = screen.title
+        if (title != null) {
+            Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) { DotText(title, Palette.dotOn, dot = 2.5.dp) }
+        } else {
+            SlotDots(screen, onSlots)
+        }
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             // Inset so it doesn't touch the round screen edge or bezel
             Lcd(screen.lcd, Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 6.dp), onTap = onTap)

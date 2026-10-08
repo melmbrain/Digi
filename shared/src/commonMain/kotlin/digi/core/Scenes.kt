@@ -41,6 +41,13 @@ internal class AnimBuilder {
  * Coordinates and timings are as in the original; each function notes the original line numbers.
  */
 internal class Scenes(private val data: GameData) {
+    companion object {
+        /** Touch choices on selection screens ([pick], [eggSelect]) */
+        const val PICK_OK = 100
+        const val PICK_PREV = 101
+        const val PICK_NEXT = 102
+    }
+
 
     fun sys(name: String): Sprite = data.system(name)
     fun spr(number: Int, kind: SpriteKind): Sprite = data.sprite(number, kind)
@@ -128,18 +135,20 @@ internal class Scenes(private val data: GameData) {
 
     /** Egg selection (original DigimonActivity:4087~4093): egg move1 + left/right arrows */
     fun eggSelect(egg: Int): Dots = Dots().apply {
-        enter(0, spr(egg, SpriteKind.MOVE1))
-        add(16, 4, sys("arrow"))
-        add(-16, 4, sys("arrow"), mirror = true)
+        zone(PICK_OK) { enter(0, spr(egg, SpriteKind.MOVE1)) }
+        pickArrows()
     }
 
     /** Digimon selection screen (original callMenu7 :3574): move0 + left/right arrows if 2 or more */
     fun pick(number: Int, many: Boolean): Dots = Dots().apply {
-        enter(0, spr(number, SpriteKind.MOVE0))
-        if (many) {
-            add(16, 4, sys("arrow"))
-            add(-16, 4, sys("arrow"), mirror = true)
-        }
+        zone(PICK_OK) { enter(0, spr(number, SpriteKind.MOVE0)) }
+        if (many) pickArrows()
+    }
+
+    /** New (watch): the arrows are tap targets — ◀ previous, ▶ next */
+    private fun Dots.pickArrows() {
+        zone(PICK_NEXT) { add(16, 4, sys("arrow")) }
+        zone(PICK_PREV) { add(-16, 4, sys("arrow"), mirror = true) }
     }
 
     // ── Menu screens ─────────────────────────────────────────

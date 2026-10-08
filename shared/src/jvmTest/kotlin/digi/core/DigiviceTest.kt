@@ -723,6 +723,36 @@ class DigiviceTest {
     }
 
     @Test
+    fun partnerPickTouchArrowsAndVsTitle() {
+        val b = PetSlot("b", greymon(), t0 / 1000)
+        val c = PetSlot("c", greymon().copy(number = 8).also { it.pastEvo[4] = 8 }, t0 / 1000)
+        val d = device(extra = listOf(b, c))
+        d.selectMenu(3, t0 + 100)
+        assertNull(d.screen.title, "no title on the battle menu")
+        d.press(Button.B, t0 + 200)
+        assertEquals("VS", d.screen.title)
+        val lcd = d.screen.lcd
+        assertEquals(setOf(Scenes.PICK_OK, Scenes.PICK_PREV, Scenes.PICK_NEXT), lcd.zones.map { it.choice }.toSet())
+        assertEquals(Scenes.PICK_NEXT, lcd.zoneAt(8, 28)?.choice, "right arrow")
+        assertEquals(Scenes.PICK_PREV, lcd.zoneAt(8, 3)?.choice, "left arrow")
+        fun withArrows(n: Int) = Expect.or(
+            Expect.place(spr(n, SpriteKind.MOVE0), 8),
+            Expect.place(sys("arrow"), 24, 4),
+            Expect.place(sys("arrow"), -8, 4, mirror = true),
+        )
+        assertFrame(withArrows(56), lcd, "first partner")
+        d.choose(Scenes.PICK_PREV, t0 + 300) // wraps to the last
+        assertFrame(withArrows(8), d.screen.lcd, "prev wraps")
+        d.choose(Scenes.PICK_NEXT, t0 + 400)
+        assertFrame(withArrows(56), d.screen.lcd, "next")
+        d.choose(Scenes.PICK_OK, t0 + 500)
+        assertNull(d.screen.title, "title gone after confirming")
+        d.tick(t0 + 500 + 7_000)
+        assertEquals(1, b.pet.battleTotal)
+        assertEquals(0, c.pet.battleTotal)
+    }
+
+    @Test
     fun jogressWithMemoryPartner() {
         // WarGreymon (69) + MetalGarurumon (70) record → Omegamon (88)
         val pet = Pet(number = 69, stage = 6, weight = 30, hunger = 4, strength = 4, dp = data.species(69).maxDp, life = 100,

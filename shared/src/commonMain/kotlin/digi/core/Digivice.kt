@@ -258,15 +258,33 @@ class Digivice(
 
     /**
      * Touch UI: tap a choice on the LCD ([TouchZone.choice]) directly. Same as moving the cursor with A then confirming with B in the original.
-     * Currently used in the feed menu (0 meat, 1 protein, 2 medicine, 3 bandage).
+     * Used in the feed menu (0 meat, 1 protein, 2 medicine, 3 bandage) and on selection screens
+     * (partner / Digi-Memories / egg: [Scenes.PICK_OK] confirm, [Scenes.PICK_PREV] / [Scenes.PICK_NEXT] arrows).
      */
     fun choose(choice: Int, nowMillis: Long) {
         update(nowMillis)
-        when (mode) {
-            is Mode.Feed -> {
+        val m = mode
+        when {
+            m is Mode.Feed -> {
                 feedCursor = choice.coerceIn(0, 3)
                 mode = Mode.Feed(feedCursor)
                 press(Button.B, nowMillis)
+            }
+            choice == Scenes.PICK_OK -> press(Button.B, nowMillis)
+            choice == Scenes.PICK_NEXT -> press(Button.A, nowMillis)
+            choice == Scenes.PICK_PREV -> {
+                when (m) {
+                    is Mode.Partners -> mode = m.copy(cursor = (m.cursor + m.options.size - 1) % m.options.size)
+                    is Mode.Memories -> mode = m.copy(cursor = (m.cursor + m.list.size - 1) % m.list.size)
+                    is Mode.EggSelect -> {
+                        val n = Lifecycle.eggChoices(save).size
+                        mode = Mode.EggSelect((m.cursor + n - 1) % n)
+                    }
+                    else -> Unit
+                }
+                lastInput = nowMillis
+                cues += Cue.BUTTON
+                render(nowMillis)
             }
             else -> render(nowMillis)
         }
@@ -863,6 +881,7 @@ class Digivice(
                 else -> null
             },
             tap = tapInfo(now),
+            title = if (m is Mode.Partners && !m.jogress) "VS" else null,
             slots = save.pets.map { SlotBadge(it.id == slotId, calling(it.pet)) },
         )
         val changed = next != screen
@@ -1014,6 +1033,8 @@ data class Screen(
     val prompt: Prompt? = null,
     /** Tap count/time remaining in a tap window. null outside tap windows */
     val tap: TapInfo? = null,
+    /** Short heading shown above the LCD in place of the slot dots (e.g. "VS" when picking a battle partner) */
+    val title: String? = null,
     /** Pets being raised (save order): whether currently viewed, whether calling — for the dot indicators on top */
     val slots: List<SlotBadge> = emptyList(),
 ) {
