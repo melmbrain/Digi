@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.zIndex
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -174,6 +175,7 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
         if (device.save.settings.haptics) haptics.play(cues)
     }
     val settingsScroll = rememberScrollState()
+    var settingsPulls by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -254,7 +256,11 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
                         when {
                             releaseTarget != null -> Unit
                             // Settings: crown scrolls up/down
-                            settingsOpen -> scope.launch { settingsScroll.animateScrollBy(dir * 80f) }
+                            settingsOpen -> {
+                                // Turning on past the bottom counts as a pull toward the hidden back cover
+                                if (dir > 0 && settingsScroll.value == settingsScroll.maxValue) settingsPulls++
+                                else scope.launch { settingsScroll.animateScrollBy(dir * 80f) }
+                            }
                             pickerOpen -> {
                                 // Switch screen: cycle the carousel
                                 val n = pickItems(device.slots(), device.save.pets.size < SaveGame.MAX_PETS).size
@@ -307,7 +313,7 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
                     onBack = { pickerOpen = false },
                 )
             } else if (settingsOpen) {
-                SettingsScreen(device.save.settings, settingsScroll, onChanged = { themeId = device.save.settings.theme; persist() }, onBack = { settingsOpen = false })
+                SettingsScreen(device.save.settings, settingsScroll, settingsPulls, onChanged = { themeId = device.save.settings.theme; persist() }, onBack = { settingsOpen = false })
             } else if (gridOpen) {
                 MenuGrid(
                     attention = screen.anyCalling,

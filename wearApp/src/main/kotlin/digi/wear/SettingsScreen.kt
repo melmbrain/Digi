@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -24,11 +25,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import digi.core.Cue
 import digi.core.Settings
 
 private val Fg = Color(0xFFC6E3A0)
@@ -39,18 +46,73 @@ private val Off = Color(0xFF4A5642)
 /**
   * Watch settings (replaces the original Preference). Saved immediately on change.
   * Many items, so it scrolls vertically; crown rotation is passed in from outside ([scroll]).
+  * Hidden: the list stops at the end like a rubber band, but keep pulling past the bottom ([PULLS_TO_COVER] times in a row,
+  * by finger or crown — [crownPulls] counts crown turns at the end) and you drop into the Digivice's back cover.
  */
 @Composable
-fun SettingsScreen(settings: Settings, scroll: ScrollState, onChanged: () -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(settings: Settings, scroll: ScrollState, crownPulls: Int, onChanged: () -> Unit, onBack: () -> Unit) {
     var timeout by remember { mutableIntStateOf(settings.menuTimeoutSeconds) }
     var theme by remember { mutableIntStateOf(settings.theme) }
     var haptics by remember { mutableStateOf(settings.haptics) }
     var alarms by remember { mutableStateOf(settings.alarms) }
     var hack by remember { mutableStateOf(settings.speedHack) }
     val buzz = rememberHaptics()
+    var coverOpen by remember { mutableStateOf(false) }
+    val pulls = remember { ArrayDeque<Long>() }
+
+    // One pull past the bottom; enough of them in quick succession opens the back cover
+    fun pulledPastEnd() {
+        val now = System.currentTimeMillis()
+        while (pulls.isNotEmpty() && now - pulls.first() > PULL_WINDOW_MS) pulls.removeFirst()
+        pulls.addLast(now)
+        if (pulls.size >= PULLS_TO_COVER) {
+            pulls.clear()
+            coverOpen = true
+            buzz.play(listOf(Cue.BUTTON))
+        }
+    }
+    LaunchedEffect(crownPulls) { if (crownPulls > 0 && !coverOpen) pulledPastEnd() }
+
+    if (coverOpen) {
+        // The back cover "space": classic Pendulum trick (open the back, pencil the contact → C fast-forwards time)
+        Column(
+            Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        ) {
+            BackCover(hack, buzz) { on -> settings.speedHack = on; hack = on; onChanged() }
+            RoundKey("back", content = { BackIcon(Fg) }, onClick = { coverOpen = false })
+        }
+        return
+    }
+
+    // Finger drags that keep going after the list hits the bottom (the stretch/rubber band): one pull per drag
+    val endPull = remember(scroll) {
+        object : NestedScrollConnection {
+            var pulled = 0f
+            var counted = false
+
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                if (source == NestedScrollSource.UserInput && available.y < 0f && scroll.value == scroll.maxValue) {
+                    pulled -= available.y
+                    if (!counted && pulled > PULL_PX) {
+                        counted = true
+                        pulledPastEnd()
+                    }
+                }
+                return Offset.Zero
+            }
+
+            override suspend fun onPreFling(available: Velocity): Velocity {
+                pulled = 0f
+                counted = false
+                return Velocity.Zero
+            }
+        }
+    }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 30.dp),
+        Modifier.fillMaxSize().nestedScroll(endPull).verticalScroll(scroll).padding(horizontal = 30.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -76,14 +138,15 @@ fun SettingsScreen(settings: Settings, scroll: ScrollState, onChanged: () -> Uni
         Item("ALERTS") { Toggle(alarms) { settings.alarms = !alarms; alarms = settings.alarms; onChanged() } }
 
         RoundKey("back", content = { BackIcon(Fg) }, onClick = onBack)
-
-        // Hidden past the end: keep scrolling and the Digivice's back cover turns up
-        Spacer(Modifier.height(140.dp))
-        // Classic Pendulum trick: open the back and pencil over the C contact → a C key on the home screen fast-forwards time
-        BackCover(hack, buzz) { on -> settings.speedHack = on; hack = on; onChanged() }
-        Spacer(Modifier.height(72.dp))
+        Spacer(Modifier.height(36.dp))
     }
 }
+
+/** Pulls past the bottom of the settings, within [PULL_WINDOW_MS] of each other, that open the back cover */
+private const val PULLS_TO_COVER = 3
+private const val PULL_WINDOW_MS = 2_500L
+/** How far a finger drag must go past the bottom to count as one pull */
+private const val PULL_PX = 40f
 
 /** Item: name + control row */
 @Composable
