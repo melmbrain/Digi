@@ -753,6 +753,12 @@ class DigiviceTest {
     }
 
     @Test
+    fun allMegahitImagesExist() {
+        assertEquals(7, Scenes.MEGAHIT_IMAGES.toSet().size)
+        for (name in Scenes.MEGAHIT_IMAGES) assertFalse(data.system(name).isEmpty, name)
+    }
+
+    @Test
     fun jogressWithMemoryPartner() {
         // WarGreymon (69) + MetalGarurumon (70) record → Omegamon (88)
         val pet = Pet(number = 69, stage = 6, weight = 30, hunger = 4, strength = 4, dp = data.species(69).maxDp, life = 100,

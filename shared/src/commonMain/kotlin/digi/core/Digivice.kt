@@ -1,5 +1,7 @@
 package digi.core
 
+import kotlin.random.Random
+
 /**
  * Virtual Digivice: the original DigimonActivity (buttons/menus) + DigimonService's animation threads combined.
  *
@@ -754,7 +756,8 @@ class Digivice(
             Purpose.Shake -> {
                 val sp = data.species(p.number)
                 val r = Training.applyShake(p, sp, count)
-                play(scenes.shake(p.number, r, sp.megahit), at)
+                // Megahit image: one of the 7 at random (user decision). Kept off the game Rng so results stay reproducible
+                play(scenes.shake(p.number, r, sp.megahit, Random.nextInt(Scenes.MEGAHIT_IMAGES.size)), at)
             }
             Purpose.Barcode, is Purpose.Memory -> mode = Mode.AwaitBarcode(pp, count)
             is Purpose.PetBattle -> {

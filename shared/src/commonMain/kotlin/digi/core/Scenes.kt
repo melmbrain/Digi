@@ -46,6 +46,9 @@ internal class Scenes(private val data: GameData) {
         const val PICK_OK = 100
         const val PICK_PREV = 101
         const val PICK_NEXT = 102
+
+        /** The original's 7 megahit images (index 0 = default theme) */
+        val MEGAHIT_IMAGES = listOf("megahit7", "megahit", "megahit2", "megahit3", "megahit4", "megahit5", "megahit6")
     }
 
 
@@ -528,7 +531,7 @@ internal class Scenes(private val data: GameData) {
      * Shake training result animation (original callMenu3_1 imsi 1, :2895~3110).
      * 5 rounds: ready 800ms → weapon 14 cells × 80ms (two shots on a hit). Result screen → angry/happy.
      */
-    fun shake(n: Int, result: Training.ShakeResult, megahit: Int): Anim = AnimBuilder().run {
+    fun shake(n: Int, result: Training.ShakeResult, megahit: Int, megahitStyle: Int = 0): Anim = AnimBuilder().run {
         val mh = megahit.coerceAtLeast(1).toLong()
         val clicks = result.effectiveClicks
         for (i in 1..5) {
@@ -543,8 +546,8 @@ internal class Scenes(private val data: GameData) {
             }
         }
         if (result.hits == 5) {
-            // The original has per-theme megahit images (:3004~3018). Default theme = megahit7
-            d.enter(-8, sys("megahit7"))
+            // The original picks one of 7 megahit images by theme (:3004~3022). Watch: [megahitStyle] (random per hit)
+            d.enter(-8, sys(MEGAHIT_IMAGES[megahitStyle.mod(MEGAHIT_IMAGES.size)]))
         } else {
             d.enter(-8, sys("superhit")); d.add(8, 10, sys("multi")); d.add(-4, 8, spr(n, SpriteKind.WEAPON))
             d.add(16, 9, big(result.hits))
