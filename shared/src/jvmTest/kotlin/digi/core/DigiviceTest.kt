@@ -680,6 +680,17 @@ class DigiviceTest {
     }
 
     @Test
+    fun selectAndSearchBannersAreClosedOnTop() {
+        val d = device()
+        d.selectMenu(2, t0 + 100)
+        val full = (1L shl LcdFrame.WIDTH) - 1
+        for (k in 0 until 3) {
+            assertEquals(full, d.screen.lcd.above, "training menu page $k: top margin row lit")
+            d.press(Button.A, t0 + 200 + k * 100L)
+        }
+    }
+
+    @Test
     fun megahitImageIsRandomEachTime() {
         val shown = (1..10).map { run ->
             val d = device()

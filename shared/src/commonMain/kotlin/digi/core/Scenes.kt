@@ -267,12 +267,12 @@ internal class Scenes(private val data: GameData) {
         when (cursor) {
             0 -> { enter(-8, sys("select")); add(-5, 9, sys("classical")); closeBannerTop() }
             1 -> { enter(-8, sys("select")); add(-8, 9, sys("pendulum")); closeBannerTop() }
-            else -> enter(-8, sys("search"))
+            else -> { enter(-8, sys("search")); closeBannerTop() }
         }
     }
 
     /**
-     * New (watch): the "select" banner is inverted and its letters reach row 0, so on a light theme the top edge looks open.
+     * New (watch): the "select" banner (also at the top of "search") is inverted and its letters reach row 0, so on a light theme the top edge looks open.
      * Light the top margin row (row -1) across the screen to close the banner.
      */
     private fun Dots.closeBannerTop() {
@@ -308,6 +308,9 @@ internal class Scenes(private val data: GameData) {
     fun memoryAction(cursor: Int): Dots = Dots().enter(-8, sys(if (cursor == 0) "search" else "battle"))
 
     fun full(name: String): Dots = Dots().enter(-8, sys(name))
+
+    /** Barcode wait screen: the "search" image with its banner closed at the top */
+    fun search(): Dots = Dots().apply { enter(-8, sys("search")); closeBannerTop() }
 
     // ── Animations ─────────────────────────────────────────────
 

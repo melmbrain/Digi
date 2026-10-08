@@ -912,7 +912,7 @@ class Digivice(
             is Mode.Train -> scenes.trainMenu(m.cursor).frame()
             is Mode.Gauge -> scenes.gauge(gaugeValue(m, now)).frame()
             is Mode.Ready -> scenes.ready(now - m.start >= READY_MS).frame()
-            is Mode.AwaitBarcode -> scenes.full("search").frame()
+            is Mode.AwaitBarcode -> scenes.search().frame()
             is Mode.BattleMenu -> scenes.twoLineMenu("BJ", m.cursor).frame()
             is Mode.Partners -> scenes.pick(m.options[m.cursor].number, m.options.size > 1).frame()
             is Mode.Clean -> scenes.twoLineMenu("TL", m.cursor).frame()
