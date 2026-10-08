@@ -5,6 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.fail
@@ -635,6 +636,23 @@ class DigiviceTest {
         assertEquals(1, p.trainingCount)
         assertEquals(104, p.power, "mega hit: training points +4")
         assertFalse(d.screen.idle)
+    }
+
+    @Test
+    fun megahitImageIsRandomEachTime() {
+        val shown = (1..10).map { run ->
+            val d = device()
+            d.selectMenu(2, t0 + 100)
+            d.press(Button.A, t0 + 200)
+            d.press(Button.B, t0 + 300)
+            for (k in 0 until 4) d.shake(t0 + 3_500 + k * 200L) // Greymon megahit 4 → mega hit
+            d.tick(t0 + 300 + 7_000)
+            d.tick(t0 + 300 + 7_000 + 9_600 + 100) // 5 rounds × (800 + 14 × 80) ms, then the result screen
+            val name = Scenes.MEGAHIT_IMAGES.firstOrNull { Expect.place(sys(it), 0).rows.contentEquals(d.screen.lcd.rows) }
+            assertNotNull(name, "run $run: megahit image on screen\n${d.screen.lcd.toAscii()}")
+        }
+        println("megahit images over 10 mega hits: $shown")
+        assertTrue(shown.toSet().size > 1, "not always the same image: $shown")
     }
 
     // ── Battle ──
