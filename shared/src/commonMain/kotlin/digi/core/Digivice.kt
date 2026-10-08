@@ -1016,7 +1016,7 @@ class Digivice(
         const val SPEED_HACK_RATE = 300L
 
         /** Speed hack: how much faster the pet walks while time is flying */
-        const val SPEED_HACK_WALK = 4L
+        const val SPEED_HACK_WALK = 32L
     }
 }
 
