@@ -47,6 +47,7 @@ fun SettingsScreen(settings: Settings, scroll: ScrollState, onChanged: () -> Uni
     var haptics by remember { mutableStateOf(settings.haptics) }
     var alarms by remember { mutableStateOf(settings.alarms) }
     var hack by remember { mutableStateOf(settings.speedHack) }
+    val buzz = rememberHaptics()
 
     Column(
         Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 30.dp),
@@ -73,11 +74,14 @@ fun SettingsScreen(settings: Settings, scroll: ScrollState, onChanged: () -> Uni
         // Vibration / notifications
         Item("VIBRATION") { Toggle(haptics) { settings.haptics = !haptics; haptics = settings.haptics; onChanged() } }
         Item("ALERTS") { Toggle(alarms) { settings.alarms = !alarms; alarms = settings.alarms; onChanged() } }
-        // Classic Pendulum trick: a C key on the home screen fast-forwards time
-        Item("SPEED HACK") { Toggle(hack) { settings.speedHack = !hack; hack = settings.speedHack; onChanged() } }
 
         RoundKey("back", content = { BackIcon(Fg) }, onClick = onBack)
-        Spacer(Modifier.height(36.dp))
+
+        // Hidden past the end: keep scrolling and the Digivice's back cover turns up
+        Spacer(Modifier.height(140.dp))
+        // Classic Pendulum trick: open the back and pencil over the C contact → a C key on the home screen fast-forwards time
+        BackCover(hack, buzz) { on -> settings.speedHack = on; hack = on; onChanged() }
+        Spacer(Modifier.height(72.dp))
     }
 }
 
