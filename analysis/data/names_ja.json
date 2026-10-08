@@ -217,7 +217,7 @@
  "43": {
   "ja": "デラモン",
   "en": "Deramon",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "44": {
   "ja": "ジュレイモン",
@@ -535,9 +535,9 @@
   "confidence": "high"
  },
  "107": {
-  "ja": "ホーリードラモン",
-  "en": "Magnadramon",
-  "confidence": "medium"
+  "ja": "ホーリードラモン（No.107）",
+  "en": "Magnadramon (No.107)",
+  "confidence": "high"
  },
  "108": {
   "ja": "サーベルレオモン",
@@ -627,7 +627,7 @@
  "125": {
   "ja": "アノマロカリモン",
   "en": "Scorpiomon",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "126": {
   "ja": "ハンギョモン",
@@ -832,7 +832,7 @@
  "166": {
   "ja": "サイクロモン",
   "en": "Cyclonemon",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "167": {
   "ja": "デビドラモン",
@@ -1487,7 +1487,7 @@
  "297": {
   "ja": "ラブラモン",
   "en": "Labramon",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "298": {
   "ja": "シーサモン",
@@ -1737,7 +1737,7 @@
  "347": {
   "ja": "チビモン",
   "en": "DemiVeemon",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "348": {
   "ja": "アグモン（2006アニメ版）",
@@ -2012,7 +2012,7 @@
  "402": {
   "ja": "ベルフェモン：レイジモード",
   "en": "Belphemon: Rage Mode",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "403": {
   "ja": "イビルモン",
@@ -2382,7 +2382,7 @@
  "476": {
   "ja": "ディノビーモン",
   "en": "Dinobeemon",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "477": {
   "ja": "アサルトモン",
@@ -2657,7 +2657,7 @@
  "531": {
   "ja": "カブキモン",
   "en": "Kabukimon",
-  "confidence": "low"
+  "confidence": "high"
  },
  "532": {
   "ja": "バタフラモン",
@@ -3307,7 +3307,7 @@
  "661": {
   "ja": "インペリアルドラモン：ドラゴンモード（黒）",
   "en": "Imperialdramon: Dragon Mode (Black)",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "662": {
   "ja": "インペリアルドラモン：ファイターモード（黒）",
@@ -3361,8 +3361,8 @@
  },
  "672": {
   "ja": "ルークチェスモン",
-  "en": "Rook Chessmon (White)",
-  "confidence": "medium"
+  "en": "RookChessmon",
+  "confidence": "high"
  },
  "673": {
   "ja": "クイーンチェスモン",
@@ -3406,8 +3406,8 @@
  },
  "681": {
   "ja": "カリスモン",
-  "en": "Charismon",
-  "confidence": "medium"
+  "en": "Callismon",
+  "confidence": "high"
  },
  "682": {
   "ja": "ストライクドラモン",
@@ -3702,7 +3702,7 @@
  "740": {
   "ja": "テッカモン",
   "en": "Tekkamon",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "741": {
   "ja": "ポヨモン",

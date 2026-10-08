@@ -186,7 +186,7 @@ Helper function rules (original :5757-5830):
 |  | advanceEvo AND battles≤79, mistakes≤2 | ヴェノムヴァンデモン(72) [6] |
 |  | advanceEvo AND battles≤79, mistakes≥3 | トノサママメモン(412) [6] |
 | エンジェウーモン(87) [5] | advanceEvo AND battles≥80, mistakes≤2 | ディアナモン(259) [6] |
-|  | advanceEvo AND battles≥80, mistakes≥3 | ホーリードラモン(107) [6] |
+|  | advanceEvo AND battles≥80, mistakes≥3 | ホーリードラモン（No.107）(107) [6] |
 |  | advanceEvo AND battles≤79, mistakes≤2 | マリンエンジェモン(129) [6] |
 |  | advanceEvo AND battles≤79, mistakes≥3 | プラチナヌメモン(177) [6] |
 | モチモン(90) [2] | lucemon flag | ルーチェモン(233) [3] |
@@ -275,7 +275,7 @@ Helper function rules (original :5757-5830):
 |  | pastEvo[3]=ゴマモン(112) AND advanceEvo AND battles≤79, mistakes≤2 | マリンエンジェモン(129) [6] |
 |  | pastEvo[3]=ゴマモン(112) AND advanceEvo AND battles≤79, mistakes≥3 | プラチナヌメモン(177) [6] |
 |  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≥80, mistakes≤2 | ディアナモン(259) [6] |
-|  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≥80, mistakes≥3 | ホーリードラモン(107) [6] |
+|  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≥80, mistakes≥3 | ホーリードラモン（No.107）(107) [6] |
 |  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≤79, mistakes≤2 | マリンエンジェモン(129) [6] |
 |  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≤79, mistakes≥3 | プラチナヌメモン(177) [6] |
 |  | pastEvo[3]=other | — (no evolution) |
@@ -702,7 +702,7 @@ Helper function rules (original :5757-5830):
 |  | pastEvo[3]=ギザモン(164) AND advanceEvo AND battles≤79, mistakes≤2 | キャノンドラモン(192) [6] |
 |  | pastEvo[3]=ギザモン(164) AND advanceEvo AND battles≤79, mistakes≥3 | プラチナヌメモン(177) [6] |
 |  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≥80, mistakes≤2 | ディアナモン(259) [6] |
-|  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≥80, mistakes≥3 | ホーリードラモン(107) [6] |
+|  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≥80, mistakes≥3 | ホーリードラモン（No.107）(107) [6] |
 |  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≤79, mistakes≤2 | マリンエンジェモン(129) [6] |
 |  | pastEvo[3]=ルナモン(256) AND advanceEvo AND battles≤79, mistakes≥3 | プラチナヌメモン(177) [6] |
 |  | pastEvo[3]=オタマモン(93) AND advanceEvo AND battles≥80, mistakes≤2 | プクモン(132) [6] |
@@ -839,7 +839,7 @@ Helper function rules (original :5757-5830):
 |  | advanceEvo AND battles≤39, mistakes≤3 | ピッコロモン(103) [5] |
 |  | advanceEvo AND battles≤39, mistakes≥4 | ブラックキングヌメモン(176) [5] |
 | クレシェモン(258) [5] | advanceEvo AND battles≥80, mistakes≤2 | ディアナモン(259) [6] |
-|  | advanceEvo AND battles≥80, mistakes≥3 | ホーリードラモン(107) [6] |
+|  | advanceEvo AND battles≥80, mistakes≥3 | ホーリードラモン（No.107）(107) [6] |
 |  | advanceEvo AND battles≤79, mistakes≤2 | マリンエンジェモン(129) [6] |
 |  | advanceEvo AND battles≤79, mistakes≥3 | プラチナヌメモン(177) [6] |
 | シルフィーモン(267) [5] | advanceEvo | ヴァルキリモン(268) [6] |
