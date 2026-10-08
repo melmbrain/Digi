@@ -1,0 +1,18 @@
+.gradle/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+
+# Original app and third-party reference material (not ours to redistribute)
+*.apk
+*.pdf
+/DigiChart_HD.png
+/*.jpg
+__pycache__/
+*.pyc
+*.jks
+*.keystore

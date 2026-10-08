@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Back icon (pixel). Shape source: Pixelarticons "undo" (https://pixelarticons.com, MIT License,
+  Copyright (c) Gerrit Halfmann). Each 2×2 block of the 24×24 original reduced to 1 cell, giving 9×8 dots.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="27dp" android:height="24dp"
+    android:viewportWidth="9" android:viewportHeight="8">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M2,0h1v1h-1zM1,1h1v1h-1zM0,2h1v1h-1zM1,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM1,3h1v1h-1zM7,3h1v1h-1zM2,4h1v1h-1zM7,4h1v1h-1zM7,5h1v1h-1zM7,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1z" />
+</vector>

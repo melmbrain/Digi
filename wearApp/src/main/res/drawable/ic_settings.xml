@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings icon (pixel gear 10×10). Replaces the original menu #6 (save icon, "coming soon"), repurposed as watch settings -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp" android:height="30dp"
+    android:viewportWidth="10" android:viewportHeight="10">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M3,0h1v1h-1zM6,0h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM1,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM0,4h1v1h-1zM1,4h1v1h-1zM2,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM0,5h1v1h-1zM1,5h1v1h-1zM2,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM1,7h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM3,9h1v1h-1zM6,9h1v1h-1z" />
+</vector>

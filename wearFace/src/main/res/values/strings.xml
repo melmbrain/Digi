@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Digi Digivice</string>
+    <string name="open_label">Digimon (tap to open)</string>
+    <string name="status_label">Digimon status</string>
+</resources>
