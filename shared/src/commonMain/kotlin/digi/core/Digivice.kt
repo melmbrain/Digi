@@ -55,6 +55,10 @@ class Digivice(
     private var cleanCursor = 0
     /** Time of last button input (original countDown = 10 → default screen after 10 s) */
     private var lastInput = 0L
+
+    /** Speed hack: game seconds still to play out fast, and when they were last played (real ms) */
+    private var hackQueue = 0L
+    private var hackLastMs = 0L
     private var started = false
     /** Reference time for default-screen motion (motion = (now - anchor) / 500) */
     private var idleAnchor = 0L
@@ -409,6 +413,7 @@ class Digivice(
             if (other.id == slotId) continue
             Engine.advance(other, save, other.gameEpoch(now), clock, rng, data, evolution).forEach { onBackgroundEvent(it, other, now) }
         }
+        runSpeedHack(now)
         val p = pet
 
         var guard = 0
@@ -623,22 +628,43 @@ class Digivice(
 
     /**
      * New: C-button speed hack, recreating the classic Pendulum trick (short the C contact, mash C on the home screen).
-     * Each press moves this pet's clock ahead by up to [SPEED_HACK_SECONDS], one second at a time,
-     * and stops at the first event (call, poop, sleep, evolution, …) so it plays out normally.
-     * Does nothing while something needs attention (call, poop, sickness, sleep, near death) — deal with it first.
+     * Not a skip: each press adds [SPEED_HACK_SECONDS] of game time that then plays out fast, at [SPEED_HACK_RATE]× real time,
+     * in [update]. Keep mashing to keep it running; the queue is capped so it winds down soon after you stop.
+     * Any event (call, poop, sleep, evolution, …) stops it so it plays out normally.
+     * Refused while something needs attention (call, poop, sickness, sleep, near death) — deal with it first.
      */
     private fun speedHack(now: Long) {
-        val p = pet
-        val blocked = p.isDead || (p.isEgg && p.life == 0L) || p.asleep || p.dying || p.sick || p.poop > 0 ||
-            p.alarmHungerActive || p.alarmStrengthActive || p.alarmSleepActive
-        if (blocked) {
+        if (speedHackBlocked()) {
             cues += Cue.REFUSE
+            hackQueue = 0L
             return
         }
-        for (k in 0 until SPEED_HACK_SECONDS) {
+        if (hackQueue == 0L) hackLastMs = now
+        hackQueue = minOf(hackQueue + SPEED_HACK_SECONDS, SPEED_HACK_MAX_QUEUE)
+    }
+
+    private fun speedHackBlocked(): Boolean {
+        val p = pet
+        return p.isDead || (p.isEgg && p.life == 0L) || p.asleep || p.dying || p.sick || p.poop > 0 ||
+            p.alarmHungerActive || p.alarmStrengthActive || p.alarmSleepActive
+    }
+
+    /** Plays out queued speed-hack time: moves this pet's clock ahead one second at a time, stopping at the first event */
+    private fun runSpeedHack(now: Long) {
+        if (hackQueue <= 0L) return
+        if (mode != Mode.Idle || speedHackBlocked()) {
+            hackQueue = 0L
+            return
+        }
+        val due = ((now - hackLastMs) * SPEED_HACK_RATE / 1000).coerceAtMost(hackQueue)
+        if (due <= 0L) return
+        hackLastMs = now
+        for (k in 0 until due) {
             slot.clockOffsetSeconds += 1
+            hackQueue -= 1
             val events = Engine.advance(slot, save, slot.gameEpoch(now), clock, rng, data, evolution)
             if (events.isNotEmpty()) {
+                hackQueue = 0L
                 events.forEach { onEvent(it, now) }
                 return
             }
@@ -977,8 +1003,14 @@ class Digivice(
         /** Events older than this are skipped without animation */
         const val LIVE_MS = 5_000L
 
-        /** Game time one speed-hack press skips at most (10 minutes) */
-        const val SPEED_HACK_SECONDS = 600
+        /** Game time one speed-hack press adds (10 minutes), played out fast */
+        const val SPEED_HACK_SECONDS = 600L
+
+        /** Speed hack playback speed: game seconds per real second (10 min of game time in 2 s) */
+        const val SPEED_HACK_RATE = 300L
+
+        /** Speed hack queue cap (2 presses' worth), so time stops flying ~4 s after you stop mashing */
+        const val SPEED_HACK_MAX_QUEUE = 1_200L
     }
 }
 
