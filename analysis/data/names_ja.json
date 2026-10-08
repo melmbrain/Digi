@@ -1,0 +1,3762 @@
+{
+ "0": {
+  "ja": "デジタマ",
+  "en": "",
+  "confidence": "medium"
+ },
+ "1": {
+  "ja": "モクモン",
+  "en": "Mokumon",
+  "confidence": "high"
+ },
+ "2": {
+  "ja": "プチメラモン",
+  "en": "DemiMeramon",
+  "confidence": "high"
+ },
+ "3": {
+  "ja": "バクモン",
+  "en": "Tapirmon",
+  "confidence": "high"
+ },
+ "4": {
+  "ja": "キャンドモン",
+  "en": "Candlemon",
+  "confidence": "high"
+ },
+ "5": {
+  "ja": "ピコデビモン",
+  "en": "DemiDevimon",
+  "confidence": "high"
+ },
+ "6": {
+  "ja": "ハヌモン",
+  "en": "Apemon",
+  "confidence": "high"
+ },
+ "7": {
+  "ja": "ガルルモン",
+  "en": "Garurumon",
+  "confidence": "high"
+ },
+ "8": {
+  "ja": "メラモン",
+  "en": "Meramon",
+  "confidence": "high"
+ },
+ "9": {
+  "ja": "ウィザーモン",
+  "en": "Wizardmon",
+  "confidence": "high"
+ },
+ "10": {
+  "ja": "デビモン",
+  "en": "Devimon",
+  "confidence": "high"
+ },
+ "11": {
+  "ja": "バケモン",
+  "en": "Bakemon",
+  "confidence": "high"
+ },
+ "12": {
+  "ja": "ドクグモン",
+  "en": "Dokugumon",
+  "confidence": "high"
+ },
+ "13": {
+  "ja": "マンモン",
+  "en": "Mammothmon",
+  "confidence": "high"
+ },
+ "14": {
+  "ja": "ワーガルルモン",
+  "en": "WereGarurumon",
+  "confidence": "high"
+ },
+ "15": {
+  "ja": "デスメラモン",
+  "en": "SkullMeramon",
+  "confidence": "high"
+ },
+ "16": {
+  "ja": "パンプモン",
+  "en": "Pumpkinmon",
+  "confidence": "high"
+ },
+ "17": {
+  "ja": "ヴァンデモン",
+  "en": "Myotismon",
+  "confidence": "high"
+ },
+ "18": {
+  "ja": "ファントモン",
+  "en": "Phantomon",
+  "confidence": "high"
+ },
+ "19": {
+  "ja": "レディーデビモン",
+  "en": "LadyDevimon",
+  "confidence": "high"
+ },
+ "20": {
+  "ja": "スカルマンモン",
+  "en": "SkullMammothmon",
+  "confidence": "high"
+ },
+ "21": {
+  "ja": "ボルトモン",
+  "en": "Boltmon",
+  "confidence": "high"
+ },
+ "22": {
+  "ja": "ピエモン",
+  "en": "Piedmon",
+  "confidence": "high"
+ },
+ "23": {
+  "ja": "デーモン",
+  "en": "Creepymon",
+  "confidence": "high"
+ },
+ "24": {
+  "ja": "デジタマ（No.24）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "25": {
+  "ja": "デジタマ（No.25）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "26": {
+  "ja": "デジタマ（No.26）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "27": {
+  "ja": "デジタマ（No.27）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "28": {
+  "ja": "デジタマ（No.28）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "29": {
+  "ja": "ニョキモン",
+  "en": "Nyokimon",
+  "confidence": "high"
+ },
+ "30": {
+  "ja": "ピョコモン",
+  "en": "Yokomon",
+  "confidence": "high"
+ },
+ "31": {
+  "ja": "ピヨモン",
+  "en": "Biyomon",
+  "confidence": "high"
+ },
+ "32": {
+  "ja": "フローラモン",
+  "en": "Floramon",
+  "confidence": "high"
+ },
+ "33": {
+  "ja": "マッシュモン",
+  "en": "Mushroomon",
+  "confidence": "high"
+ },
+ "34": {
+  "ja": "ブイドラモン",
+  "en": "Veedramon",
+  "confidence": "high"
+ },
+ "35": {
+  "ja": "バードラモン",
+  "en": "Birdramon",
+  "confidence": "high"
+ },
+ "36": {
+  "ja": "トゲモン",
+  "en": "Togemon",
+  "confidence": "high"
+ },
+ "37": {
+  "ja": "キウイモン",
+  "en": "Kiwimon",
+  "confidence": "high"
+ },
+ "38": {
+  "ja": "ウッドモン",
+  "en": "Woodmon",
+  "confidence": "high"
+ },
+ "39": {
+  "ja": "レッドベジーモン",
+  "en": "RedVegiemon",
+  "confidence": "high"
+ },
+ "40": {
+  "ja": "パルモン",
+  "en": "Palmon",
+  "confidence": "high"
+ },
+ "41": {
+  "ja": "エアロブイドラモン",
+  "en": "AeroVeedramon",
+  "confidence": "high"
+ },
+ "42": {
+  "ja": "ガルダモン",
+  "en": "Garudamon",
+  "confidence": "high"
+ },
+ "43": {
+  "ja": "デラモン",
+  "en": "Deramon",
+  "confidence": "medium"
+ },
+ "44": {
+  "ja": "ジュレイモン",
+  "en": "Cherrymon",
+  "confidence": "high"
+ },
+ "45": {
+  "ja": "ガーベモン",
+  "en": "Garbagemon",
+  "confidence": "high"
+ },
+ "46": {
+  "ja": "リリモン",
+  "en": "Lillymon",
+  "confidence": "high"
+ },
+ "47": {
+  "ja": "ホウオウモン",
+  "en": "Phoenixmon",
+  "confidence": "high"
+ },
+ "48": {
+  "ja": "グリフォモン",
+  "en": "Gryphonmon",
+  "confidence": "high"
+ },
+ "49": {
+  "ja": "ロゼモン",
+  "en": "Rosemon",
+  "confidence": "high"
+ },
+ "50": {
+  "ja": "ピノッキモン",
+  "en": "Puppetmon",
+  "confidence": "high"
+ },
+ "51": {
+  "ja": "チョロモン",
+  "en": "Choromon",
+  "confidence": "high"
+ },
+ "52": {
+  "ja": "カプリモン",
+  "en": "Kapurimon",
+  "confidence": "high"
+ },
+ "53": {
+  "ja": "トイアグモン",
+  "en": "Toy Agumon",
+  "confidence": "high"
+ },
+ "54": {
+  "ja": "コクワモン",
+  "en": "Kokuwamon",
+  "confidence": "high"
+ },
+ "55": {
+  "ja": "ハグルモン",
+  "en": "Hagurumon",
+  "confidence": "high"
+ },
+ "56": {
+  "ja": "グレイモン",
+  "en": "Greymon",
+  "confidence": "high"
+ },
+ "57": {
+  "ja": "タンクモン",
+  "en": "Tankmon",
+  "confidence": "high"
+ },
+ "58": {
+  "ja": "サンダーボールモン",
+  "en": "Thundermon",
+  "confidence": "high"
+ },
+ "59": {
+  "ja": "クロックモン",
+  "en": "Clockmon",
+  "confidence": "high"
+ },
+ "60": {
+  "ja": "ガードロモン",
+  "en": "Guardromon",
+  "confidence": "high"
+ },
+ "61": {
+  "ja": "メカノリモン",
+  "en": "Mekanorimon",
+  "confidence": "high"
+ },
+ "62": {
+  "ja": "メタルグレイモン",
+  "en": "MetalGreymon (Vaccine)",
+  "confidence": "high"
+ },
+ "63": {
+  "ja": "アンドロモン",
+  "en": "Andromon",
+  "confidence": "high"
+ },
+ "64": {
+  "ja": "サイバードラモン",
+  "en": "Cyberdramon",
+  "confidence": "high"
+ },
+ "65": {
+  "ja": "ナイトモン",
+  "en": "Knightmon",
+  "confidence": "high"
+ },
+ "66": {
+  "ja": "ビッグマメモン",
+  "en": "BigMamemon",
+  "confidence": "high"
+ },
+ "67": {
+  "ja": "メガドラモン",
+  "en": "Megadramon",
+  "confidence": "high"
+ },
+ "68": {
+  "ja": "ワルもんざえモン",
+  "en": "WaruMonzaemon",
+  "confidence": "high"
+ },
+ "69": {
+  "ja": "ウォーグレイモン",
+  "en": "WarGreymon",
+  "confidence": "high"
+ },
+ "70": {
+  "ja": "メタルガルルモン",
+  "en": "MetalGarurumon",
+  "confidence": "high"
+ },
+ "71": {
+  "ja": "ムゲンドラモン",
+  "en": "Machinedramon",
+  "confidence": "high"
+ },
+ "72": {
+  "ja": "ヴェノムヴァンデモン",
+  "en": "VenomMyotismon",
+  "confidence": "high"
+ },
+ "73": {
+  "ja": "ブロッサモン",
+  "en": "Blossomon",
+  "confidence": "high"
+ },
+ "74": {
+  "ja": "リボルモン",
+  "en": "Deputymon",
+  "confidence": "high"
+ },
+ "75": {
+  "ja": "ユキミボタモン",
+  "en": "YukimiBotamon",
+  "confidence": "high"
+ },
+ "76": {
+  "ja": "ニャロモン",
+  "en": "Nyaromon",
+  "confidence": "high"
+ },
+ "77": {
+  "ja": "アグモン",
+  "en": "Agumon",
+  "confidence": "high"
+ },
+ "78": {
+  "ja": "ガブモン",
+  "en": "Gabumon",
+  "confidence": "high"
+ },
+ "79": {
+  "ja": "プロットモン",
+  "en": "Salamon",
+  "confidence": "high"
+ },
+ "80": {
+  "ja": "レオモン",
+  "en": "Leomon",
+  "confidence": "high"
+ },
+ "81": {
+  "ja": "イガモン",
+  "en": "Ninjamon",
+  "confidence": "high"
+ },
+ "82": {
+  "ja": "エンジェモン",
+  "en": "Angemon",
+  "confidence": "high"
+ },
+ "83": {
+  "ja": "テイルモン",
+  "en": "Gatomon",
+  "confidence": "high"
+ },
+ "84": {
+  "ja": "アシュラモン",
+  "en": "Asuramon",
+  "confidence": "high"
+ },
+ "85": {
+  "ja": "メタルマメモン",
+  "en": "Metal Mamemon",
+  "confidence": "high"
+ },
+ "86": {
+  "ja": "ホーリーエンジェモン",
+  "en": "MagnaAngemon",
+  "confidence": "high"
+ },
+ "87": {
+  "ja": "エンジェウーモン",
+  "en": "Angewomon",
+  "confidence": "high"
+ },
+ "88": {
+  "ja": "オメガモン",
+  "en": "Omnimon",
+  "confidence": "high"
+ },
+ "89": {
+  "ja": "バブモン",
+  "en": "Pabumon",
+  "confidence": "high"
+ },
+ "90": {
+  "ja": "モチモン",
+  "en": "Motimon",
+  "confidence": "high"
+ },
+ "91": {
+  "ja": "テントモン",
+  "en": "Tentomon",
+  "confidence": "high"
+ },
+ "92": {
+  "ja": "ゴツモン",
+  "en": "Gotsumon",
+  "confidence": "high"
+ },
+ "93": {
+  "ja": "オタマモン",
+  "en": "Otamamon",
+  "confidence": "high"
+ },
+ "94": {
+  "ja": "カブテリモン",
+  "en": "Kabuterimon",
+  "confidence": "high"
+ },
+ "95": {
+  "ja": "トータモン",
+  "en": "Tortomon",
+  "confidence": "high"
+ },
+ "96": {
+  "ja": "モノクロモン",
+  "en": "Monochromon",
+  "confidence": "high"
+ },
+ "97": {
+  "ja": "スターモン",
+  "en": "Starmon",
+  "confidence": "high"
+ },
+ "98": {
+  "ja": "クワガーモン",
+  "en": "Kuwagamon",
+  "confidence": "high"
+ },
+ "99": {
+  "ja": "ゲコモン",
+  "en": "Gekomon",
+  "confidence": "high"
+ },
+ "100": {
+  "ja": "アトラーカブテリモン（赤）",
+  "en": "MegaKabuterimon (Red)",
+  "confidence": "high"
+ },
+ "101": {
+  "ja": "ジャガモン",
+  "en": "Jagamon",
+  "confidence": "high"
+ },
+ "102": {
+  "ja": "トリケラモン",
+  "en": "Triceramon",
+  "confidence": "high"
+ },
+ "103": {
+  "ja": "ピッコロモン",
+  "en": "Piximon",
+  "confidence": "high"
+ },
+ "104": {
+  "ja": "オオクワモン",
+  "en": "Okuwamon",
+  "confidence": "high"
+ },
+ "105": {
+  "ja": "トノサマゲコモン",
+  "en": "ShogunGekomon",
+  "confidence": "high"
+ },
+ "106": {
+  "ja": "ヘラクルカブテリモン",
+  "en": "HerculesKabuterimon",
+  "confidence": "high"
+ },
+ "107": {
+  "ja": "ホーリードラモン",
+  "en": "Magnadramon",
+  "confidence": "medium"
+ },
+ "108": {
+  "ja": "サーベルレオモン",
+  "en": "SaberLeomon",
+  "confidence": "high"
+ },
+ "109": {
+  "ja": "メタルエテモン",
+  "en": "Metal Etemon",
+  "confidence": "high"
+ },
+ "110": {
+  "ja": "ピチモン",
+  "en": "Pichimon",
+  "confidence": "high"
+ },
+ "111": {
+  "ja": "プカモン",
+  "en": "Bukamon",
+  "confidence": "high"
+ },
+ "112": {
+  "ja": "ゴマモン",
+  "en": "Gomamon",
+  "confidence": "high"
+ },
+ "113": {
+  "ja": "ガニモン",
+  "en": "Crabmon",
+  "confidence": "high"
+ },
+ "114": {
+  "ja": "シャコモン",
+  "en": "Syakomon",
+  "confidence": "high"
+ },
+ "115": {
+  "ja": "イッカクモン",
+  "en": "Ikkakumon",
+  "confidence": "high"
+ },
+ "116": {
+  "ja": "ルカモン",
+  "en": "Dolphmon",
+  "confidence": "high"
+ },
+ "117": {
+  "ja": "シードラモン",
+  "en": "Seadramon",
+  "confidence": "high"
+ },
+ "118": {
+  "ja": "シーラモン",
+  "en": "Coelamon",
+  "confidence": "high"
+ },
+ "119": {
+  "ja": "エビドラモン",
+  "en": "Ebidramon",
+  "confidence": "high"
+ },
+ "120": {
+  "ja": "ゲソモン",
+  "en": "Gesomon",
+  "confidence": "high"
+ },
+ "121": {
+  "ja": "オクタモン",
+  "en": "Octomon",
+  "confidence": "high"
+ },
+ "122": {
+  "ja": "ズドモン",
+  "en": "Zudomon",
+  "confidence": "high"
+ },
+ "123": {
+  "ja": "ホエーモン",
+  "en": "Whamon",
+  "confidence": "high"
+ },
+ "124": {
+  "ja": "メガシードラモン",
+  "en": "Mega Seadramon",
+  "confidence": "high"
+ },
+ "125": {
+  "ja": "アノマロカリモン",
+  "en": "Scorpiomon",
+  "confidence": "medium"
+ },
+ "126": {
+  "ja": "ハンギョモン",
+  "en": "Divermon",
+  "confidence": "high"
+ },
+ "127": {
+  "ja": "マリンデビモン",
+  "en": "MarineDevimon",
+  "confidence": "high"
+ },
+ "128": {
+  "ja": "ダゴモン",
+  "en": "Dragomon",
+  "confidence": "high"
+ },
+ "129": {
+  "ja": "マリンエンジェモン",
+  "en": "MarineAngemon",
+  "confidence": "high"
+ },
+ "130": {
+  "ja": "メタルシードラモン",
+  "en": "Metal Seadramon",
+  "confidence": "high"
+ },
+ "131": {
+  "ja": "プレシオモン",
+  "en": "Plesiomon",
+  "confidence": "high"
+ },
+ "132": {
+  "ja": "プクモン",
+  "en": "Pukumon",
+  "confidence": "high"
+ },
+ "133": {
+  "ja": "コロモン",
+  "en": "Koromon",
+  "confidence": "high"
+ },
+ "134": {
+  "ja": "ベタモン",
+  "en": "Betamon",
+  "confidence": "high"
+ },
+ "135": {
+  "ja": "ティラノモン",
+  "en": "Tyrannomon",
+  "confidence": "high"
+ },
+ "136": {
+  "ja": "エアドラモン",
+  "en": "Airdramon",
+  "confidence": "high"
+ },
+ "137": {
+  "ja": "ヌメモン",
+  "en": "Numemon",
+  "confidence": "high"
+ },
+ "138": {
+  "ja": "マメモン",
+  "en": "Mamemon",
+  "confidence": "high"
+ },
+ "139": {
+  "ja": "もんざえモン",
+  "en": "Monzaemon",
+  "confidence": "high"
+ },
+ "140": {
+  "ja": "ツノモン",
+  "en": "Tsunomon",
+  "confidence": "high"
+ },
+ "141": {
+  "ja": "エレキモン",
+  "en": "Elecmon",
+  "confidence": "high"
+ },
+ "142": {
+  "ja": "ユキダルモン",
+  "en": "Frigimon",
+  "confidence": "high"
+ },
+ "143": {
+  "ja": "スカルグレイモン",
+  "en": "SkullGreymon",
+  "confidence": "high"
+ },
+ "144": {
+  "ja": "エクスティラノモン",
+  "en": "ExTyrannomon",
+  "confidence": "high"
+ },
+ "145": {
+  "ja": "ベーダモン",
+  "en": "Vademon",
+  "confidence": "high"
+ },
+ "146": {
+  "ja": "トコモン",
+  "en": "Tokomon",
+  "confidence": "high"
+ },
+ "147": {
+  "ja": "パタモン",
+  "en": "Patamon",
+  "confidence": "high"
+ },
+ "148": {
+  "ja": "クネモン",
+  "en": "Kunemon",
+  "confidence": "high"
+ },
+ "149": {
+  "ja": "ユニモン",
+  "en": "Unimon",
+  "confidence": "high"
+ },
+ "150": {
+  "ja": "ケンタルモン",
+  "en": "Centarumon",
+  "confidence": "high"
+ },
+ "151": {
+  "ja": "オーガモン",
+  "en": "Ogremon",
+  "confidence": "high"
+ },
+ "152": {
+  "ja": "シェルモン",
+  "en": "Shellmon",
+  "confidence": "high"
+ },
+ "153": {
+  "ja": "ドリモゲモン",
+  "en": "Drimogemon",
+  "confidence": "high"
+ },
+ "154": {
+  "ja": "スカモン",
+  "en": "Sukamon",
+  "confidence": "high"
+ },
+ "155": {
+  "ja": "ギロモン",
+  "en": "Giromon",
+  "confidence": "high"
+ },
+ "156": {
+  "ja": "エテモン",
+  "en": "Etemon",
+  "confidence": "high"
+ },
+ "157": {
+  "ja": "タネモン",
+  "en": "Tanemon",
+  "confidence": "high"
+ },
+ "158": {
+  "ja": "コカトリモン",
+  "en": "Kokatorimon",
+  "confidence": "high"
+ },
+ "159": {
+  "ja": "モジャモン",
+  "en": "Mojyamon",
+  "confidence": "high"
+ },
+ "160": {
+  "ja": "ナニモン",
+  "en": "Nanimon",
+  "confidence": "high"
+ },
+ "161": {
+  "ja": "デジタマモン",
+  "en": "Digitamamon",
+  "confidence": "high"
+ },
+ "162": {
+  "ja": "パグモン",
+  "en": "Pagumon",
+  "confidence": "high"
+ },
+ "163": {
+  "ja": "ガジモン",
+  "en": "Gazimon",
+  "confidence": "high"
+ },
+ "164": {
+  "ja": "ギザモン",
+  "en": "Gizamon",
+  "confidence": "high"
+ },
+ "165": {
+  "ja": "ダークティラノモン",
+  "en": "DarkTyrannomon",
+  "confidence": "high"
+ },
+ "166": {
+  "ja": "サイクロモン",
+  "en": "Cyclonemon",
+  "confidence": "medium"
+ },
+ "167": {
+  "ja": "デビドラモン",
+  "en": "Devidramon",
+  "confidence": "high"
+ },
+ "168": {
+  "ja": "タスクモン",
+  "en": "Tuskmon",
+  "confidence": "high"
+ },
+ "169": {
+  "ja": "フライモン",
+  "en": "Flymon",
+  "confidence": "high"
+ },
+ "170": {
+  "ja": "デルタモン",
+  "en": "Deltamon",
+  "confidence": "high"
+ },
+ "171": {
+  "ja": "レアモン",
+  "en": "Raremon",
+  "confidence": "high"
+ },
+ "172": {
+  "ja": "メタルティラノモン",
+  "en": "MetalTyrannomon",
+  "confidence": "high"
+ },
+ "173": {
+  "ja": "ナノモン",
+  "en": "Datamon",
+  "confidence": "high"
+ },
+ "174": {
+  "ja": "ブラックテイルモン",
+  "en": "BlackGatomon",
+  "confidence": "high"
+ },
+ "175": {
+  "ja": "カラツキヌメモン",
+  "en": "ShellNumemon",
+  "confidence": "high"
+ },
+ "176": {
+  "ja": "ブラックキングヌメモン",
+  "en": "BlackKingNumemon",
+  "confidence": "high"
+ },
+ "177": {
+  "ja": "プラチナヌメモン",
+  "en": "PlatinumNumemon",
+  "confidence": "high"
+ },
+ "178": {
+  "ja": "プリンスマメモン",
+  "en": "Prince Mamemon",
+  "confidence": "high"
+ },
+ "179": {
+  "ja": "スーパースターモン",
+  "en": "Superstarmon",
+  "confidence": "high"
+ },
+ "180": {
+  "ja": "ヴァイクモン",
+  "en": "Vikemon",
+  "confidence": "high"
+ },
+ "181": {
+  "ja": "セラフィモン",
+  "en": "Seraphimon",
+  "confidence": "high"
+ },
+ "182": {
+  "ja": "オファニモン",
+  "en": "Ophanimon",
+  "confidence": "high"
+ },
+ "183": {
+  "ja": "アルフォースブイドラモン",
+  "en": "UlforceVeedramon",
+  "confidence": "high"
+ },
+ "184": {
+  "ja": "ブラックウォーグレイモン",
+  "en": "BlackWarGreymon",
+  "confidence": "high"
+ },
+ "185": {
+  "ja": "デビタマモン",
+  "en": "Devitamamon",
+  "confidence": "high"
+ },
+ "186": {
+  "ja": "イーバモン",
+  "en": "EBEmon",
+  "confidence": "high"
+ },
+ "187": {
+  "ja": "ハイアンドロモン",
+  "en": "HiAndromon",
+  "confidence": "high"
+ },
+ "188": {
+  "ja": "ジャスティモン",
+  "en": "Justimon: Accel Arm",
+  "confidence": "high"
+ },
+ "189": {
+  "ja": "キングエテモン",
+  "en": "KingEtemon",
+  "confidence": "high"
+ },
+ "190": {
+  "ja": "ロードナイトモン",
+  "en": "LordKnightmon",
+  "confidence": "high"
+ },
+ "191": {
+  "ja": "リリスモン",
+  "en": "Lilithmon",
+  "confidence": "high"
+ },
+ "192": {
+  "ja": "キャノンドラモン",
+  "en": "Cannondramon",
+  "confidence": "high"
+ },
+ "193": {
+  "ja": "デスモン",
+  "en": "Ghoulmon",
+  "confidence": "high"
+ },
+ "194": {
+  "ja": "インプモン",
+  "en": "Impmon",
+  "confidence": "high"
+ },
+ "195": {
+  "ja": "ベルゼブモン",
+  "en": "Beelzemon",
+  "confidence": "high"
+ },
+ "196": {
+  "ja": "カオスドラモン",
+  "en": "Chaosdramon",
+  "confidence": "high"
+ },
+ "197": {
+  "ja": "キメラモン",
+  "en": "Kimeramon",
+  "confidence": "high"
+ },
+ "198": {
+  "ja": "ミレニアモン",
+  "en": "Millenniummon",
+  "confidence": "high"
+ },
+ "199": {
+  "ja": "ムーンミレニアモン",
+  "en": "MoonMillenniummon",
+  "confidence": "high"
+ },
+ "200": {
+  "ja": "ズィードミレニアモン",
+  "en": "ZeedMillenniummon",
+  "confidence": "high"
+ },
+ "201": {
+  "ja": "グラップレオモン",
+  "en": "GrapLeomon",
+  "confidence": "high"
+ },
+ "202": {
+  "ja": "ネプトゥーンモン",
+  "en": "Neptunemon",
+  "confidence": "high"
+ },
+ "203": {
+  "ja": "リヴァイアモン",
+  "en": "Leviamon",
+  "confidence": "high"
+ },
+ "204": {
+  "ja": "ブイモン",
+  "en": "Veemon",
+  "confidence": "high"
+ },
+ "205": {
+  "ja": "エクスブイモン",
+  "en": "ExVeemon",
+  "confidence": "high"
+ },
+ "206": {
+  "ja": "パイルドラモン",
+  "en": "Paildramon",
+  "confidence": "high"
+ },
+ "207": {
+  "ja": "インペリアルドラモン：ドラゴンモード",
+  "en": "Imperialdramon Dragon Mode",
+  "confidence": "high"
+ },
+ "208": {
+  "ja": "インペリアルドラモン：ファイターモード",
+  "en": "Imperialdramon: Fighter Mode",
+  "confidence": "high"
+ },
+ "209": {
+  "ja": "インペリアルドラモン：パラディンモード",
+  "en": "Imperialdramon: Paladin Mode",
+  "confidence": "high"
+ },
+ "210": {
+  "ja": "ワームモン",
+  "en": "Wormmon",
+  "confidence": "high"
+ },
+ "211": {
+  "ja": "スティングモン",
+  "en": "Stingmon",
+  "confidence": "high"
+ },
+ "212": {
+  "ja": "グランクワガーモン",
+  "en": "Gran Kuwagamon",
+  "confidence": "high"
+ },
+ "213": {
+  "ja": "グランディスクワガーモン",
+  "en": "GrandisKuwagamon",
+  "confidence": "high"
+ },
+ "214": {
+  "ja": "オメガモン（X抗体）",
+  "en": "Omnimon (X Antibody)",
+  "confidence": "high"
+ },
+ "215": {
+  "ja": "ベルゼブモン：ブラストモード",
+  "en": "Beelzemon: Blast Mode",
+  "confidence": "high"
+ },
+ "216": {
+  "ja": "デーモン超究極体",
+  "en": "Demon Super Ultimate",
+  "confidence": "high"
+ },
+ "217": {
+  "ja": "ベリアルヴァンデモン",
+  "en": "MaloMyotismon",
+  "confidence": "high"
+ },
+ "218": {
+  "ja": "クラモン",
+  "en": "Kuramon",
+  "confidence": "high"
+ },
+ "219": {
+  "ja": "ツメモン",
+  "en": "Tsumemon",
+  "confidence": "high"
+ },
+ "220": {
+  "ja": "ケラモン",
+  "en": "Keramon",
+  "confidence": "high"
+ },
+ "221": {
+  "ja": "クリサリモン",
+  "en": "Kurisarimon",
+  "confidence": "high"
+ },
+ "222": {
+  "ja": "インフェルモン",
+  "en": "Infermon",
+  "confidence": "high"
+ },
+ "223": {
+  "ja": "ディアボロモン",
+  "en": "Diaboromon",
+  "confidence": "high"
+ },
+ "224": {
+  "ja": "アーマゲモン",
+  "en": "Armageddemon",
+  "confidence": "high"
+ },
+ "225": {
+  "ja": "ミスティモン",
+  "en": "Mistymon",
+  "confidence": "high"
+ },
+ "226": {
+  "ja": "デュナスモン",
+  "en": "Dynasmon",
+  "confidence": "high"
+ },
+ "227": {
+  "ja": "デジタマ（No.227）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "228": {
+  "ja": "デジタマ（No.228）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "229": {
+  "ja": "テリアモン",
+  "en": "Terriermon",
+  "confidence": "high"
+ },
+ "230": {
+  "ja": "ガルゴモン",
+  "en": "Gargomon",
+  "confidence": "high"
+ },
+ "231": {
+  "ja": "ラピッドモン",
+  "en": "Rapidmon",
+  "confidence": "high"
+ },
+ "232": {
+  "ja": "セントガルゴモン",
+  "en": "MegaGargomon",
+  "confidence": "high"
+ },
+ "233": {
+  "ja": "ルーチェモン",
+  "en": "Lucemon",
+  "confidence": "high"
+ },
+ "234": {
+  "ja": "ルーチェモン：フォールダウンモード",
+  "en": "Lucemon: Chaos Mode",
+  "confidence": "high"
+ },
+ "235": {
+  "ja": "ルーチェモン：サタンモード",
+  "en": "Lucemon: Satan Mode",
+  "confidence": "high"
+ },
+ "236": {
+  "ja": "アイスモン",
+  "en": "Icemon",
+  "confidence": "high"
+ },
+ "237": {
+  "ja": "インセキモン",
+  "en": "Meteormon",
+  "confidence": "high"
+ },
+ "238": {
+  "ja": "ブラストモン",
+  "en": "Blastmon",
+  "confidence": "high"
+ },
+ "239": {
+  "ja": "ボルケーモン",
+  "en": "Volcanomon",
+  "confidence": "high"
+ },
+ "240": {
+  "ja": "パイルボルケーモン",
+  "en": "PileVolcanomon",
+  "confidence": "high"
+ },
+ "241": {
+  "ja": "デジタマ（No.241）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "242": {
+  "ja": "ガオモン",
+  "en": "Gaomon",
+  "confidence": "high"
+ },
+ "243": {
+  "ja": "ガオガモン",
+  "en": "Gaogamon",
+  "confidence": "high"
+ },
+ "244": {
+  "ja": "マッハガオガモン",
+  "en": "MachGaogamon",
+  "confidence": "high"
+ },
+ "245": {
+  "ja": "ミラージュガオガモン",
+  "en": "MirageGaogamon",
+  "confidence": "high"
+ },
+ "246": {
+  "ja": "ミラージュガオガモン：バーストモード",
+  "en": "MirageGaogamon: Burst Mode",
+  "confidence": "high"
+ },
+ "247": {
+  "ja": "レナモン",
+  "en": "Renamon",
+  "confidence": "high"
+ },
+ "248": {
+  "ja": "キュウビモン",
+  "en": "Kyubimon",
+  "confidence": "high"
+ },
+ "249": {
+  "ja": "タオモン",
+  "en": "Taomon",
+  "confidence": "high"
+ },
+ "250": {
+  "ja": "サクヤモン",
+  "en": "Sakuyamon",
+  "confidence": "high"
+ },
+ "251": {
+  "ja": "チャップモン",
+  "en": "Chapmon",
+  "confidence": "high"
+ },
+ "252": {
+  "ja": "カメモン",
+  "en": "Kamemon",
+  "confidence": "high"
+ },
+ "253": {
+  "ja": "ガワッパモン",
+  "en": "Gawappamon",
+  "confidence": "high"
+ },
+ "254": {
+  "ja": "シャウジンモン",
+  "en": "Shaujinmon",
+  "confidence": "high"
+ },
+ "255": {
+  "ja": "ジャンボガメモン",
+  "en": "JumboGamemon",
+  "confidence": "high"
+ },
+ "256": {
+  "ja": "ルナモン",
+  "en": "Lunamon",
+  "confidence": "high"
+ },
+ "257": {
+  "ja": "レキスモン",
+  "en": "Lekismon",
+  "confidence": "high"
+ },
+ "258": {
+  "ja": "クレシェモン",
+  "en": "Crescemon",
+  "confidence": "high"
+ },
+ "259": {
+  "ja": "ディアナモン",
+  "en": "Dianamon",
+  "confidence": "high"
+ },
+ "260": {
+  "ja": "バドモン",
+  "en": "Budmon",
+  "confidence": "high"
+ },
+ "261": {
+  "ja": "ララモン",
+  "en": "Lalamon",
+  "confidence": "high"
+ },
+ "262": {
+  "ja": "サンフラウモン",
+  "en": "Sunflowmon",
+  "confidence": "high"
+ },
+ "263": {
+  "ja": "ライラモン",
+  "en": "Lilamon",
+  "confidence": "high"
+ },
+ "264": {
+  "ja": "ロゼモン：バーストモード",
+  "en": "Rosemon: Burst Mode",
+  "confidence": "high"
+ },
+ "265": {
+  "ja": "ホークモン",
+  "en": "Hawkmon",
+  "confidence": "high"
+ },
+ "266": {
+  "ja": "アクィラモン",
+  "en": "Aquilamon",
+  "confidence": "high"
+ },
+ "267": {
+  "ja": "シルフィーモン",
+  "en": "Silphymon",
+  "confidence": "high"
+ },
+ "268": {
+  "ja": "ヴァルキリモン",
+  "en": "Valkyrimon",
+  "confidence": "high"
+ },
+ "269": {
+  "ja": "ペンモン",
+  "en": "Penguinmon",
+  "confidence": "high"
+ },
+ "270": {
+  "ja": "パロットモン",
+  "en": "Parrotmon",
+  "confidence": "high"
+ },
+ "271": {
+  "ja": "クロスモン",
+  "en": "Eaglemon",
+  "confidence": "high"
+ },
+ "272": {
+  "ja": "ピナモン",
+  "en": "Pinamon",
+  "confidence": "high"
+ },
+ "273": {
+  "ja": "ファルコモン",
+  "en": "Falcomon",
+  "confidence": "high"
+ },
+ "274": {
+  "ja": "ディアトリモン",
+  "en": "Diatrymon",
+  "confidence": "high"
+ },
+ "275": {
+  "ja": "ヤタガラモン",
+  "en": "Yatakaramon",
+  "confidence": "high"
+ },
+ "276": {
+  "ja": "ヴァロドゥルモン",
+  "en": "Varodurumon",
+  "confidence": "high"
+ },
+ "277": {
+  "ja": "ペックモン",
+  "en": "Peckmon",
+  "confidence": "high"
+ },
+ "278": {
+  "ja": "ヤタガラモン（2006アニメ版）",
+  "en": "Crowmon (2006 Anime Version)",
+  "confidence": "medium"
+ },
+ "279": {
+  "ja": "レイヴモン",
+  "en": "Ravemon",
+  "confidence": "high"
+ },
+ "280": {
+  "ja": "レイヴモン：バーストモード",
+  "en": "Ravemon: Burst Mode",
+  "confidence": "high"
+ },
+ "281": {
+  "ja": "ファンビーモン",
+  "en": "FunBeemon",
+  "confidence": "high"
+ },
+ "282": {
+  "ja": "ワスプモン",
+  "en": "Waspmon",
+  "confidence": "high"
+ },
+ "283": {
+  "ja": "キャノンビーモン",
+  "en": "CannonBeemon",
+  "confidence": "high"
+ },
+ "284": {
+  "ja": "タイガーヴェスパモン",
+  "en": "TigerVespamon",
+  "confidence": "high"
+ },
+ "285": {
+  "ja": "コマンドラモン",
+  "en": "Commandramon",
+  "confidence": "high"
+ },
+ "286": {
+  "ja": "シールズドラモン",
+  "en": "Sealsdramon",
+  "confidence": "high"
+ },
+ "287": {
+  "ja": "タンクドラモン",
+  "en": "Tankdramon",
+  "confidence": "high"
+ },
+ "288": {
+  "ja": "ダークドラモン",
+  "en": "Darkdramon",
+  "confidence": "high"
+ },
+ "289": {
+  "ja": "クダモン",
+  "en": "Kudamon",
+  "confidence": "high"
+ },
+ "290": {
+  "ja": "レッパモン",
+  "en": "Reppamon",
+  "confidence": "high"
+ },
+ "291": {
+  "ja": "チィリンモン",
+  "en": "Chirinmon",
+  "confidence": "high"
+ },
+ "292": {
+  "ja": "スレイプモン",
+  "en": "Kentaurosmon",
+  "confidence": "high"
+ },
+ "293": {
+  "ja": "レオルモン",
+  "en": "Liollmon",
+  "confidence": "high"
+ },
+ "294": {
+  "ja": "ライアモン",
+  "en": "Liamon",
+  "confidence": "high"
+ },
+ "295": {
+  "ja": "ローダーレオモン",
+  "en": "LoaderLeomon",
+  "confidence": "high"
+ },
+ "296": {
+  "ja": "バンチョーレオモン",
+  "en": "BanchoLeomon",
+  "confidence": "high"
+ },
+ "297": {
+  "ja": "ラブラモン",
+  "en": "Labramon",
+  "confidence": "medium"
+ },
+ "298": {
+  "ja": "シーサモン",
+  "en": "Seasarmon",
+  "confidence": "high"
+ },
+ "299": {
+  "ja": "バステモン",
+  "en": "Bastemon",
+  "confidence": "high"
+ },
+ "300": {
+  "ja": "ミネルヴァモン",
+  "en": "Minervamon",
+  "confidence": "high"
+ },
+ "301": {
+  "ja": "メルヴァモン",
+  "en": "Mervamon",
+  "confidence": "high"
+ },
+ "302": {
+  "ja": "ドーベルモン",
+  "en": "Dobermon",
+  "confidence": "high"
+ },
+ "303": {
+  "ja": "ケルベロモン",
+  "en": "Cerberusmon",
+  "confidence": "high"
+ },
+ "304": {
+  "ja": "アヌビモン",
+  "en": "Anubismon",
+  "confidence": "high"
+ },
+ "305": {
+  "ja": "コカブテリモン",
+  "en": "Kokabuterimon",
+  "confidence": "high"
+ },
+ "306": {
+  "ja": "ブレイドクワガーモン",
+  "en": "BladeKuwagamon",
+  "confidence": "high"
+ },
+ "307": {
+  "ja": "メタリフェクワガーモン",
+  "en": "Metallife Kuwagamon",
+  "confidence": "high"
+ },
+ "308": {
+  "ja": "タイラントカブテリモン",
+  "en": "Tyrant Kabuterimon",
+  "confidence": "high"
+ },
+ "309": {
+  "ja": "アルマジモン",
+  "en": "Armadillomon",
+  "confidence": "high"
+ },
+ "310": {
+  "ja": "アンキロモン",
+  "en": "Ankylomon",
+  "confidence": "high"
+ },
+ "311": {
+  "ja": "シャッコウモン",
+  "en": "Shakkoumon",
+  "confidence": "high"
+ },
+ "312": {
+  "ja": "スラッシュエンジェモン",
+  "en": "SlashAngemon",
+  "confidence": "high"
+ },
+ "313": {
+  "ja": "グリズモン",
+  "en": "Grizzlymon",
+  "confidence": "high"
+ },
+ "314": {
+  "ja": "マルスモン",
+  "en": "Marsmon",
+  "confidence": "high"
+ },
+ "315": {
+  "ja": "ロトスモン",
+  "en": "Lotosmon",
+  "confidence": "high"
+ },
+ "316": {
+  "ja": "アポカリモン",
+  "en": "Apocalymon",
+  "confidence": "high"
+ },
+ "317": {
+  "ja": "アルフォースブイドラモンフューチャーモード",
+  "en": "Ulforce V-dramon Future Mode",
+  "confidence": "high"
+ },
+ "318": {
+  "ja": "カオスモン",
+  "en": "Chaosmon",
+  "confidence": "high"
+ },
+ "319": {
+  "ja": "カオスモン：ヴァロドゥルアーム",
+  "en": "Chaosmon: Valdur Arm",
+  "confidence": "high"
+ },
+ "320": {
+  "ja": "アルティメットカオスモン",
+  "en": "UltimateChaosmon",
+  "confidence": "high"
+ },
+ "321": {
+  "ja": "ドドモン",
+  "en": "Dodomon",
+  "confidence": "high"
+ },
+ "322": {
+  "ja": "ドリモン",
+  "en": "Dorimon",
+  "confidence": "high"
+ },
+ "323": {
+  "ja": "ドルモン",
+  "en": "Dorumon",
+  "confidence": "high"
+ },
+ "324": {
+  "ja": "ラプタードラモン",
+  "en": "Raptordramon",
+  "confidence": "high"
+ },
+ "325": {
+  "ja": "グレイドモン",
+  "en": "Grademon",
+  "confidence": "high"
+ },
+ "326": {
+  "ja": "アルファモン",
+  "en": "Alphamon",
+  "confidence": "high"
+ },
+ "327": {
+  "ja": "アルファモン：王竜剣",
+  "en": "Alphamon: Ouryuken",
+  "confidence": "high"
+ },
+ "328": {
+  "ja": "ドルガモン",
+  "en": "Dorugamon",
+  "confidence": "high"
+ },
+ "329": {
+  "ja": "ドルグレモン",
+  "en": "DoruGreymon",
+  "confidence": "high"
+ },
+ "330": {
+  "ja": "ドルゴラモン",
+  "en": "Dorugoramon",
+  "confidence": "high"
+ },
+ "331": {
+  "ja": "デクスドルガモン",
+  "en": "DexDorugamon",
+  "confidence": "high"
+ },
+ "332": {
+  "ja": "デクスドルグレモン",
+  "en": "DexDoruGreymon",
+  "confidence": "high"
+ },
+ "333": {
+  "ja": "デクスドルゴラモン",
+  "en": "DexDorugoramon",
+  "confidence": "high"
+ },
+ "334": {
+  "ja": "デクスモン",
+  "en": "DeathXmon",
+  "confidence": "high"
+ },
+ "335": {
+  "ja": "リュウダモン",
+  "en": "Ryudamon",
+  "confidence": "high"
+ },
+ "336": {
+  "ja": "ギンリュウモン",
+  "en": "Ginryumon",
+  "confidence": "high"
+ },
+ "337": {
+  "ja": "ヒシャリュウモン",
+  "en": "Hisyaryumon",
+  "confidence": "high"
+ },
+ "338": {
+  "ja": "オウリュウモン",
+  "en": "Owryumon",
+  "confidence": "high"
+ },
+ "339": {
+  "ja": "ドラコモン",
+  "en": "Dracomon",
+  "confidence": "high"
+ },
+ "340": {
+  "ja": "コアドラモン（青）",
+  "en": "Coredramon (Blue)",
+  "confidence": "high"
+ },
+ "341": {
+  "ja": "ウイングドラモン",
+  "en": "Wingdramon",
+  "confidence": "high"
+ },
+ "342": {
+  "ja": "スレイヤードラモン",
+  "en": "Slayerdramon",
+  "confidence": "high"
+ },
+ "343": {
+  "ja": "コアドラモン（緑）",
+  "en": "Coredramon (Green)",
+  "confidence": "high"
+ },
+ "344": {
+  "ja": "グラウンドラモン",
+  "en": "Groundramon",
+  "confidence": "high"
+ },
+ "345": {
+  "ja": "ブレイクドラモン",
+  "en": "Breakdramon",
+  "confidence": "high"
+ },
+ "346": {
+  "ja": "エグザモン",
+  "en": "Examon",
+  "confidence": "high"
+ },
+ "347": {
+  "ja": "チビモン",
+  "en": "DemiVeemon",
+  "confidence": "medium"
+ },
+ "348": {
+  "ja": "アグモン（2006アニメ版）",
+  "en": "Agumon (2006 Anime Version)",
+  "confidence": "medium"
+ },
+ "349": {
+  "ja": "ジオグレイモン",
+  "en": "GeoGreymon",
+  "confidence": "high"
+ },
+ "350": {
+  "ja": "ライズグレイモン",
+  "en": "RizeGreymon",
+  "confidence": "high"
+ },
+ "351": {
+  "ja": "シャイングレイモン",
+  "en": "Shine Greymon",
+  "confidence": "high"
+ },
+ "352": {
+  "ja": "シャイングレイモン：バーストモード",
+  "en": "Shine Greymon: Burst Mode",
+  "confidence": "high"
+ },
+ "353": {
+  "ja": "ギルモン",
+  "en": "Guilmon",
+  "confidence": "high"
+ },
+ "354": {
+  "ja": "グラウモン",
+  "en": "Growlmon",
+  "confidence": "high"
+ },
+ "355": {
+  "ja": "メガログラウモン",
+  "en": "WarGrowlmon",
+  "confidence": "high"
+ },
+ "356": {
+  "ja": "デュークモン",
+  "en": "Gallantmon",
+  "confidence": "high"
+ },
+ "357": {
+  "ja": "デュークモン：クリムゾンモード",
+  "en": "Gallantmon: Crimson Mode",
+  "confidence": "high"
+ },
+ "358": {
+  "ja": "メギドラモン",
+  "en": "Megidramon",
+  "confidence": "high"
+ },
+ "359": {
+  "ja": "ブラックグラウモン",
+  "en": "BlackGrowlmon",
+  "confidence": "high"
+ },
+ "360": {
+  "ja": "ブラックメガログラウモン",
+  "en": "BlackWarGrowlmon",
+  "confidence": "high"
+ },
+ "361": {
+  "ja": "カオスデュークモン",
+  "en": "ChaosGallantmon",
+  "confidence": "high"
+ },
+ "362": {
+  "ja": "アルゴモン（完全体）",
+  "en": "Argomon (Perfect/Ultimate level)",
+  "confidence": "medium"
+ },
+ "363": {
+  "ja": "アルゴモン（究極体）",
+  "en": "Argomon (Ultimate/Mega level)",
+  "confidence": "medium"
+ },
+ "364": {
+  "ja": "エルドラディモン",
+  "en": "Eldradimon",
+  "confidence": "high"
+ },
+ "365": {
+  "ja": "イージスドラモン",
+  "en": "Aegisdramon''Digimon All-Star Rumble''",
+  "confidence": "high"
+ },
+ "366": {
+  "ja": "ドゥフトモン",
+  "en": "Leopardmon",
+  "confidence": "high"
+ },
+ "367": {
+  "ja": "オニスモン",
+  "en": "Ornismon",
+  "confidence": "high"
+ },
+ "368": {
+  "ja": "ユラモン",
+  "en": "Yuramon",
+  "confidence": "high"
+ },
+ "369": {
+  "ja": "パンジャモン",
+  "en": "IceLeomon",
+  "confidence": "high"
+ },
+ "370": {
+  "ja": "ブラキモン",
+  "en": "Brachiomon",
+  "confidence": "high"
+ },
+ "371": {
+  "ja": "オメカモン",
+  "en": "Omekamon",
+  "confidence": "high"
+ },
+ "372": {
+  "ja": "メタルファントモン",
+  "en": "MetalPhantomon",
+  "confidence": "high"
+ },
+ "373": {
+  "ja": "メタルピラニモン",
+  "en": "Metal Piranimon",
+  "confidence": "high"
+ },
+ "374": {
+  "ja": "トブキャットモン",
+  "en": "Tobucatmon",
+  "confidence": "high"
+ },
+ "375": {
+  "ja": "スカルバルキモン",
+  "en": "Skull Baluchimon",
+  "confidence": "high"
+ },
+ "376": {
+  "ja": "ディノタイガモン",
+  "en": "Dinotigermon",
+  "confidence": "high"
+ },
+ "377": {
+  "ja": "フレアリザモン",
+  "en": "Flarerizamon",
+  "confidence": "high"
+ },
+ "378": {
+  "ja": "ヴォルクドラモン",
+  "en": "Volcdramon",
+  "confidence": "high"
+ },
+ "379": {
+  "ja": "スピノモン",
+  "en": "Spinomon",
+  "confidence": "high"
+ },
+ "380": {
+  "ja": "マスターティラノモン",
+  "en": "MasterTyrannomon",
+  "confidence": "high"
+ },
+ "381": {
+  "ja": "ホーリードラモン",
+  "en": "Magnadramon",
+  "confidence": "high"
+ },
+ "382": {
+  "ja": "ドラクモン",
+  "en": "Dracmon",
+  "confidence": "high"
+ },
+ "383": {
+  "ja": "サングルゥモン",
+  "en": "Sangloupmon",
+  "confidence": "high"
+ },
+ "384": {
+  "ja": "マタドゥルモン",
+  "en": "Matadormon",
+  "confidence": "high"
+ },
+ "385": {
+  "ja": "グランドラクモン",
+  "en": "GranDracmon",
+  "confidence": "high"
+ },
+ "386": {
+  "ja": "ロップモン",
+  "en": "Lopmon",
+  "confidence": "high"
+ },
+ "387": {
+  "ja": "トゥルイエモン",
+  "en": "Turuiemon",
+  "confidence": "high"
+ },
+ "388": {
+  "ja": "アンティラモン",
+  "en": "Antylamon",
+  "confidence": "high"
+ },
+ "389": {
+  "ja": "ケルビモン（善）",
+  "en": "Cherubimon (Good)",
+  "confidence": "high"
+ },
+ "390": {
+  "ja": "ウェンディモン",
+  "en": "Wendigomon",
+  "confidence": "high"
+ },
+ "391": {
+  "ja": "アンティラモン",
+  "en": "Antylamon (Deva)",
+  "confidence": "high"
+ },
+ "392": {
+  "ja": "ケルビモン（悪）",
+  "en": "Cherubimon (Black)",
+  "confidence": "high"
+ },
+ "393": {
+  "ja": "アルカディモン幼年期",
+  "en": "Arcadiamon In-Training",
+  "confidence": "high"
+ },
+ "394": {
+  "ja": "アルカディモン成長期",
+  "en": "Arcadiamon",
+  "confidence": "high"
+ },
+ "395": {
+  "ja": "アルカディモン成熟期",
+  "en": "Arkadimon Champion",
+  "confidence": "high"
+ },
+ "396": {
+  "ja": "アルカディモン完全体",
+  "en": "Arukadhimon",
+  "confidence": "high"
+ },
+ "397": {
+  "ja": "アルカディモン究極体",
+  "en": "Arcadiamon",
+  "confidence": "high"
+ },
+ "398": {
+  "ja": "アルカディモン超究極体",
+  "en": "Arcadiamon Ultra",
+  "confidence": "high"
+ },
+ "399": {
+  "ja": "ファスコモン",
+  "en": "Phascomon",
+  "confidence": "high"
+ },
+ "400": {
+  "ja": "ポキュパモン",
+  "en": "Porcupamon",
+  "confidence": "high"
+ },
+ "401": {
+  "ja": "アスタモン",
+  "en": "Astamon",
+  "confidence": "high"
+ },
+ "402": {
+  "ja": "ベルフェモン：レイジモード",
+  "en": "Belphemon: Rage Mode",
+  "confidence": "medium"
+ },
+ "403": {
+  "ja": "イビルモン",
+  "en": "Vilemon",
+  "confidence": "high"
+ },
+ "404": {
+  "ja": "スカルサタモン",
+  "en": "Skull Satamon",
+  "confidence": "high"
+ },
+ "405": {
+  "ja": "バルバモン",
+  "en": "Barbamon",
+  "confidence": "high"
+ },
+ "406": {
+  "ja": "ゴクモン",
+  "en": "Reapermon",
+  "confidence": "high"
+ },
+ "407": {
+  "ja": "ネオデビモン",
+  "en": "Neo Devimon",
+  "confidence": "high"
+ },
+ "408": {
+  "ja": "ネオヴァンデモン",
+  "en": "NeoMyotismon",
+  "confidence": "high"
+ },
+ "409": {
+  "ja": "オグドモン",
+  "en": "Ogudomon",
+  "confidence": "high"
+ },
+ "410": {
+  "ja": "ドッグモン",
+  "en": "Doggymon",
+  "confidence": "high"
+ },
+ "411": {
+  "ja": "ベツモン",
+  "en": "Betsumon",
+  "confidence": "high"
+ },
+ "412": {
+  "ja": "トノサママメモン",
+  "en": "Tonosama Mamemon",
+  "confidence": "high"
+ },
+ "413": {
+  "ja": "バンチョーレオモン：バーストモード",
+  "en": "Bancho Leomon: Burst Mode",
+  "confidence": "high"
+ },
+ "414": {
+  "ja": "ダルクモン",
+  "en": "Darcmon",
+  "confidence": "high"
+ },
+ "415": {
+  "ja": "ヒポグリフォモン",
+  "en": "HippoGryphonmon",
+  "confidence": "high"
+ },
+ "416": {
+  "ja": "ムルムクスモン",
+  "en": "Murmukusmon",
+  "confidence": "high"
+ },
+ "417": {
+  "ja": "マミーモン",
+  "en": "Mummymon",
+  "confidence": "high"
+ },
+ "418": {
+  "ja": "ファラオモン",
+  "en": "Pharaohmon",
+  "confidence": "high"
+ },
+ "419": {
+  "ja": "アルケニモン",
+  "en": "Arukenimon",
+  "confidence": "high"
+ },
+ "420": {
+  "ja": "ザンバモン",
+  "en": "Zanbamon",
+  "confidence": "high"
+ },
+ "421": {
+  "ja": "アグモン（黒）",
+  "en": "Agumon (Black)",
+  "confidence": "high"
+ },
+ "422": {
+  "ja": "グレイモン（青）",
+  "en": "Greymon (Blue)",
+  "confidence": "high"
+ },
+ "423": {
+  "ja": "メタルグレイモン（ウィルス種）",
+  "en": "MetalGreymon (Virus)",
+  "confidence": "medium"
+ },
+ "424": {
+  "ja": "ガブモン（黒）",
+  "en": "Gabumon (Black)",
+  "confidence": "high"
+ },
+ "425": {
+  "ja": "ガルルモン（黒）",
+  "en": "Garurumon (Black)",
+  "confidence": "high"
+ },
+ "426": {
+  "ja": "ワーガルルモン（黒）",
+  "en": "WereGarurumon (Black)",
+  "confidence": "high"
+ },
+ "427": {
+  "ja": "メタルガルルモン（黒）",
+  "en": "MetalGarurumon (Black)",
+  "confidence": "high"
+ },
+ "428": {
+  "ja": "ヨウコモン",
+  "en": "Youkomon",
+  "confidence": "high"
+ },
+ "429": {
+  "ja": "ドウモン",
+  "en": "Doumon",
+  "confidence": "high"
+ },
+ "430": {
+  "ja": "クズハモン",
+  "en": "Kuzuhamon",
+  "confidence": "high"
+ },
+ "431": {
+  "ja": "ブラックガルゴモン",
+  "en": "BlackGargomon",
+  "confidence": "high"
+ },
+ "432": {
+  "ja": "ブラックラピッドモン",
+  "en": "BlackRapidmon",
+  "confidence": "high"
+ },
+ "433": {
+  "ja": "ブラックセントガルゴモン",
+  "en": "BlackMegaGargomon",
+  "confidence": "high"
+ },
+ "434": {
+  "ja": "オメガモン ズワルト",
+  "en": "Omnimon Zwart",
+  "confidence": "high"
+ },
+ "435": {
+  "ja": "ブラックセラフィモン",
+  "en": "BlackSeraphimon",
+  "confidence": "high"
+ },
+ "436": {
+  "ja": "ダークスーパースターモン",
+  "en": "DarkSuperStarmon",
+  "confidence": "high"
+ },
+ "437": {
+  "ja": "ウルカヌスモン",
+  "en": "Vulcanusmon",
+  "confidence": "high"
+ },
+ "438": {
+  "ja": "ビクトリーグレイモン",
+  "en": "VictoryGreymon",
+  "confidence": "high"
+ },
+ "439": {
+  "ja": "ズィードガルルモン",
+  "en": "ZeedGarurumon",
+  "confidence": "high"
+ },
+ "440": {
+  "ja": "ライジンモン",
+  "en": "Raijinmon",
+  "confidence": "high"
+ },
+ "441": {
+  "ja": "フウジンモン",
+  "en": "Fujinmon",
+  "confidence": "high"
+ },
+ "442": {
+  "ja": "スイジンモン",
+  "en": "Suijinmon",
+  "confidence": "high"
+ },
+ "443": {
+  "ja": "ライデンモン",
+  "en": "Raidenmon",
+  "confidence": "high"
+ },
+ "444": {
+  "ja": "ギルモン（X抗体）",
+  "en": "Guilmon (X Antibody)",
+  "confidence": "high"
+ },
+ "445": {
+  "ja": "グラウモン（X抗体）",
+  "en": "Growlmon (X Antibody)",
+  "confidence": "high"
+ },
+ "446": {
+  "ja": "メガログラウモン（X抗体）",
+  "en": "WarGrowlmon (X Antibody)",
+  "confidence": "high"
+ },
+ "447": {
+  "ja": "デュークモン（X抗体）",
+  "en": "Gallantmon (X Antibody)",
+  "confidence": "high"
+ },
+ "448": {
+  "ja": "メディーバルデュークモン（X抗体）",
+  "en": "MedievalGallantmon",
+  "confidence": "medium"
+ },
+ "449": {
+  "ja": "メギドラモン（X抗体）",
+  "en": "Megidramon (X Antibody)",
+  "confidence": "high"
+ },
+ "450": {
+  "ja": "アグモン（X抗体）",
+  "en": "Agumon (X Antibody)",
+  "confidence": "high"
+ },
+ "451": {
+  "ja": "グレイモン（X抗体）",
+  "en": "Greymon (X Antibody)",
+  "confidence": "high"
+ },
+ "452": {
+  "ja": "メタルグレイモン（X抗体）",
+  "en": "MetalGreymon (Vaccine) (X Antibody)",
+  "confidence": "high"
+ },
+ "453": {
+  "ja": "ウォーグレイモン（X抗体）",
+  "en": "WarGreymon (X Antibody)",
+  "confidence": "high"
+ },
+ "454": {
+  "ja": "ブラックウォーグレイモン（X抗体）",
+  "en": "BlackWarGreymon (X Antibody)",
+  "confidence": "high"
+ },
+ "455": {
+  "ja": "ガイオウモン",
+  "en": "Gaiomon",
+  "confidence": "high"
+ },
+ "456": {
+  "ja": "ガブモン（X抗体）",
+  "en": "Gabumon (X Antibody)",
+  "confidence": "high"
+ },
+ "457": {
+  "ja": "ガルルモン（X抗体）",
+  "en": "Garurumon (X Antibody)",
+  "confidence": "high"
+ },
+ "458": {
+  "ja": "ワーガルルモン（X抗体）",
+  "en": "WereGarurumon (X Antibody)",
+  "confidence": "high"
+ },
+ "459": {
+  "ja": "メタルガルルモン（X抗体）",
+  "en": "MetalGarurumon (X Antibody)",
+  "confidence": "high"
+ },
+ "460": {
+  "ja": "アルフォースブイドラモン（X抗体）",
+  "en": "UlforceVeedramon (X Antibody)",
+  "confidence": "high"
+ },
+ "461": {
+  "ja": "マグナモン（X抗体）",
+  "en": "Magnamon (X Antibody)",
+  "confidence": "high"
+ },
+ "462": {
+  "ja": "デュナスモン（X抗体）",
+  "en": "Dynasmon (X Antibody)",
+  "confidence": "high"
+ },
+ "463": {
+  "ja": "ドゥフトモン（X抗体）",
+  "en": "Leopardmon (X Antibody)",
+  "confidence": "high"
+ },
+ "464": {
+  "ja": "ファイラモン",
+  "en": "Firamon",
+  "confidence": "high"
+ },
+ "465": {
+  "ja": "フレアモン",
+  "en": "Flaremon",
+  "confidence": "high"
+ },
+ "466": {
+  "ja": "アポロモン",
+  "en": "Apollomon",
+  "confidence": "high"
+ },
+ "467": {
+  "ja": "オロチモン",
+  "en": "Orochimon",
+  "confidence": "high"
+ },
+ "468": {
+  "ja": "ドルビックモン",
+  "en": "Dorbickmon",
+  "confidence": "high"
+ },
+ "469": {
+  "ja": "ソーサリモン",
+  "en": "Sorcermon",
+  "confidence": "high"
+ },
+ "470": {
+  "ja": "ワイズモン",
+  "en": "Wisemon",
+  "confidence": "high"
+ },
+ "471": {
+  "ja": "ランプモン",
+  "en": "Lampmon",
+  "confidence": "high"
+ },
+ "472": {
+  "ja": "ソウルモン",
+  "en": "Soulmon",
+  "confidence": "high"
+ },
+ "473": {
+  "ja": "メルクリモン",
+  "en": "Merukimon",
+  "confidence": "high"
+ },
+ "474": {
+  "ja": "セイレーンモン",
+  "en": "Sirenmon",
+  "confidence": "high"
+ },
+ "475": {
+  "ja": "ケレスモン",
+  "en": "Ceresmon",
+  "confidence": "high"
+ },
+ "476": {
+  "ja": "ディノビーモン",
+  "en": "Dinobeemon",
+  "confidence": "medium"
+ },
+ "477": {
+  "ja": "アサルトモン",
+  "en": "Assaultmon",
+  "confidence": "high"
+ },
+ "478": {
+  "ja": "フレイドラモン",
+  "en": "Flamedramon",
+  "confidence": "high"
+ },
+ "479": {
+  "ja": "ライドラモン",
+  "en": "Lighdramon",
+  "confidence": "high"
+ },
+ "480": {
+  "ja": "セットモン",
+  "en": "Setmon",
+  "confidence": "high"
+ },
+ "481": {
+  "ja": "ヤシャモン",
+  "en": "Yasyamon",
+  "confidence": "high"
+ },
+ "482": {
+  "ja": "ハニービーモン",
+  "en": "Honeybeemon",
+  "confidence": "high"
+ },
+ "483": {
+  "ja": "デプスモン",
+  "en": "Depthmon",
+  "confidence": "high"
+ },
+ "484": {
+  "ja": "サジタリモン",
+  "en": "Sagittarimon",
+  "confidence": "high"
+ },
+ "485": {
+  "ja": "ガーゴモン",
+  "en": "Gargoylemon",
+  "confidence": "high"
+ },
+ "486": {
+  "ja": "カンガルモン",
+  "en": "Kangarumon",
+  "confidence": "high"
+ },
+ "487": {
+  "ja": "マグナモン",
+  "en": "Magnamon",
+  "confidence": "high"
+ },
+ "488": {
+  "ja": "シェイドラモン",
+  "en": "Shadramon",
+  "confidence": "high"
+ },
+ "489": {
+  "ja": "トゲモグモン",
+  "en": "Togemogumon",
+  "confidence": "high"
+ },
+ "490": {
+  "ja": "アウルモン",
+  "en": "Aurumon",
+  "confidence": "high"
+ },
+ "491": {
+  "ja": "ノヘモン",
+  "en": "Nohemon",
+  "confidence": "high"
+ },
+ "492": {
+  "ja": "サーチモン",
+  "en": "Searchmon",
+  "confidence": "high"
+ },
+ "493": {
+  "ja": "アーケロモン",
+  "en": "Archelomon",
+  "confidence": "high"
+ },
+ "494": {
+  "ja": "ブルモン",
+  "en": "Bullmon",
+  "confidence": "high"
+ },
+ "495": {
+  "ja": "クアトルモン",
+  "en": "Quetzalmon",
+  "confidence": "high"
+ },
+ "496": {
+  "ja": "プッチーモン",
+  "en": "Bucchiemon",
+  "confidence": "high"
+ },
+ "497": {
+  "ja": "コンゴウモン",
+  "en": "Kongoumon",
+  "confidence": "high"
+ },
+ "498": {
+  "ja": "アロモン",
+  "en": "Allomon",
+  "confidence": "high"
+ },
+ "499": {
+  "ja": "リンクモン",
+  "en": "Rinkmon",
+  "confidence": "high"
+ },
+ "500": {
+  "ja": "ホルスモン",
+  "en": "Halsemon",
+  "confidence": "high"
+ },
+ "501": {
+  "ja": "シュリモン",
+  "en": "Shurimon",
+  "confidence": "high"
+ },
+ "502": {
+  "ja": "フライビーモン",
+  "en": "Flybeemon",
+  "confidence": "high"
+ },
+ "503": {
+  "ja": "オルカモン",
+  "en": "Orcamon",
+  "confidence": "high"
+ },
+ "504": {
+  "ja": "ムースモン",
+  "en": "Moosemon",
+  "confidence": "high"
+ },
+ "505": {
+  "ja": "ハーピモン",
+  "en": "Harpymon",
+  "confidence": "high"
+ },
+ "506": {
+  "ja": "トーカンモン",
+  "en": "Toucanmon",
+  "confidence": "high"
+ },
+ "507": {
+  "ja": "ピーコックモン",
+  "en": "Peacockmon",
+  "confidence": "high"
+ },
+ "508": {
+  "ja": "ボアモン",
+  "en": "Boarmon",
+  "confidence": "high"
+ },
+ "509": {
+  "ja": "セピックモン",
+  "en": "Sepikmon",
+  "confidence": "high"
+ },
+ "510": {
+  "ja": "プテラノモン",
+  "en": "Pteramon",
+  "confidence": "high"
+ },
+ "511": {
+  "ja": "フロッグモン",
+  "en": "Frogmon",
+  "confidence": "high"
+ },
+ "512": {
+  "ja": "ディグモン",
+  "en": "Digmon",
+  "confidence": "high"
+ },
+ "513": {
+  "ja": "サブマリモン",
+  "en": "Submarimon",
+  "confidence": "high"
+ },
+ "514": {
+  "ja": "マーメイモン",
+  "en": "Mermaimon",
+  "confidence": "high"
+ },
+ "515": {
+  "ja": "シーホモン",
+  "en": "Seahomon",
+  "confidence": "high"
+ },
+ "516": {
+  "ja": "カメレモン",
+  "en": "Chameleonmon",
+  "confidence": "high"
+ },
+ "517": {
+  "ja": "エレファモン",
+  "en": "Elephantmon",
+  "confidence": "high"
+ },
+ "518": {
+  "ja": "バロモン",
+  "en": "Baronmon",
+  "confidence": "high"
+ },
+ "519": {
+  "ja": "ステゴモン",
+  "en": "Stegomon",
+  "confidence": "high"
+ },
+ "520": {
+  "ja": "ピピスモン",
+  "en": "Pipismon",
+  "confidence": "high"
+ },
+ "521": {
+  "ja": "ポンチョモン",
+  "en": "Ponchomon",
+  "confidence": "high"
+ },
+ "522": {
+  "ja": "モスモン",
+  "en": "Mothmon",
+  "confidence": "high"
+ },
+ "523": {
+  "ja": "マンタレイモン",
+  "en": "Mantaraymon",
+  "confidence": "high"
+ },
+ "524": {
+  "ja": "ペガスモン",
+  "en": "Pegasusmon",
+  "confidence": "high"
+ },
+ "525": {
+  "ja": "マンボモン",
+  "en": "Manbomon",
+  "confidence": "high"
+ },
+ "526": {
+  "ja": "プレイリモン",
+  "en": "Prairiemon",
+  "confidence": "high"
+ },
+ "527": {
+  "ja": "ライノモン",
+  "en": "Rhinomon",
+  "confidence": "high"
+ },
+ "528": {
+  "ja": "ランクスモン",
+  "en": "Lynxmon",
+  "confidence": "high"
+ },
+ "529": {
+  "ja": "ビットモン",
+  "en": "Rabbitmon",
+  "confidence": "high"
+ },
+ "530": {
+  "ja": "スワンモン",
+  "en": "Swanmon",
+  "confidence": "high"
+ },
+ "531": {
+  "ja": "カブキモン",
+  "en": "Kabukimon",
+  "confidence": "low"
+ },
+ "532": {
+  "ja": "バタフラモン",
+  "en": "Butterflymon",
+  "confidence": "high"
+ },
+ "533": {
+  "ja": "ティロモン",
+  "en": "Tylomon",
+  "confidence": "high"
+ },
+ "534": {
+  "ja": "ゴートモン",
+  "en": "Goatmon",
+  "confidence": "high"
+ },
+ "535": {
+  "ja": "ネフェルティモン",
+  "en": "Nefertimon",
+  "confidence": "high"
+ },
+ "536": {
+  "ja": "オポッサモン",
+  "en": "Opossummon",
+  "confidence": "high"
+ },
+ "537": {
+  "ja": "メイルドラモン",
+  "en": "Maildramon",
+  "confidence": "high"
+ },
+ "538": {
+  "ja": "ラピッドモン",
+  "en": "Rapidmon",
+  "confidence": "high"
+ },
+ "539": {
+  "ja": "サンダーバーモン",
+  "en": "Thunderbirdmon",
+  "confidence": "high"
+ },
+ "540": {
+  "ja": "フレイウィザーモン",
+  "en": "FlameWizardmon",
+  "confidence": "high"
+ },
+ "541": {
+  "ja": "サラマンダモン",
+  "en": "Salamandermon",
+  "confidence": "high"
+ },
+ "542": {
+  "ja": "ケンキモン",
+  "en": "Kenkimon",
+  "confidence": "high"
+ },
+ "543": {
+  "ja": "バルブモン",
+  "en": "Bulbmon",
+  "confidence": "high"
+ },
+ "544": {
+  "ja": "クンビラモン",
+  "en": "Kumbhiramon",
+  "confidence": "high"
+ },
+ "545": {
+  "ja": "ヴァジラモン",
+  "en": "Vajramon",
+  "confidence": "high"
+ },
+ "546": {
+  "ja": "ミヒラモン",
+  "en": "Mihiramon",
+  "confidence": "high"
+ },
+ "547": {
+  "ja": "マジラモン",
+  "en": "Majiramon",
+  "confidence": "high"
+ },
+ "548": {
+  "ja": "サンティラモン",
+  "en": "Sandiramon",
+  "confidence": "high"
+ },
+ "549": {
+  "ja": "インダラモン",
+  "en": "Indramon",
+  "confidence": "high"
+ },
+ "550": {
+  "ja": "パジラモン",
+  "en": "Pajiramon",
+  "confidence": "high"
+ },
+ "551": {
+  "ja": "マクラモン",
+  "en": "Makuramon",
+  "confidence": "high"
+ },
+ "552": {
+  "ja": "シンドゥーラモン",
+  "en": "Sinduramon",
+  "confidence": "high"
+ },
+ "553": {
+  "ja": "チャツラモン",
+  "en": "Caturamon",
+  "confidence": "high"
+ },
+ "554": {
+  "ja": "ヴィカラーラモン",
+  "en": "Vikaralamon",
+  "confidence": "high"
+ },
+ "555": {
+  "ja": "スーツェーモン",
+  "en": "Zhuqiaomon",
+  "confidence": "high"
+ },
+ "556": {
+  "ja": "チンロンモン",
+  "en": "Azulongmon",
+  "confidence": "high"
+ },
+ "557": {
+  "ja": "バイフーモン",
+  "en": "Baihumon",
+  "confidence": "high"
+ },
+ "558": {
+  "ja": "シェンウーモン",
+  "en": "Ebonwumon",
+  "confidence": "high"
+ },
+ "559": {
+  "ja": "ファンロンモン",
+  "en": "Fanglongmon",
+  "confidence": "high"
+ },
+ "560": {
+  "ja": "パルモン（X抗体）",
+  "en": "Palmon (X Antibody)",
+  "confidence": "high"
+ },
+ "561": {
+  "ja": "トゲモン（X抗体）",
+  "en": "Togemon (X Antibody)",
+  "confidence": "high"
+ },
+ "562": {
+  "ja": "リリモン（X抗体）",
+  "en": "Lillymon (X Antibody)",
+  "confidence": "high"
+ },
+ "563": {
+  "ja": "ロゼモン（X抗体）",
+  "en": "Rosemon (X Antibody)",
+  "confidence": "high"
+ },
+ "564": {
+  "ja": "ゴマモン（X抗体）",
+  "en": "Gomamon (X Antibody)",
+  "confidence": "high"
+ },
+ "565": {
+  "ja": "ゲソモン（X抗体）",
+  "en": "Gesomon (X Antibody)",
+  "confidence": "high"
+ },
+ "566": {
+  "ja": "アノマロカリモン（X抗体）",
+  "en": "Scorpiomon (X Antibody)",
+  "confidence": "high"
+ },
+ "567": {
+  "ja": "プレシオモン（X抗体）",
+  "en": "Plesiomon (X Antibody)",
+  "confidence": "high"
+ },
+ "568": {
+  "ja": "ゴツモン（X抗体）",
+  "en": "Gotsumon (X Antibody)",
+  "confidence": "high"
+ },
+ "569": {
+  "ja": "モノクロモン（X抗体）",
+  "en": "Monochromon (X Antibody)",
+  "confidence": "high"
+ },
+ "570": {
+  "ja": "トリケラモン（X抗体）",
+  "en": "Triceramon (X Antibody)",
+  "confidence": "high"
+ },
+ "571": {
+  "ja": "アルティメットブラキモン",
+  "en": "UltimateBrachiomon",
+  "confidence": "high"
+ },
+ "572": {
+  "ja": "コクワモン（X抗体）",
+  "en": "Kokuwamon (X-Antibody)",
+  "confidence": "high"
+ },
+ "573": {
+  "ja": "クワガーモン（X抗体）",
+  "en": "Kuwagamon (X Antibody)",
+  "confidence": "high"
+ },
+ "574": {
+  "ja": "オオクワモン（X抗体）",
+  "en": "Okuwamon (X Antibody)",
+  "confidence": "high"
+ },
+ "575": {
+  "ja": "ベタモン（X抗体）",
+  "en": "Betamon (X Antibody)",
+  "confidence": "high"
+ },
+ "576": {
+  "ja": "シードラモン（X抗体）",
+  "en": "Seadramon (X Antibody)",
+  "confidence": "high"
+ },
+ "577": {
+  "ja": "メガシードラモン（X抗体）",
+  "en": "MegaSeadramon (X Antibody)",
+  "confidence": "high"
+ },
+ "578": {
+  "ja": "ギガシードラモン",
+  "en": "GigaSeadramon",
+  "confidence": "high"
+ },
+ "579": {
+  "ja": "オタマモン（X抗体）",
+  "en": "Otamamon (X Antibody)",
+  "confidence": "high"
+ },
+ "580": {
+  "ja": "アロモン（X抗体）",
+  "en": "Allomon (X Antibody)",
+  "confidence": "high"
+ },
+ "581": {
+  "ja": "マメティラモン",
+  "en": "Mametyramon",
+  "confidence": "high"
+ },
+ "582": {
+  "ja": "ディノレクスモン",
+  "en": "Dinorexmon",
+  "confidence": "high"
+ },
+ "583": {
+  "ja": "プテラノモン（X抗体）",
+  "en": "Pteramon (X Antibody)",
+  "confidence": "high"
+ },
+ "584": {
+  "ja": "メタルティラノモン（X抗体）",
+  "en": "MetalTyrannomon (X Antibody)",
+  "confidence": "high"
+ },
+ "585": {
+  "ja": "ゴッドドラモン（X抗体）",
+  "en": "Goldramon (X Antibody)",
+  "confidence": "high"
+ },
+ "586": {
+  "ja": "シャコモン（X抗体）",
+  "en": "Syakomon (X Antibody)",
+  "confidence": "high"
+ },
+ "587": {
+  "ja": "スターモン（X抗体）",
+  "en": "Starmon (X Antibody)",
+  "confidence": "high"
+ },
+ "588": {
+  "ja": "ベーダモン（X抗体）",
+  "en": "Vademon (X Antibody)",
+  "confidence": "high"
+ },
+ "589": {
+  "ja": "イーバモン（X抗体）",
+  "en": "Ebemon (X Antibody)",
+  "confidence": "high"
+ },
+ "590": {
+  "ja": "ガニモン（X抗体）",
+  "en": "Crabmon (X Antibody)",
+  "confidence": "high"
+ },
+ "591": {
+  "ja": "ライノモン（X抗体）",
+  "en": "Rhinomon (X Antibody)",
+  "confidence": "high"
+ },
+ "592": {
+  "ja": "マンモン（X抗体）",
+  "en": "Mammothmon (X Antibody)",
+  "confidence": "high"
+ },
+ "593": {
+  "ja": "スカルマンモン（X抗体）",
+  "en": "SkullMammothmon (X Antibody)",
+  "confidence": "high"
+ },
+ "594": {
+  "ja": "ハグルモン（X抗体）",
+  "en": "Hagurumon (X Antibody)",
+  "confidence": "high"
+ },
+ "595": {
+  "ja": "サンダーボールモン（X抗体）",
+  "en": "Thundermon (X Antibody)",
+  "confidence": "high"
+ },
+ "596": {
+  "ja": "マメモン（X抗体）",
+  "en": "Mamemon (X Antibody)",
+  "confidence": "high"
+ },
+ "597": {
+  "ja": "プリンスマメモン（X抗体）",
+  "en": "PrinceMamemon (X Antibody)",
+  "confidence": "high"
+ },
+ "598": {
+  "ja": "メタルマメモン（X抗体）",
+  "en": "MetalMamemon (X Antibody)",
+  "confidence": "high"
+ },
+ "599": {
+  "ja": "クラヴィスエンジェモン",
+  "en": "ClavisAngemon",
+  "confidence": "high"
+ },
+ "600": {
+  "ja": "ガジモン（X抗体）",
+  "en": "Gazimon (X Antibody)",
+  "confidence": "high"
+ },
+ "601": {
+  "ja": "レオモン（X抗体）",
+  "en": "Leomon (X-Antibody)",
+  "confidence": "high"
+ },
+ "602": {
+  "ja": "パンジャモン（X抗体）",
+  "en": "IceLeomon (X Antibody)",
+  "confidence": "high"
+ },
+ "603": {
+  "ja": "ホーリードラモン（X抗体）",
+  "en": "Magnadramon (X Antibody)",
+  "confidence": "high"
+ },
+ "604": {
+  "ja": "ドーベルモン（X抗体）",
+  "en": "Dobermon (X Antibody)",
+  "confidence": "high"
+ },
+ "605": {
+  "ja": "ケルベロモン（X抗体）",
+  "en": "Cerberusmon (X Antibody)",
+  "confidence": "high"
+ },
+ "606": {
+  "ja": "ヘラクルカブテリモン（X抗体）",
+  "en": "HerculesKabuterimon (X Antibody)",
+  "confidence": "high"
+ },
+ "607": {
+  "ja": "カオスドラモン（X抗体）",
+  "en": "Chaosdramon (X Antibody)",
+  "confidence": "high"
+ },
+ "608": {
+  "ja": "ベルゼブモン（X抗体）",
+  "en": "Beelzemon (X Antibody)",
+  "confidence": "high"
+ },
+ "609": {
+  "ja": "アグニモン",
+  "en": "Agunimon",
+  "confidence": "high"
+ },
+ "610": {
+  "ja": "ヴリトラモン",
+  "en": "BurningGreymon",
+  "confidence": "high"
+ },
+ "611": {
+  "ja": "アルダモン",
+  "en": "Aldamon",
+  "confidence": "high"
+ },
+ "612": {
+  "ja": "ヴォルフモン",
+  "en": "Lobomon",
+  "confidence": "high"
+ },
+ "613": {
+  "ja": "ガルムモン",
+  "en": "KendoGarurumon",
+  "confidence": "high"
+ },
+ "614": {
+  "ja": "ベオウルフモン",
+  "en": "Beowolfmon",
+  "confidence": "high"
+ },
+ "615": {
+  "ja": "ブリッツモン",
+  "en": "Beetlemon",
+  "confidence": "high"
+ },
+ "616": {
+  "ja": "ボルグモン",
+  "en": "MetalKabuterimon",
+  "confidence": "high"
+ },
+ "617": {
+  "ja": "ライノカブテリモン",
+  "en": "Rhino Kabuterimon",
+  "confidence": "high"
+ },
+ "618": {
+  "ja": "フェアリモン",
+  "en": "Kazemon",
+  "confidence": "high"
+ },
+ "619": {
+  "ja": "シューツモン",
+  "en": "Zephyrmon",
+  "confidence": "high"
+ },
+ "620": {
+  "ja": "ジェットシルフィーモン",
+  "en": "Jet Silphymon",
+  "confidence": "high"
+ },
+ "621": {
+  "ja": "チャックモン",
+  "en": "Kumamon",
+  "confidence": "high"
+ },
+ "622": {
+  "ja": "ブリザーモン",
+  "en": "Korikakumon",
+  "confidence": "high"
+ },
+ "623": {
+  "ja": "ダイペンモン",
+  "en": "DaiPenmon",
+  "confidence": "high"
+ },
+ "624": {
+  "ja": "ダスクモン",
+  "en": "Duskmon",
+  "confidence": "high"
+ },
+ "625": {
+  "ja": "ベルグモン",
+  "en": "Velgemon",
+  "confidence": "high"
+ },
+ "626": {
+  "ja": "レーベモン",
+  "en": "Loweemon",
+  "confidence": "high"
+ },
+ "627": {
+  "ja": "カイザーレオモン",
+  "en": "JagerLoweemon",
+  "confidence": "high"
+ },
+ "628": {
+  "ja": "ライヒモン",
+  "en": "Rhihimon",
+  "confidence": "high"
+ },
+ "629": {
+  "ja": "グロットモン",
+  "en": "Grumblemon",
+  "confidence": "high"
+ },
+ "630": {
+  "ja": "ギガスモン",
+  "en": "Gigasmon",
+  "confidence": "high"
+ },
+ "631": {
+  "ja": "アルボルモン",
+  "en": "Arbormon",
+  "confidence": "high"
+ },
+ "632": {
+  "ja": "ペタルドラモン",
+  "en": "Petaldramon",
+  "confidence": "high"
+ },
+ "633": {
+  "ja": "ラーナモン",
+  "en": "Lanamon",
+  "confidence": "high"
+ },
+ "634": {
+  "ja": "カルマーラモン",
+  "en": "Calmaramon",
+  "confidence": "high"
+ },
+ "635": {
+  "ja": "メルクリモン",
+  "en": "Merukimon",
+  "confidence": "high"
+ },
+ "636": {
+  "ja": "セフィロトモン",
+  "en": "Sephirothmon",
+  "confidence": "high"
+ },
+ "637": {
+  "ja": "カイゼルグレイモン",
+  "en": "EmperorGreymon",
+  "confidence": "high"
+ },
+ "638": {
+  "ja": "マグナガルルモン",
+  "en": "MagnaGarurumon",
+  "confidence": "high"
+ },
+ "639": {
+  "ja": "スサノオモン",
+  "en": "Susanomon",
+  "confidence": "high"
+ },
+ "640": {
+  "ja": "エンシェントグレイモン",
+  "en": "AncientGreymon",
+  "confidence": "high"
+ },
+ "641": {
+  "ja": "エンシェントガルルモン",
+  "en": "AncientGarurumon",
+  "confidence": "high"
+ },
+ "642": {
+  "ja": "エンシェントビートモン",
+  "en": "AncientBeetlemon",
+  "confidence": "high"
+ },
+ "643": {
+  "ja": "エンシェントイリスモン",
+  "en": "AncientKazemon",
+  "confidence": "high"
+ },
+ "644": {
+  "ja": "エンシェントメガテリウモン",
+  "en": "AncientMegatheriummon",
+  "confidence": "high"
+ },
+ "645": {
+  "ja": "エンシェントスフィンクモン",
+  "en": "AncientSphinxmon",
+  "confidence": "high"
+ },
+ "646": {
+  "ja": "エンシェントボルケーモン",
+  "en": "AncientVolcanomon",
+  "confidence": "high"
+ },
+ "647": {
+  "ja": "エンシェントトロイアモン",
+  "en": "AncientTroymon",
+  "confidence": "high"
+ },
+ "648": {
+  "ja": "エンシェントマーメイモン",
+  "en": "AncientMermaimon",
+  "confidence": "high"
+ },
+ "649": {
+  "ja": "エンシェントワイズモン",
+  "en": "AncientWisemon",
+  "confidence": "high"
+ },
+ "650": {
+  "ja": "プッチーモン（緑）",
+  "en": "Bucchiemon (Green)",
+  "confidence": "high"
+ },
+ "651": {
+  "ja": "ゴールドブイドラモン",
+  "en": "GoldVeedramon",
+  "confidence": "high"
+ },
+ "652": {
+  "ja": "マスターブイドラモン",
+  "en": "MasterVeedramon",
+  "confidence": "high"
+ },
+ "653": {
+  "ja": "レッドブイドラモン",
+  "en": "RedVeedramon",
+  "confidence": "high"
+ },
+ "654": {
+  "ja": "ツカイモン",
+  "en": "Tsukaimon",
+  "confidence": "high"
+ },
+ "655": {
+  "ja": "ピッドモン",
+  "en": "Piddomon",
+  "confidence": "high"
+ },
+ "656": {
+  "ja": "セーバードラモン",
+  "en": "Saberdramon",
+  "confidence": "high"
+ },
+ "657": {
+  "ja": "ダークリザモン",
+  "en": "DarkLizardmon",
+  "confidence": "high"
+ },
+ "658": {
+  "ja": "ギガドラモン",
+  "en": "Gigadramon",
+  "confidence": "high"
+ },
+ "659": {
+  "ja": "ワルシードラモン",
+  "en": "Waru Seadramon",
+  "confidence": "high"
+ },
+ "660": {
+  "ja": "デスモン（黒）",
+  "en": "Ghoulmon",
+  "confidence": "high"
+ },
+ "661": {
+  "ja": "インペリアルドラモン：ドラゴンモード（黒）",
+  "en": "Imperialdramon: Dragon Mode (Black)",
+  "confidence": "medium"
+ },
+ "662": {
+  "ja": "インペリアルドラモン：ファイターモード（黒）",
+  "en": "Imperialdramon: Fighter Mode (Black)",
+  "confidence": "high"
+ },
+ "663": {
+  "ja": "カオスグレイモン",
+  "en": "ChaosGreymonChaosBlackWarGreymonC-WarGreymon",
+  "confidence": "high"
+ },
+ "664": {
+  "ja": "カオスシードラモン",
+  "en": "ChaosMetalSeadramon",
+  "confidence": "high"
+ },
+ "665": {
+  "ja": "カオスピエモン",
+  "en": "ChaosPiedmon",
+  "confidence": "high"
+ },
+ "666": {
+  "ja": "ポーンチェスモン（白）",
+  "en": "PawnChessmon (White)",
+  "confidence": "high"
+ },
+ "667": {
+  "ja": "ナイトチェスモン（白）",
+  "en": "Knight Chessmon (White)",
+  "confidence": "high"
+ },
+ "668": {
+  "ja": "ビショップチェスモン（白）",
+  "en": "BishopChessmon",
+  "confidence": "high"
+ },
+ "669": {
+  "ja": "キングチェスモン",
+  "en": "King Chessmon",
+  "confidence": "high"
+ },
+ "670": {
+  "ja": "ポーンチェスモン（黒）",
+  "en": "Pawn Chessmon (Black)",
+  "confidence": "high"
+ },
+ "671": {
+  "ja": "ナイトチェスモン（黒）",
+  "en": "Knight Chessmon (Black)",
+  "confidence": "high"
+ },
+ "672": {
+  "ja": "ルークチェスモン",
+  "en": "Rook Chessmon (White)",
+  "confidence": "medium"
+ },
+ "673": {
+  "ja": "クイーンチェスモン",
+  "en": "Queen Chessmon",
+  "confidence": "high"
+ },
+ "674": {
+  "ja": "ゴブリモン",
+  "en": "Goblimon",
+  "confidence": "high"
+ },
+ "675": {
+  "ja": "スナイモン",
+  "en": "Snimon",
+  "confidence": "high"
+ },
+ "676": {
+  "ja": "スコピオモン",
+  "en": "SkullScorpiomon",
+  "confidence": "high"
+ },
+ "677": {
+  "ja": "ブギーモン",
+  "en": "Boogiemon",
+  "confidence": "high"
+ },
+ "678": {
+  "ja": "フェレスモン",
+  "en": "Feresmon",
+  "confidence": "high"
+ },
+ "679": {
+  "ja": "ファングモン",
+  "en": "Fangmon",
+  "confidence": "high"
+ },
+ "680": {
+  "ja": "ミノタルモン",
+  "en": "Minotarumon",
+  "confidence": "high"
+ },
+ "681": {
+  "ja": "カリスモン",
+  "en": "Charismon",
+  "confidence": "medium"
+ },
+ "682": {
+  "ja": "ストライクドラモン",
+  "en": "Strikedramon",
+  "confidence": "high"
+ },
+ "683": {
+  "ja": "ムシャモン",
+  "en": "Musyamon",
+  "confidence": "high"
+ },
+ "684": {
+  "ja": "フックモン",
+  "en": "Hookmon",
+  "confidence": "high"
+ },
+ "685": {
+  "ja": "キャプテンフックモン",
+  "en": "CaptainHookmon",
+  "confidence": "high"
+ },
+ "686": {
+  "ja": "カラテンモン",
+  "en": "Karatenmon",
+  "confidence": "high"
+ },
+ "687": {
+  "ja": "ケルベロモン：人狼モード",
+  "en": "Cerberusmon: Werewolf Mode",
+  "confidence": "high"
+ },
+ "688": {
+  "ja": "プルートモン",
+  "en": "Plutomon",
+  "confidence": "high"
+ },
+ "689": {
+  "ja": "タイタモン",
+  "en": "Titamon",
+  "confidence": "high"
+ },
+ "690": {
+  "ja": "ユピテルモン",
+  "en": "Jupitermon",
+  "confidence": "high"
+ },
+ "691": {
+  "ja": "ラストティラノモン",
+  "en": "RustTyrannomon",
+  "confidence": "high"
+ },
+ "692": {
+  "ja": "クレニアムモン",
+  "en": "Craniamon",
+  "confidence": "high"
+ },
+ "693": {
+  "ja": "シャイングレイモン：ルインモード",
+  "en": "ShineGreymon: Ruin Mode",
+  "confidence": "high"
+ },
+ "694": {
+  "ja": "ヒョコモン",
+  "en": "Hyokomon",
+  "confidence": "high"
+ },
+ "695": {
+  "ja": "ブライモン",
+  "en": "Buraimon",
+  "confidence": "high"
+ },
+ "696": {
+  "ja": "ブテンモン",
+  "en": "Butenmon",
+  "confidence": "high"
+ },
+ "697": {
+  "ja": "クロノモン：ホーリーモード",
+  "en": "Chronomon: Holy Mode",
+  "confidence": "high"
+ },
+ "698": {
+  "ja": "クロノモン：デストロイモード",
+  "en": "Chronomon: Destroy Mode",
+  "confidence": "high"
+ },
+ "699": {
+  "ja": "ザミエールモン",
+  "en": "Zamielmon",
+  "confidence": "high"
+ },
+ "700": {
+  "ja": "スプラッシュモンダークネスモード",
+  "en": "Splashmon Darkness Mode 2",
+  "confidence": "high"
+ },
+ "701": {
+  "ja": "オレーグモン",
+  "en": "Olegmon",
+  "confidence": "high"
+ },
+ "702": {
+  "ja": "グラビモン",
+  "en": "Gravimon",
+  "confidence": "high"
+ },
+ "703": {
+  "ja": "ガンドラモン",
+  "en": "Gundramon",
+  "confidence": "high"
+ },
+ "704": {
+  "ja": "ギギモン",
+  "en": "Gigimon",
+  "confidence": "high"
+ },
+ "705": {
+  "ja": "ボタモン",
+  "en": "Botamon",
+  "confidence": "high"
+ },
+ "706": {
+  "ja": "ディノヒューモン",
+  "en": "Dinohyumon",
+  "confidence": "high"
+ },
+ "707": {
+  "ja": "デッカードラモン",
+  "en": "Deckerdramon",
+  "confidence": "high"
+ },
+ "708": {
+  "ja": "ゴーレモン",
+  "en": "Golemon",
+  "confidence": "high"
+ },
+ "709": {
+  "ja": "モノドラモン",
+  "en": "Monodramon",
+  "confidence": "high"
+ },
+ "710": {
+  "ja": "ムンモン",
+  "en": "Moonmon",
+  "confidence": "high"
+ },
+ "711": {
+  "ja": "スプラッシュモン",
+  "en": "Splashmon",
+  "confidence": "high"
+ },
+ "712": {
+  "ja": "バオハックモン",
+  "en": "BaoHuckmon",
+  "confidence": "high"
+ },
+ "713": {
+  "ja": "バッカスモン",
+  "en": "Bacchusmon",
+  "confidence": "high"
+ },
+ "714": {
+  "ja": "バンチョーゴーレモン",
+  "en": "BanchoGolemon",
+  "confidence": "high"
+ },
+ "715": {
+  "ja": "セイバーハックモン",
+  "en": "SaviorHuckmon",
+  "confidence": "high"
+ },
+ "716": {
+  "ja": "ベアモン",
+  "en": "Bearmon",
+  "confidence": "high"
+ },
+ "717": {
+  "ja": "ブルーメラモン",
+  "en": "BlueMeramon",
+  "confidence": "high"
+ },
+ "718": {
+  "ja": "サーフィモン",
+  "en": "Surfimon",
+  "confidence": "high"
+ },
+ "719": {
+  "ja": "スイムモン",
+  "en": "Swimmon",
+  "confidence": "high"
+ },
+ "720": {
+  "ja": "アグモン博士",
+  "en": "Agumon Expert",
+  "confidence": "high"
+ },
+ "721": {
+  "ja": "ハックモン",
+  "en": "Huckmon",
+  "confidence": "high"
+ },
+ "722": {
+  "ja": "ジジモン",
+  "en": "Jijimon",
+  "confidence": "high"
+ },
+ "723": {
+  "ja": "アイギオモン",
+  "en": "Aegiomon",
+  "confidence": "high"
+ },
+ "724": {
+  "ja": "アイギオテュースモン",
+  "en": "Aegiochusmon",
+  "confidence": "high"
+ },
+ "725": {
+  "ja": "アイスデビモン",
+  "en": "IceDevimon",
+  "confidence": "high"
+ },
+ "726": {
+  "ja": "ワニャモン",
+  "en": "Wanyamon",
+  "confidence": "high"
+ },
+ "727": {
+  "ja": "ジエスモン",
+  "en": "Jesmon",
+  "confidence": "high"
+ },
+ "728": {
+  "ja": "チョコモン",
+  "en": "Kokomon",
+  "confidence": "high"
+ },
+ "729": {
+  "ja": "チューモン",
+  "en": "Chuumon",
+  "confidence": "high"
+ },
+ "730": {
+  "ja": "コロナモン",
+  "en": "Coronamon",
+  "confidence": "high"
+ },
+ "731": {
+  "ja": "コエモン",
+  "en": "Monmon",
+  "confidence": "high"
+ },
+ "732": {
+  "ja": "コテモン",
+  "en": "Kotemon",
+  "confidence": "high"
+ },
+ "733": {
+  "ja": "キュウキモン",
+  "en": "Kyukimon",
+  "confidence": "high"
+ },
+ "734": {
+  "ja": "パラサイモン",
+  "en": "Parasimon",
+  "confidence": "high"
+ },
+ "735": {
+  "ja": "パンダモン",
+  "en": "Pandamon",
+  "confidence": "high"
+ },
+ "736": {
+  "ja": "デジタマ（No.736）",
+  "en": "",
+  "confidence": "medium"
+ },
+ "737": {
+  "ja": "ミケモン",
+  "en": "Mikemon",
+  "confidence": "high"
+ },
+ "738": {
+  "ja": "アトラーカブテリモン（青）",
+  "en": "MegaKabuterimon (Blue)",
+  "confidence": "high"
+ },
+ "739": {
+  "ja": "オタマモン（赤）",
+  "en": "D-Otamamon",
+  "confidence": "high"
+ },
+ "740": {
+  "ja": "テッカモン",
+  "en": "Tekkamon",
+  "confidence": "medium"
+ },
+ "741": {
+  "ja": "ポヨモン",
+  "en": "Poyomon",
+  "confidence": "high"
+ },
+ "742": {
+  "ja": "プニモン",
+  "en": "Punimon",
+  "confidence": "high"
+ },
+ "743": {
+  "ja": "バンチョーリリモン",
+  "en": "BanchoLillymon",
+  "confidence": "high"
+ },
+ "744": {
+  "ja": "バンチョーマメモン",
+  "en": "BanchoMamemon",
+  "confidence": "high"
+ },
+ "745": {
+  "ja": "バンチョースティングモン",
+  "en": "BanchoStingmon",
+  "confidence": "high"
+ },
+ "746": {
+  "ja": "ウェヌスモン",
+  "en": "Venusmon",
+  "confidence": "high"
+ },
+ "747": {
+  "ja": "ユノモン",
+  "en": "Junomon",
+  "confidence": "high"
+ },
+ "748": {
+  "ja": "ベルスターモン",
+  "en": "BeelStarmon",
+  "confidence": "high"
+ },
+ "749": {
+  "ja": "マグナキッドモン",
+  "en": "Magna Kidmon",
+  "confidence": "high"
+ },
+ "750": {
+  "ja": "アヴェンジキッドモン",
+  "en": "AvengeKidmon",
+  "confidence": "high"
+ },
+ "751": {
+  "ja": "ガンクゥモン",
+  "en": "Gankoomon",
+  "confidence": "high"
+ }
+}

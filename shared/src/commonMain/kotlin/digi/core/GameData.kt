@@ -7,10 +7,8 @@ import kotlinx.serialization.json.Json
 @Serializable
 data class Species(
     val number: Int,
-    /** Name from the original data (Korean) */
+    /** Official Japanese name (analysis/data/names_ja.json) */
     val name: String,
-    /** Official Japanese name (katakana). Filled from analysis/data/names_ja.json → build_assets.py */
-    val nameJa: String = "",
     /** 0 egg, 1~2 In-Training, 3 Rookie, 4 Champion, 5 Ultimate, 6 Mega, 7~10 special */
     val stage: Int,
     /** 0 Free, 1 Vaccine, 2 Data, 3 Virus */

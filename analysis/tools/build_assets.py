@@ -1,7 +1,7 @@
 """digimon_db.json -> lightweight app assets (species.json + sprites.bin)
 
-Usage: python -I build_assets.py <digimon_db.json> <output dir> [names_ja.json]
-  If names_ja.json is given, each species gets a Japanese name (nameJa) (names in the original data are Korean)
+Usage: python -I build_assets.py <digimon_db.json> <output dir>
+  Species names come from the `img` field (official Japanese names, see data/names_ja.json)
 
 sprites.bin format (little-endian)
   0  'DGSP'          magic
@@ -40,9 +40,8 @@ def unpack(rows):
     return {(r, c) for r in range(16) for c in range(16) if rows[r] >> c & 1}
 
 
-def main(src, out_dir, names_ja=None):
+def main(src, out_dir):
     db = json.load(open(src, encoding='utf-8'))['digimon']
-    ja = json.load(open(names_ja, encoding='utf-8')) if names_ja else {}
     os.makedirs(out_dir, exist_ok=True)
 
     species = []
@@ -51,7 +50,6 @@ def main(src, out_dir, names_ja=None):
         assert rec['number'] == i
         meta = {k: rec[k] for k in META_KEYS}
         meta['name'] = rec.get('img', '')
-        meta['nameJa'] = ja.get(str(i), {}).get('ja', '')
         species.append(meta)
         for kind in SPRITE_KINDS:
             pts = rec.get(kind, [])
@@ -70,4 +68,4 @@ def main(src, out_dir, names_ja=None):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
+    main(sys.argv[1], sys.argv[2])

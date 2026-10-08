@@ -1,6 +1,6 @@
 # Digimon Unlimited (DU 1.28) → Apple Watch Port Design
 
-Source: `DU1.28(호환판).apk` ("compatibility edition"; package `bulzipke.Digimon.Digifes`, original author bulzipke)
+Source: `DU1.28` compatibility-edition APK (package `bulzipke.Digimon.Digifes`, original author bulzipke)
 Method: jadx 1.5.6 decompile → static analysis (no server access)
 
 ---
@@ -147,7 +147,7 @@ LCD rendering: draw 32×16 cells in a SwiftUI `Canvas` — background color → 
 
 ---
 
-## 6. Cross-check Against Guide Materials (DigiChart_HD.png / 진화조건.jpg = "evolution conditions")
+## 6. Cross-check Against Guide Materials (DigiChart_HD.png / evolution-conditions chart image)
 
 ### Jogress combination table (DigiChart top center → DB number mapping)
 | # | Material A | Material B | Result | In DB |

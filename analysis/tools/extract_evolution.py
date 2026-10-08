@@ -11,7 +11,7 @@ Approach
   3. Short-circuit evaluation order (&&, ||) is preserved (advanceEvo/ultEvo have side effects).
   4. Emit the tree as Kotlin constructor calls (EvoNode) and as a Markdown table.
 
-Species names: uses `nameJa` from species.json when present, otherwise `name`.
+Species names: `name` from species.json (Japanese).
 """
 import json
 import re
@@ -607,7 +607,7 @@ def main(java_path, species_path, kt_out, md_out):
 
     species = json.load(open(species_path, encoding='utf-8'))['species']
     stage = {s['number']: s['stage'] for s in species}
-    name = {s['number']: (s.get('nameJa') or s['name'] or f'Egg{s["number"]}') for s in species}
+    name = {s['number']: (s['name'] or f'Egg{s["number"]}') for s in species}
 
     def nm(n):
         return f'{name.get(n, "?")}({n})'
