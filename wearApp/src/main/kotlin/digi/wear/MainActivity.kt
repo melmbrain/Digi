@@ -7,7 +7,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -356,7 +359,10 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
                         after()
                     },
                     onSlots = { openPicker() },
-                    onHack = if (device.save.settings.speedHack) ({ press(DigiButton.C) }) else null,
+                    onHack = if (device.save.settings.speedHack) ({ down ->
+                        device.holdSpeedHack(down, System.currentTimeMillis())
+                        after()
+                    }) else null,
                 )
             }
         }
@@ -371,7 +377,7 @@ private fun PetScreen(
     onTap: (row: Int, col: Int) -> Unit,
     onBack: () -> Unit,
     onSlots: () -> Unit,
-    onHack: (() -> Unit)? = null,
+    onHack: ((down: Boolean) -> Unit)? = null,
 ) {
     Column(
         Modifier.fillMaxWidth(),
@@ -732,14 +738,25 @@ private class LcdGeometry(columns: Int, width: Float, height: Float) {
 }
 
 @Composable
-private fun HackKey(onClick: () -> Unit) {
+/** Speed hack C key: time flies while it is held down (lit while pressed) */
+private fun HackKey(onHold: (down: Boolean) -> Unit) {
+    var held by remember { mutableStateOf(false) }
     Box(
         Modifier
             .size(width = 44.dp, height = 28.dp)
-            .pixelPill(Palette.dotOff, outline = Palette.dotOn)
-            .pointerInput(onClick) { detectTapGestures { onClick() } },
+            .pixelPill(if (held) Palette.dotOn else Palette.dotOff, outline = Palette.dotOn)
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    awaitFirstDown()
+                    held = true
+                    onHold(true)
+                    waitForUpOrCancellation()
+                    held = false
+                    onHold(false)
+                }
+            },
         contentAlignment = Alignment.Center,
-    ) { DotText("C", Palette.dotOn, dot = 2.dp) }
+    ) { DotText("C", if (held) Palette.dotOff else Palette.dotOn, dot = 2.dp) }
 }
 
 @Composable

@@ -639,44 +639,41 @@ class DigiviceTest {
     }
 
     @Test
-    fun speedHackRunsTimeFastUntilAnEvent() {
+    fun speedHackRunsTimeFastWhileHeld() {
         val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000 })
-        d.press(Button.C, t0 + 100)
+        d.holdSpeedHack(true, t0 + 100)
         d.tick(t0 + 5_000)
-        assertEquals(0L, d.slot.clockOffsetSeconds, "hack off: C does nothing to time")
+        d.holdSpeedHack(false, t0 + 5_000)
+        assertEquals(0L, d.slot.clockOffsetSeconds, "hack not unlocked: holding C does nothing")
 
         d.save.settings.speedHack = true
-        d.press(Button.C, t0 + 10_000)
-        assertEquals(0L, d.slot.clockOffsetSeconds, "not a skip: nothing jumps on the press itself")
+        d.holdSpeedHack(true, t0 + 10_000)
+        assertTrue(d.fastForwarding)
         d.tick(t0 + 11_000)
-        assertEquals(Digivice.SPEED_HACK_RATE, d.slot.clockOffsetSeconds, "1 real second later: 300× time has passed")
-        d.tick(t0 + 15_000)
-        assertEquals(Digivice.SPEED_HACK_SECONDS, d.slot.clockOffsetSeconds, "one press = 10 game minutes, then it stops")
-
-        // Mashing keeps it going, but the queue is capped
-        repeat(5) { d.press(Button.C, t0 + 20_000 + it * 100L) }
-        d.tick(t0 + 40_000)
-        val mashed = d.slot.clockOffsetSeconds - Digivice.SPEED_HACK_SECONDS
-        // 5 presses 100 ms apart: 4 × 30 s play out between presses, then the capped queue
-        assertEquals(4 * 30 + Digivice.SPEED_HACK_MAX_QUEUE, mashed)
-        d.tick(t0 + 45_000)
-        assertEquals(Digivice.SPEED_HACK_SECONDS + mashed, d.slot.clockOffsetSeconds, "stops once the queue is used up")
+        assertEquals(Digivice.SPEED_HACK_RATE, d.slot.clockOffsetSeconds, "held 1 s: 300× time has passed")
+        d.tick(t0 + 13_000)
+        assertEquals(3 * Digivice.SPEED_HACK_RATE, d.slot.clockOffsetSeconds, "keeps flying while held")
+        d.holdSpeedHack(false, t0 + 13_000)
+        assertFalse(d.fastForwarding)
+        d.tick(t0 + 20_000)
+        assertEquals(3 * Digivice.SPEED_HACK_RATE, d.slot.clockOffsetSeconds, "released: stops at once")
 
         // A call stops it right there: hunger runs out ~100 game seconds in
-        d.tick(t0 + 50_000)
         d.slot.pet.hunger = 0
         d.slot.pet.hungerTimer = 100
         val before = d.slot.clockOffsetSeconds
-        d.press(Button.C, t0 + 50_000)
-        d.tick(t0 + 51_000)
+        d.holdSpeedHack(true, t0 + 20_000)
+        d.tick(t0 + 21_000)
         val ran = d.slot.clockOffsetSeconds - before
         assertTrue(ran in 90L..110L, "stopped at the call, not after 300 s: $ran")
+        assertFalse(d.fastForwarding)
         assertTrue(d.slot.pet.alarmHungerActive)
         assertTrue(Cue.ALARM in d.drainCues(), "the call plays live")
-        d.press(Button.C, t0 + 52_000)
-        d.tick(t0 + 55_000)
+        d.holdSpeedHack(false, t0 + 21_500)
+        d.holdSpeedHack(true, t0 + 22_000)
+        d.tick(t0 + 25_000)
         assertEquals(before + ran, d.slot.clockOffsetSeconds, "refused while a call is active")
-        assertEquals(d.slot.gameEpoch(t0 + 55_000), d.slot.simulatedUntilEpoch, "the pet stays ahead of real time")
+        assertEquals(d.slot.gameEpoch(t0 + 25_000), d.slot.simulatedUntilEpoch, "the pet stays ahead of real time")
     }
 
     @Test

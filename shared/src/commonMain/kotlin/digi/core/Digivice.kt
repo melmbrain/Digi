@@ -56,8 +56,8 @@ class Digivice(
     /** Time of last button input (original countDown = 10 → default screen after 10 s) */
     private var lastInput = 0L
 
-    /** Speed hack: game seconds still to play out fast, and when they were last played (real ms) */
-    private var hackQueue = 0L
+    /** Speed hack: whether the C key is being held, and up to when (real ms) time has been fast-forwarded */
+    private var hackHeld = false
     private var hackLastMs = 0L
     private var started = false
     /** Reference time for default-screen motion (motion = (now - anchor) / 500) */
@@ -618,8 +618,7 @@ class Digivice(
         lastInput = now
         when (val m = mode) {
             is Mode.Playing -> if (m.anim.cancelable) mode = Mode.Idle
-            // original menuControl 8: all icons off. New: with no icon selected, the speed hack (if enabled)
-            Mode.Idle -> if (icon == null && save.settings.speedHack) speedHack(now) else icon = null
+            Mode.Idle -> icon = null // original menuControl 8: all icons off
             is Mode.EggSelect -> if (p.isDead) mode = Mode.Idle
             Mode.DeadStatus -> mode = Mode.Idle
             else -> closeMenu()
@@ -627,21 +626,29 @@ class Digivice(
     }
 
     /**
-     * New: C-button speed hack, recreating the classic Pendulum trick (short the C contact, mash C on the home screen).
-     * Not a skip: each press adds [SPEED_HACK_SECONDS] of game time that then plays out fast, at [SPEED_HACK_RATE]× real time,
-     * in [update]. Keep mashing to keep it running; the queue is capped so it winds down soon after you stop.
-     * Any event (call, poop, sleep, evolution, …) stops it so it plays out normally.
+     * New: C-button speed hack, recreating the classic Pendulum trick (short the C contact, then C fast-forwards time).
+     * While the C key is held ([down] = true) on the home screen, this pet's time runs at [SPEED_HACK_RATE]× real time
+     * (and its walking speeds up to match); releasing it stops at once. Played out in [update].
+     * Any event (call, poop, sleep, evolution, …) stops it so it plays out normally; press again to continue.
      * Refused while something needs attention (call, poop, sickness, sleep, near death) — deal with it first.
      */
-    private fun speedHack(now: Long) {
-        if (speedHackBlocked()) {
+    fun holdSpeedHack(down: Boolean, nowMillis: Long) {
+        update(nowMillis)
+        if (!down) {
+            hackHeld = false
+        } else if (save.settings.speedHack && mode == Mode.Idle && icon == null && !speedHackBlocked()) {
+            hackHeld = true
+            hackLastMs = nowMillis
+            lastInput = nowMillis
+            cues += Cue.BUTTON
+        } else {
             cues += Cue.REFUSE
-            hackQueue = 0L
-            return
         }
-        if (hackQueue == 0L) hackLastMs = now
-        hackQueue = minOf(hackQueue + SPEED_HACK_SECONDS, SPEED_HACK_MAX_QUEUE)
+        render(nowMillis)
     }
+
+    /** True while the speed hack is fast-forwarding (for the UI) */
+    val fastForwarding: Boolean get() = hackHeld
 
     private fun speedHackBlocked(): Boolean {
         val p = pet
@@ -649,22 +656,24 @@ class Digivice(
             p.alarmHungerActive || p.alarmStrengthActive || p.alarmSleepActive
     }
 
-    /** Plays out queued speed-hack time: moves this pet's clock ahead one second at a time, stopping at the first event */
+    /** Fast-forwards while C is held: moves this pet's clock ahead one second at a time, stopping at the first event */
     private fun runSpeedHack(now: Long) {
-        if (hackQueue <= 0L) return
+        if (!hackHeld) return
         if (mode != Mode.Idle || speedHackBlocked()) {
-            hackQueue = 0L
+            hackHeld = false
             return
         }
-        val due = ((now - hackLastMs) * SPEED_HACK_RATE / 1000).coerceAtMost(hackQueue)
+        val due = (now - hackLastMs) * SPEED_HACK_RATE / 1000
         if (due <= 0L) return
-        hackLastMs = now
+        val spentMs = due * 1000 / SPEED_HACK_RATE
+        hackLastMs += spentMs
+        // Walking speeds up too, so you can see time flying
+        idleAnchor -= spentMs * (SPEED_HACK_WALK - 1)
         for (k in 0 until due) {
             slot.clockOffsetSeconds += 1
-            hackQueue -= 1
             val events = Engine.advance(slot, save, slot.gameEpoch(now), clock, rng, data, evolution)
             if (events.isNotEmpty()) {
-                hackQueue = 0L
+                hackHeld = false
                 events.forEach { onEvent(it, now) }
                 return
             }
@@ -1003,14 +1012,11 @@ class Digivice(
         /** Events older than this are skipped without animation */
         const val LIVE_MS = 5_000L
 
-        /** Game time one speed-hack press adds (10 minutes), played out fast */
-        const val SPEED_HACK_SECONDS = 600L
-
-        /** Speed hack playback speed: game seconds per real second (10 min of game time in 2 s) */
+        /** Speed hack: game seconds per real second while C is held (5 game minutes per second) */
         const val SPEED_HACK_RATE = 300L
 
-        /** Speed hack queue cap (2 presses' worth), so time stops flying ~4 s after you stop mashing */
-        const val SPEED_HACK_MAX_QUEUE = 1_200L
+        /** Speed hack: how much faster the pet walks while time is flying */
+        const val SPEED_HACK_WALK = 4L
     }
 }
 
