@@ -265,10 +265,18 @@ internal class Scenes(private val data: GameData) {
     /** Training menu (original callMenu3 :2743): gauge / shake / barcode */
     fun trainMenu(cursor: Int): Dots = Dots().apply {
         when (cursor) {
-            0 -> { enter(-8, sys("select")); add(-5, 9, sys("classical")) }
-            1 -> { enter(-8, sys("select")); add(-8, 9, sys("pendulum")) }
+            0 -> { enter(-8, sys("select")); add(-5, 9, sys("classical")); closeBannerTop() }
+            1 -> { enter(-8, sys("select")); add(-8, 9, sys("pendulum")); closeBannerTop() }
             else -> enter(-8, sys("search"))
         }
+    }
+
+    /**
+     * New (watch): the "select" banner is inverted and its letters reach row 0, so on a light theme the top edge looks open.
+     * Light the top margin row (row -1) across the screen to close the banner.
+     */
+    private fun Dots.closeBannerTop() {
+        for (c in -8..23) put(-1, c)
     }
 
     /** Gauge (original callMenu3_1 :2779~2851): power + % + value */

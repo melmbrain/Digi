@@ -402,12 +402,12 @@ class Digivice(
             idleAnchor = now
             lastInput = now
         }
-        val events = Engine.advance(slot, save, now / 1000, clock, rng, data, evolution)
+        val events = Engine.advance(slot, save, slot.gameEpoch(now), clock, rng, data, evolution)
         events.forEach { onEvent(it, now) }
         // Pets not on screen also advance to the same time (multiple pets). Only results and vibration cues, no animation
         for (other in save.pets) {
             if (other.id == slotId) continue
-            Engine.advance(other, save, now / 1000, clock, rng, data, evolution).forEach { onBackgroundEvent(it, now) }
+            Engine.advance(other, save, other.gameEpoch(now), clock, rng, data, evolution).forEach { onBackgroundEvent(it, other, now) }
         }
         val p = pet
 
@@ -492,8 +492,8 @@ class Digivice(
 
     /** Original sendBroadcast points → sound cue; schedule animation if a real-time event */
     /** Events of pets not on screen: only real-time events as vibration cues (calls, death, etc.). Checked on the switch screen */
-    private fun onBackgroundEvent(e: PetEvent, now: Long) {
-        if (now - e.atEpoch * 1000 > LIVE_MS) return
+    private fun onBackgroundEvent(e: PetEvent, owner: PetSlot, now: Long) {
+        if (owner.gameEpoch(now) * 1000 - e.atEpoch * 1000 > LIVE_MS) return
         when (e) {
             is PetEvent.CallStarted, is PetEvent.Dying -> cues += Cue.ALARM
             is PetEvent.Died -> cues += Cue.DEATH
@@ -504,7 +504,7 @@ class Digivice(
 
     private fun onEvent(e: PetEvent, now: Long) {
         // Past events caught up after the app was closed for a long time: results only, no animation/vibration (only within 5 s counts as real-time)
-        val live = now - e.atEpoch * 1000 <= LIVE_MS
+        val live = slot.gameEpoch(now) * 1000 - e.atEpoch * 1000 <= LIVE_MS
         if (!live) return
         val p = pet
         when (e) {
@@ -599,7 +599,7 @@ class Digivice(
                 val egg = Lifecycle.eggChoices(save)[m.cursor]
                 // Original :4076~4082: reset → egg number → M_life = 1 (sound 2)
                 Lifecycle.startEgg(p, egg)
-                slot.simulatedUntilEpoch = now / 1000
+                slot.simulatedUntilEpoch = slot.gameEpoch(now)
                 clicks = 0
                 mode = Mode.Idle
                 idleKind = -1
@@ -613,10 +613,35 @@ class Digivice(
         lastInput = now
         when (val m = mode) {
             is Mode.Playing -> if (m.anim.cancelable) mode = Mode.Idle
-            Mode.Idle -> icon = null // original menuControl 8: all icons off
+            // original menuControl 8: all icons off. New: with no icon selected, the speed hack (if enabled)
+            Mode.Idle -> if (icon == null && save.settings.speedHack) speedHack(now) else icon = null
             is Mode.EggSelect -> if (p.isDead) mode = Mode.Idle
             Mode.DeadStatus -> mode = Mode.Idle
             else -> closeMenu()
+        }
+    }
+
+    /**
+     * New: C-button speed hack, recreating the classic Pendulum trick (short the C contact, mash C on the home screen).
+     * Each press moves this pet's clock ahead by up to [SPEED_HACK_SECONDS], one second at a time,
+     * and stops at the first event (call, poop, sleep, evolution, …) so it plays out normally.
+     * Does nothing while something needs attention (call, poop, sickness, sleep, near death) — deal with it first.
+     */
+    private fun speedHack(now: Long) {
+        val p = pet
+        val blocked = p.isDead || (p.isEgg && p.life == 0L) || p.asleep || p.dying || p.sick || p.poop > 0 ||
+            p.alarmHungerActive || p.alarmStrengthActive || p.alarmSleepActive
+        if (blocked) {
+            cues += Cue.REFUSE
+            return
+        }
+        for (k in 0 until SPEED_HACK_SECONDS) {
+            slot.clockOffsetSeconds += 1
+            val events = Engine.advance(slot, save, slot.gameEpoch(now), clock, rng, data, evolution)
+            if (events.isNotEmpty()) {
+                events.forEach { onEvent(it, now) }
+                return
+            }
         }
     }
 
@@ -766,7 +791,7 @@ class Digivice(
                     play(scenes.deny(p.number, p.sick, p.injured), at)
                     return
                 }
-                Engine.advance(other, save, at / 1000, clock, rng, data, evolution)
+                Engine.advance(other, save, other.gameEpoch(at), clock, rng, data, evolution)
                 when (val out = Battle.petBattle(p, other.pet, data, count, rng)) {
                     is BattleOutcome.Fought -> play(scenes.battle(p.number, other.pet.number, out.report.rounds), at)
                     else -> play(scenes.deny(p.number, p.sick, p.injured), at)
@@ -813,7 +838,7 @@ class Digivice(
         }
         val p = pet
         (opt.partner as? Jogress.Partner.Slot)?.let { sp ->
-            save.pets.firstOrNull { it.id == sp.slotId }?.let { Engine.advance(it, save, now / 1000, clock, rng, data, evolution) }
+            save.pets.firstOrNull { it.id == sp.slotId }?.let { Engine.advance(it, save, it.gameEpoch(now), clock, rng, data, evolution) }
         }
         val from = p.number
         when (val r = Jogress.attempt(save, slotId, opt.partner, data, now / 1000)) {
@@ -951,6 +976,9 @@ class Digivice(
         const val COUNT_MS = 4_000L
         /** Events older than this are skipped without animation */
         const val LIVE_MS = 5_000L
+
+        /** Game time one speed-hack press skips at most (10 minutes) */
+        const val SPEED_HACK_SECONDS = 600
     }
 }
 

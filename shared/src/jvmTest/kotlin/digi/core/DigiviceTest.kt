@@ -639,6 +639,34 @@ class DigiviceTest {
     }
 
     @Test
+    fun speedHackFastForwardsUntilAnEvent() {
+        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000 })
+        d.press(Button.C, t0 + 100)
+        assertEquals(0L, d.slot.clockOffsetSeconds, "hack off: C does nothing to time")
+
+        d.save.settings.speedHack = true
+        d.press(Button.C, t0 + 200)
+        assertEquals(Digivice.SPEED_HACK_SECONDS.toLong(), d.slot.clockOffsetSeconds, "a quiet press skips the full 10 minutes")
+
+        // Hunger hits zero in ~30 s → the call stops the skip right there
+        d.slot.pet.hunger = 0
+        d.slot.pet.hungerTimer = 1_000_000
+        d.slot.pet.alarmHunger = true
+        val before = d.slot.clockOffsetSeconds
+        d.press(Button.C, t0 + 300)
+        assertEquals(before + 1, d.slot.clockOffsetSeconds, "stopped at the call")
+        assertTrue(d.slot.pet.alarmHungerActive)
+        assertTrue(Cue.ALARM in d.drainCues(), "the call plays live")
+
+        d.press(Button.C, t0 + 400)
+        assertEquals(before + 1, d.slot.clockOffsetSeconds, "refused while a call is active")
+
+        // The offset keeps applying afterwards: the pet stays ahead of real time
+        d.tick(t0 + 10_000)
+        assertEquals(d.slot.gameEpoch(t0 + 10_000), d.slot.simulatedUntilEpoch)
+    }
+
+    @Test
     fun megahitImageIsRandomEachTime() {
         val shown = (1..10).map { run ->
             val d = device()

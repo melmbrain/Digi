@@ -176,9 +176,17 @@ data class SaveGame(
 data class PetSlot(
     val id: String,
     var pet: Pet,
-    /** Last time Engine.advance was run (epoch seconds) */
+    /** Last time Engine.advance was run (game epoch seconds, see [clockOffsetSeconds]) */
     var simulatedUntilEpoch: Long,
-)
+    /**
+     * New: how far this pet's clock runs ahead of real time (seconds), added by the C-button speed hack.
+     * Game time = real time + offset; time-of-day rules (bedtime) follow game time, like the hacked Pendulum's clock.
+     */
+    var clockOffsetSeconds: Long = 0,
+) {
+    /** This pet's game time (epoch seconds) at real time [nowMillis] */
+    fun gameEpoch(nowMillis: Long): Long = nowMillis / 1000 + clockOffsetSeconds
+}
 
 @Serializable
 data class Settings(
@@ -195,6 +203,8 @@ data class Settings(
      * Options: off (0), 5, 10, 15, 20, 25, 30 (user decision)
      */
     var menuTimeoutSeconds: Int = 10,
+    /** New: C-button speed hack (the classic Pendulum trick). On the home screen with no icon selected, C fast-forwards time */
+    var speedHack: Boolean = false,
 ) {
     /** For the settings screen: cycles off (0) → 5 → 10 → … → 30 → off */
     fun nextMenuTimeout(): Int = when (menuTimeoutSeconds) {

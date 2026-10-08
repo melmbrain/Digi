@@ -3,7 +3,6 @@ package digi.wear
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -48,6 +46,7 @@ fun SettingsScreen(settings: Settings, scroll: ScrollState, onChanged: () -> Uni
     var theme by remember { mutableIntStateOf(settings.theme) }
     var haptics by remember { mutableStateOf(settings.haptics) }
     var alarms by remember { mutableStateOf(settings.alarms) }
+    var hack by remember { mutableStateOf(settings.speedHack) }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 30.dp),
@@ -74,6 +73,8 @@ fun SettingsScreen(settings: Settings, scroll: ScrollState, onChanged: () -> Uni
         // Vibration / notifications
         Item("VIBRATION") { Toggle(haptics) { settings.haptics = !haptics; haptics = settings.haptics; onChanged() } }
         Item("ALERTS") { Toggle(alarms) { settings.alarms = !alarms; alarms = settings.alarms; onChanged() } }
+        // Classic Pendulum trick: a C key on the home screen fast-forwards time
+        Item("SPEED HACK") { Toggle(hack) { settings.speedHack = !hack; hack = settings.speedHack; onChanged() } }
 
         RoundKey("back", content = { BackIcon(Fg) }, onClick = onBack)
         Spacer(Modifier.height(36.dp))
@@ -114,8 +115,7 @@ private fun Toggle(on: Boolean, onClick: () -> Unit) {
     Box(
         Modifier
             .size(width = 72.dp, height = 34.dp)
-            .background(Panel, RoundedCornerShape(17.dp))
-            .border(2.dp, if (on) Fg else Off, RoundedCornerShape(17.dp))
+            .pixelPill(Panel, outline = if (on) Fg else Off)
             .pointerInput(on) { detectTapGestures { onClick() } },
         contentAlignment = Alignment.Center,
     ) { DotText(if (on) "ON" else "OFF", if (on) Fg else Off, dot = 2.dp) }
@@ -130,7 +130,7 @@ private fun RoundKey(
     Box(
         Modifier
             .size(40.dp)
-            .background(Panel, CircleShape)
+            .pixelPill(Panel)
             .pointerInput(label, onClick) { detectTapGestures { onClick() } },
         contentAlignment = Alignment.Center,
     ) { content() }

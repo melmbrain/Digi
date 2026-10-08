@@ -356,6 +356,7 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
                         after()
                     },
                     onSlots = { openPicker() },
+                    onHack = if (device.save.settings.speedHack) ({ press(DigiButton.C) }) else null,
                 )
             }
         }
@@ -365,7 +366,13 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
 
 /** Home screen: large LCD + call indicator + back (when inside a menu) */
 @Composable
-private fun PetScreen(screen: Screen, onTap: (row: Int, col: Int) -> Unit, onBack: () -> Unit, onSlots: () -> Unit) {
+private fun PetScreen(
+    screen: Screen,
+    onTap: (row: Int, col: Int) -> Unit,
+    onBack: () -> Unit,
+    onSlots: () -> Unit,
+    onHack: (() -> Unit)? = null,
+) {
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -387,7 +394,8 @@ private fun PetScreen(screen: Screen, onTap: (row: Int, col: Int) -> Unit, onBac
             }
         }
         if (screen.idle) {
-            Box(Modifier.size(28.dp))
+            // Speed hack on: a C key in the empty spot under the LCD (mash it to fast-forward)
+            if (onHack != null) HackKey(onHack) else Box(Modifier.size(28.dp))
         } else {
             BackKey(onBack)
         }
@@ -721,6 +729,17 @@ private class LcdGeometry(columns: Int, width: Float, height: Float) {
         /** Rows drawn: 16 game rows + blank rows above and below */
         const val ROWS = LcdFrame.HEIGHT + 2 * MARGIN_ROWS
     }
+}
+
+@Composable
+private fun HackKey(onClick: () -> Unit) {
+    Box(
+        Modifier
+            .size(width = 44.dp, height = 28.dp)
+            .pixelPill(Palette.dotOff, outline = Palette.dotOn)
+            .pointerInput(onClick) { detectTapGestures { onClick() } },
+        contentAlignment = Alignment.Center,
+    ) { DotText("C", Palette.dotOn, dot = 2.dp) }
 }
 
 @Composable
