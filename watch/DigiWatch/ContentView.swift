@@ -8,6 +8,8 @@ enum Palette {
     static let dotOff = Color(red: 0x23 / 255, green: 0x2A / 255, blue: 0x20 / 255)
     static let dotOn = Color(red: 0xC6 / 255, green: 0xE3 / 255, blue: 0xA0 / 255)
     static let alert = Color(red: 1, green: 0xB4 / 255, blue: 0x54 / 255)
+    /// Labels on settings / switch screens (dimmer than lit dots, same as Wear OS)
+    static let dim = Color(red: 0x6E / 255, green: 0x7F / 255, blue: 0x62 / 255)
 }
 
 struct ContentView: View {

@@ -53,3 +53,34 @@ struct BackKey: View {
         .buttonStyle(.plain)
     }
 }
+
+/// Round dark key with pixel-font text (settings − / +, switch ×)
+struct RoundKey: View {
+    let label: String
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            DotText(text: label, dot: 2.2)
+                .frame(width: 34, height: 34)
+                .background(Circle().fill(Palette.panel))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// Outlined pill with pixel-font text (ON/OFF toggles, RAISE, NEW EGG)
+struct PillKey: View {
+    let label: String
+    var lit: Bool = true
+    var width: CGFloat = 72
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            DotText(text: label, color: lit ? Palette.dotOn : Palette.dim, dot: 2)
+                .frame(width: width, height: 30)
+                .background(Capsule().fill(Palette.panel))
+                .overlay(Capsule().stroke(lit ? Palette.dotOn : Palette.dim, lineWidth: 2))
+        }
+        .buttonStyle(.plain)
+    }
+}

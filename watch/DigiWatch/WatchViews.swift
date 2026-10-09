@@ -38,26 +38,19 @@ struct SettingsView: View {
     }
 
     private func toggle(_ label: String, on: Bool, _ act: @escaping () -> Void) -> some View {
-        VStack(spacing: 2) {
-            Text(label).font(.system(size: 11, design: .monospaced)).foregroundColor(Palette.dotOff)
-            Button(action: act) {
-                Text(on ? "ON" : "OFF")
-                    .font(.system(size: 14, weight: .bold, design: .monospaced))
-                    .foregroundColor(on ? Palette.dotOn : Palette.dotOff)
-                    .frame(width: 70, height: 30)
-                    .overlay(Capsule().stroke(on ? Palette.dotOn : Palette.dotOff, lineWidth: 2))
-            }
-            .buttonStyle(.plain)
+        VStack(spacing: 4) {
+            DotText(text: label, color: Palette.dim, dot: 1.5)
+            PillKey(label: on ? "ON" : "OFF", lit: on, action: act)
         }
     }
 
     private func stepper(_ label: String, value: String, _ act: @escaping (Int) -> Void) -> some View {
-        VStack(spacing: 2) {
-            Text(label).font(.system(size: 11, design: .monospaced)).foregroundColor(Palette.dotOff)
+        VStack(spacing: 4) {
+            DotText(text: label, color: Palette.dim, dot: 1.5)
             HStack(spacing: 10) {
-                Button("−") { act(-1) }.buttonStyle(.bordered)
-                Text(value).font(.system(size: 14, weight: .bold, design: .monospaced)).foregroundColor(Palette.dotOn).frame(minWidth: 48)
-                Button("+") { act(1) }.buttonStyle(.bordered)
+                RoundKey(label: "-") { act(-1) }
+                DotText(text: value, dot: 2.2).frame(minWidth: 50)
+                RoundKey(label: "+") { act(1) }
             }
         }
     }
@@ -79,9 +72,7 @@ struct SwitchView: View {
                     petRow(slot)
                 }
                 if model.canAddPet {
-                    Button { model.addPet(); onBack() } label: {
-                        Label("NEW EGG", systemImage: "plus").font(.system(size: 13, design: .monospaced))
-                    }.buttonStyle(.bordered)
+                    PillKey(label: "+ NEW EGG", width: 120) { model.addPet(); onBack() }
                 }
                 BackKey(action: onBack)
             }
@@ -98,19 +89,21 @@ struct SwitchView: View {
                     if slot.calling { Circle().fill(Palette.alert).frame(width: 8, height: 8).padding(3) }
                 }
             if confirmRelease == slot.id {
-                HStack(spacing: 8) {
-                    Text("RELEASE?").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundColor(Palette.alert)
-                    Button("YES") { model.releasePet(slot.id); confirmRelease = nil; onBack() }.buttonStyle(.bordered)
-                    Button("NO") { confirmRelease = nil }.buttonStyle(.bordered)
+                VStack(spacing: 6) {
+                    DotText(text: "RELEASE?", color: Palette.alert, dot: 1.8)
+                    HStack(spacing: 8) {
+                        PillKey(label: "YES", width: 60) { model.releasePet(slot.id); confirmRelease = nil; onBack() }
+                        PillKey(label: "NO", lit: false, width: 60) { confirmRelease = nil }
+                    }
                 }
             } else {
                 HStack(spacing: 8) {
-                    if !slot.current {
-                        Button("RAISE") { model.switchTo(slot.id); onBack() }.buttonStyle(.borderedProminent)
+                    if slot.current {
+                        DotText(text: "NOW", color: Palette.dim, dot: 1.8).frame(width: 72)
                     } else {
-                        Text("CURRENT").font(.system(size: 11, design: .monospaced)).foregroundColor(Palette.dotOn)
+                        PillKey(label: "RAISE") { model.switchTo(slot.id); onBack() }
                     }
-                    Button { confirmRelease = slot.id } label: { Image(systemName: "xmark") }.buttonStyle(.bordered)
+                    RoundKey(label: "X") { confirmRelease = slot.id }
                 }
             }
         }
