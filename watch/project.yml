@@ -6,6 +6,7 @@ options:
   bundleIdPrefix: com.melmbrain.digi
   deploymentTarget:
     watchOS: "10.0"
+    iOS: "17.0"
 settings:
   base:
     MARKETING_VERSION: "0.1"
@@ -42,8 +43,28 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Digi
         # The Kotlin core has no Intel simulator slice (watchosX64 is deprecated): Apple Silicon simulators only
         "EXCLUDED_ARCHS[sdk=watchsimulator*]": x86_64
+  # iPhone shell for sideloading (Sideloadly etc.): CI copies the watch app into DigiPhone.app/Watch/ and patches its
+  # Info.plist to companion mode (no WKWatchOnly, WKCompanionAppBundleIdentifier) — see .github/workflows/watchos-ipa.yml
+  DigiPhone:
+    type: application
+    platform: iOS
+    sources:
+      - path: DigiPhone
+    info:
+      path: DigiPhone/Info.plist
+      properties:
+        CFBundleDisplayName: Digi
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.melmbrain.digi
 schemes:
   DigiWatch:
     build:
       targets:
         DigiWatch: all
+  DigiPhone:
+    build:
+      targets:
+        DigiPhone: all

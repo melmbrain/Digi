@@ -21,3 +21,4 @@ __pycache__/
 watch/*.xcodeproj/
 watch/build/
 watch/DigiWatch/Info.plist
+watch/DigiPhone/Info.plist
