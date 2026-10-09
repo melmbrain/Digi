@@ -171,10 +171,16 @@ data class SaveGame(
     var stepsToEncounter: Int = 0,
     /** Pedometer: wild opponents met while walking (species numbers), waiting in Battle menu → WILD to be picked, up to [MAX_ENCOUNTERS] */
     val encounters: MutableList<Int> = mutableListOf(),
+    /** Pedometer: mileage points ([STEPS_PER_MILE] steps each), spent in Training → MILES, up to [MAX_MILES] */
+    var miles: Int = 0,
+    /** Pedometer: steps not yet turned into a mile */
+    var mileSteps: Int = 0,
 ) {
     companion object {
         const val MAX_PETS = 3
         const val MAX_ENCOUNTERS = 9
+        const val STEPS_PER_MILE = 10
+        const val MAX_MILES = 9_999
     }
 }
 

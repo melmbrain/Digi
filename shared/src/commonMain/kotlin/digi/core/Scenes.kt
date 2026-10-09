@@ -149,9 +149,9 @@ internal class Scenes(private val data: GameData) {
     }
 
     /** New (watch): the arrows are tap targets — ◀ previous, ▶ next */
-    private fun Dots.pickArrows() {
-        zone(PICK_NEXT) { add(16, 4, sys("arrow")) }
-        zone(PICK_PREV) { add(-16, 4, sys("arrow"), mirror = true) }
+    private fun Dots.pickArrows(y: Int = 4) {
+        zone(PICK_NEXT) { add(16, y, sys("arrow")) }
+        zone(PICK_PREV) { add(-16, y, sys("arrow"), mirror = true) }
     }
 
     // ── Menu screens ─────────────────────────────────────────
@@ -263,12 +263,29 @@ internal class Scenes(private val data: GameData) {
     }
 
     /** Training menu (original callMenu3 :2743): gauge / shake / barcode */
-    fun trainMenu(cursor: Int): Dots = Dots().apply {
+    fun trainMenu(cursor: Int, miles: Int = 0): Dots = Dots().apply {
         when (cursor) {
             0 -> { enter(-8, sys("select")); add(-5, 9, sys("classical")); closeBannerTop() }
             1 -> { enter(-8, sys("select")); add(-8, 9, sys("pendulum")); closeBannerTop() }
-            else -> { enter(-8, sys("search")); closeBannerTop() }
+            2 -> { enter(-8, sys("search")); closeBannerTop() }
+            else -> { // new: mileage shop (page 4), centred dot-font text
+                text("MILES", 8 - 5 * 3, 0)
+                val m = "$miles".takeLast(5)
+                text(m, 8 - m.length * 3, 9)
+            }
         }
+    }
+
+    /**
+     * New: one mileage item: name across the top, cost (miles) below between the arrows (tap the text to buy).
+     * The arrows sit on the bottom line here so the name can use the full width.
+     */
+    fun mileItem(label: String, cost: Int): Dots = Dots().apply {
+        zone(PICK_OK) {
+            text(label, 8 - label.length * 3, 0)
+            text("$cost", 8 - "$cost".length * 3, 9)
+        }
+        pickArrows(y = 8)
     }
 
     /**

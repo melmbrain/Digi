@@ -100,6 +100,8 @@ class Digivice(
         data class Memories(val list: List<Int>, val cursor: Int) : Mode
         data class MemoryAction(val species: Int, val cursor: Int) : Mode
         data class EggSelect(val cursor: Int) : Mode
+        /** Mileage shop (Training → MILES); [cursor] indexes [MileItem] */
+        data class Miles(val cursor: Int) : Mode
         /** Pedometer encounters to pick from (Battle menu → WILD); [cursor] indexes [SaveGame.encounters] */
         data class Wild(val cursor: Int) : Mode
         class Playing(val anim: Anim, val start: Long, val next: (Long) -> Mode) : Mode {
@@ -289,6 +291,7 @@ class Digivice(
                         val n = save.encounters.size.coerceAtLeast(1)
                         mode = Mode.Wild((m.cursor + n - 1) % n)
                     }
+                    is Mode.Miles -> mode = Mode.Miles((m.cursor + MileItem.entries.size - 1) % MileItem.entries.size)
                     is Mode.EggSelect -> {
                         val n = Lifecycle.eggChoices(save).size
                         mode = Mode.EggSelect((m.cursor + n - 1) % n)
@@ -486,7 +489,7 @@ class Digivice(
     private fun isTimeoutable(m: Mode): Boolean = when (m) {
         Mode.Idle -> icon != null
         is Mode.Status, is Mode.Feed, is Mode.Train, is Mode.Gauge, is Mode.BattleMenu, is Mode.Partners,
-        is Mode.Clean, is Mode.Light, is Mode.Memories, is Mode.MemoryAction, is Mode.Wild -> true
+        is Mode.Clean, is Mode.Light, is Mode.Memories, is Mode.MemoryAction, is Mode.Wild, is Mode.Miles -> true
         else -> false
     }
 
@@ -558,7 +561,8 @@ class Digivice(
             is Mode.Status -> mode = Mode.Status((m.page + 1) % 8)
             Mode.DeadStatus -> Unit
             is Mode.Feed -> { feedCursor = (m.cursor + 1) % 4; mode = Mode.Feed(feedCursor) }
-            is Mode.Train -> mode = Mode.Train((m.cursor + 1) % 3)
+            is Mode.Train -> mode = Mode.Train((m.cursor + 1) % 4)
+            is Mode.Miles -> mode = Mode.Miles((m.cursor + 1) % MileItem.entries.size)
             is Mode.Gauge -> stopGauge(m, now)
             is Mode.Ready, is Mode.AwaitBarcode -> Unit
             is Mode.Wild -> mode = Mode.Wild((m.cursor + 1) % save.encounters.size.coerceAtLeast(1))
@@ -589,6 +593,7 @@ class Digivice(
             is Mode.Train -> train(m.cursor, now)
             is Mode.Gauge -> stopGauge(m, now)
             is Mode.Ready, is Mode.AwaitBarcode -> Unit
+            is Mode.Miles -> useMiles(MileItem.entries[m.cursor], m.cursor, now)
             is Mode.Wild -> {
                 // Fight this one: it leaves the list
                 val opponent = save.encounters.removeAt(m.cursor.coerceIn(0, save.encounters.lastIndex))
@@ -694,6 +699,59 @@ class Digivice(
         }
     }
 
+    // ── Mileage (new) ───────────────────────────────────
+
+    /** What miles buy (Training → MILES) */
+    enum class MileItem(val label: String, val cost: Int) {
+        /** A pendulum (shake) training without shaking: the shake count is rolled */
+        TRAIN("TRAIN", 30),
+        /** Call a wild opponent into the WILD list */
+        WILD("WILD", 50),
+        /** +2 DP (one more battle) */
+        DP("DP+2", 20),
+        /** Evolution comes [MILE_EVO_SECONDS] sooner */
+        EVO("EVO", 100),
+    }
+
+    private fun useMiles(item: MileItem, cursor: Int, now: Long) {
+        val p = pet
+        val sp = data.species(p.number)
+        // After the training animation, back to the shop (its menu timeout starts again)
+        val back = { end: Long -> lastInput = end; Mode.Miles(cursor) }
+        fun refuse() { cues += Cue.REFUSE }
+        if (save.miles < item.cost) return refuse()
+        when (item) {
+            MileItem.TRAIN -> {
+                if (p.dp <= 0 || p.sick || p.injured) return play(scenes.deny(p.number, p.sick, p.injured), now)
+                save.miles -= item.cost
+                val r = Training.applyShake(p, sp, 1L + rng.nextInt(sp.megahit.coerceAtLeast(1) * 2))
+                play(scenes.shake(p.number, r, sp.megahit, Random.nextInt(Scenes.MEGAHIT_IMAGES.size)), now, back)
+            }
+            MileItem.WILD -> {
+                if (save.encounters.size >= SaveGame.MAX_ENCOUNTERS) return refuse()
+                val opponent = Battle.encounterOpponent(data, p.stage.coerceIn(3, 6), rng) ?: return refuse()
+                save.miles -= item.cost
+                save.encounters += opponent
+                cues += Cue.HAPPY
+            }
+            MileItem.DP -> {
+                if (p.dp >= sp.maxDp) return refuse()
+                save.miles -= item.cost
+                p.dp = (p.dp + 2).coerceAtMost(sp.maxDp)
+                cues += Cue.HAPPY
+            }
+            MileItem.EVO -> {
+                // Only while an evolution is still ahead (In-Training .. Ultimate, not stuck); never past the evolution time itself
+                val threshold = if (p.stage == 1) 3_600L else sp.life.toLong()
+                val left = threshold - p.life
+                if (p.isEgg || p.isDead || p.stage !in 1..5 || p.cantEvolve || p.evolutionPending || left <= 0) return refuse()
+                save.miles -= item.cost
+                p.life += minOf(MILE_EVO_SECONDS, left + 1)
+                cues += Cue.HAPPY
+            }
+        }
+    }
+
     // ── Call notifications (new) ────────────────────────
 
     /**
@@ -735,6 +793,9 @@ class Digivice(
     fun addSteps(steps: Long, nowMillis: Long) {
         if (steps <= 0) return
         update(nowMillis)
+        val walked = save.mileSteps + steps
+        save.miles = (save.miles + walked / SaveGame.STEPS_PER_MILE).coerceAtMost(SaveGame.MAX_MILES.toLong()).toInt()
+        save.mileSteps = (walked % SaveGame.STEPS_PER_MILE).toInt()
         if (save.stepsToEncounter <= 0) save.stepsToEncounter = nextEncounterDistance()
         val stage = pet.stage.coerceIn(3, 6) // Rookie..Mega
         var left = steps
@@ -770,7 +831,8 @@ class Digivice(
             1 -> if (p.lightOn) mode = Mode.Feed(feedCursor)
             2 -> if (p.lightOn) {
                 val entry = Training.enter(p) // wake-up (care mistake) + DP/sickness/injury checks
-                if (entry.allowed) mode = Mode.Train(0)
+                // New: out of DP still opens the menu (MILES can restore DP); the training items check DP themselves
+                if (entry.allowed || entry.denied == Training.Denied.NO_DP) mode = Mode.Train(0)
                 else if (entry.denied != Training.Denied.LIGHTS_OFF) play(scenes.deny(p.number, p.sick, p.injured), now)
             }
             3 -> if (p.lightOn) mode = Mode.BattleMenu(0)
@@ -826,6 +888,10 @@ class Digivice(
     /** Training confirmed (original button2 process_stage 3 :3940~3975, callMenu3_1 :2761) */
     private fun train(cursor: Int, now: Long) {
         val p = pet
+        if (cursor == 3) {
+            mode = Mode.Miles(0)
+            return
+        }
         if (p.dp <= 0) {
             play(scenes.deny(p.number, p.sick, p.injured), now)
             return
@@ -1008,7 +1074,8 @@ class Digivice(
             is Mode.Status -> scenes.status(p, m.page).frame()
             Mode.DeadStatus -> scenes.status(p, 0).frame()
             is Mode.Feed -> scenes.feedMenu(m.cursor).frame()
-            is Mode.Train -> scenes.trainMenu(m.cursor).frame()
+            is Mode.Train -> scenes.trainMenu(m.cursor, save.miles).frame()
+            is Mode.Miles -> MileItem.entries[m.cursor].let { scenes.mileItem(it.label, it.cost).frame() }
             is Mode.Gauge -> scenes.gauge(gaugeValue(m, now)).frame()
             is Mode.Ready -> scenes.ready(now - m.start >= READY_MS).frame()
             is Mode.AwaitBarcode -> scenes.search().frame()
@@ -1038,6 +1105,7 @@ class Digivice(
             title = when {
                 m is Mode.Partners && !m.jogress -> "VS"
                 m is Mode.Wild -> "WILD ${m.cursor + 1}/${save.encounters.size}"
+                m is Mode.Miles -> "MILES ${save.miles}"
                 else -> null
             },
             encounters = save.encounters.size,
@@ -1107,6 +1175,9 @@ class Digivice(
         const val COUNT_MS = 4_000L
         /** Events older than this are skipped without animation */
         const val LIVE_MS = 5_000L
+
+        /** Mileage: how much sooner one EVO purchase brings evolution (30 min) */
+        const val MILE_EVO_SECONDS = 1_800L
 
         /** How far ahead the next notification is looked for (the schedule is refreshed every time the app or complication runs) */
         const val ALERT_HORIZON_SECONDS = 12L * 3600

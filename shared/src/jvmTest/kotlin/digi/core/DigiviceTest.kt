@@ -762,6 +762,82 @@ class DigiviceTest {
     }
 
     @Test
+    fun stepsBecomeMiles() {
+        val d = device(greymon())
+        d.addSteps(25, t0 + 100)
+        assertEquals(2, d.save.miles, "10 steps = 1 mile")
+        d.addSteps(5, t0 + 200)
+        assertEquals(3, d.save.miles, "the leftover 5 steps carry over")
+        d.addSteps(1_000_000, t0 + 300)
+        assertEquals(SaveGame.MAX_MILES, d.save.miles, "capped")
+    }
+
+    private fun openMiles(d: Digivice, at: Long) {
+        d.selectMenu(2, at)
+        repeat(3) { d.press(Button.A, at + 100 + it * 100L) } // 4th page: MILES
+        d.press(Button.B, at + 500)
+    }
+
+    @Test
+    fun milesBuyDpWildAndEvolution() {
+        val p = greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; dp = 0; life = 1000 }
+        val d = device(p)
+        d.save.miles = 500
+        openMiles(d, t0 + 100) // no DP still opens the training menu
+        assertEquals("MILES 500", d.screen.title)
+        // Items in order: TRAIN, WILD, DP+2, EVO
+        d.choose(Scenes.PICK_NEXT, t0 + 1_000)
+        d.choose(Scenes.PICK_NEXT, t0 + 1_100) // DP+2
+        d.choose(Scenes.PICK_OK, t0 + 1_200)
+        assertEquals(2, d.slot.pet.dp)
+        assertEquals(480, d.save.miles)
+        d.choose(Scenes.PICK_PREV, t0 + 1_300) // WILD
+        d.choose(Scenes.PICK_OK, t0 + 1_400)
+        assertEquals(1, d.save.encounters.size)
+        assertEquals(430, d.save.miles)
+        d.choose(Scenes.PICK_NEXT, t0 + 1_500)
+        d.choose(Scenes.PICK_NEXT, t0 + 1_600) // EVO
+        val before = d.slot.pet.life
+        d.choose(Scenes.PICK_OK, t0 + 1_700)
+        assertEquals(before + Digivice.MILE_EVO_SECONDS, d.slot.pet.life)
+        assertEquals(330, d.save.miles)
+        assertEquals("MILES 330", d.screen.title)
+    }
+
+    @Test
+    fun milesTrainAndNotEnoughMiles() {
+        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; dp = 10 })
+        d.save.miles = 40
+        openMiles(d, t0 + 100)
+        d.choose(Scenes.PICK_OK, t0 + 1_000) // TRAIN
+        assertEquals(1, d.slot.pet.trainingCount)
+        assertEquals(9, d.slot.pet.dp, "a training costs 1 DP")
+        assertEquals(10, d.save.miles)
+        assertFalse(d.screen.idle, "training animation, then back to the shop")
+        var t = t0 + 1_000
+        while (d.screen.title == null && t < t0 + 60_000) { t += 250; d.tick(t) }
+        assertEquals("MILES 10", d.screen.title)
+        d.drainCues()
+        d.choose(Scenes.PICK_OK, t + 100) // 10 < 30
+        assertTrue(Cue.REFUSE in d.drainCues())
+        assertEquals(10, d.save.miles)
+    }
+
+    @Test
+    fun milesEvolutionNeverOvershoots() {
+        val sp = data.species(56)
+        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; life = sp.life - 10L })
+        d.save.miles = 300
+        openMiles(d, t0 + 100)
+        d.choose(Scenes.PICK_PREV, t0 + 1_000) // EVO (wraps)
+        d.choose(Scenes.PICK_OK, t0 + 1_100)
+        assertEquals(sp.life + 1L, d.slot.pet.life, "just past the evolution time")
+        d.drainCues()
+        d.choose(Scenes.PICK_OK, t0 + 1_200)
+        assertEquals(200, d.save.miles, "nothing left to shorten: refused")
+    }
+
+    @Test
     fun encounterOpponentIsSameStageAndBattleCapable() {
         val rng = Rng.of(Random(3))
         repeat(50) {
