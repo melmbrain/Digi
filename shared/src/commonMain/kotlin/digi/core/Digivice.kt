@@ -1176,8 +1176,8 @@ class Digivice(
         /** Events older than this are skipped without animation */
         const val LIVE_MS = 5_000L
 
-        /** Mileage: how much sooner one EVO purchase brings evolution (30 min) */
-        const val MILE_EVO_SECONDS = 1_800L
+        /** Mileage: how much sooner one EVO purchase brings evolution (1 h 12 min: 10,000 steps ≈ 12 h) */
+        const val MILE_EVO_SECONDS = 4_320L
 
         /** How far ahead the next notification is looked for (the schedule is refreshed every time the app or complication runs) */
         const val ALERT_HORIZON_SECONDS = 12L * 3600
