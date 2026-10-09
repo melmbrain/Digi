@@ -51,24 +51,34 @@ jobs:
           xcodebuild -project DigiWatch.xcodeproj -scheme DigiPhone -configuration Release -sdk iphoneos \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -30
 
-      - name: Assemble IPA (watch app inside the iPhone app)
+      - name: Assemble IPAs (watch app inside the iPhone app), one per watch CPU
         run: |
           cd watch/build/Build/Products
           lipo -info Release-watchos/DigiWatch.app/DigiWatch
-          rm -rf Payload && mkdir -p Payload
-          cp -R Release-iphoneos/DigiPhone.app Payload/
-          mkdir -p Payload/DigiPhone.app/Watch
-          cp -R Release-watchos/DigiWatch.app Payload/DigiPhone.app/Watch/
-          # Companion mode: installed through the iPhone instead of watch-only
-          PLIST=Payload/DigiPhone.app/Watch/DigiWatch.app/Info.plist
-          /usr/libexec/PlistBuddy -c "Delete :WKWatchOnly" "$PLIST" || true
-          /usr/libexec/PlistBuddy -c "Add :WKCompanionAppBundleIdentifier string com.melmbrain.digi" "$PLIST"
-          /usr/libexec/PlistBuddy -c "Print" "$PLIST"
           mkdir -p "$GITHUB_WORKSPACE/out"
-          zip -qry "$GITHUB_WORKSPACE/out/Digi.ipa" Payload
+          # Sideloading signers often can't handle a fat arm64_32+arm64 watch binary: one thin IPA per CPU
+          #   arm64    → Series 9 / 10 / 11, Ultra 2 / 3 on watchOS 26
+          #   arm64_32 → Series 4 – 8, SE, Ultra 1 (and Series 9+ on watchOS 11 or older)
+          for ARCH in arm64 arm64_32; do
+            rm -rf Payload && mkdir -p Payload
+            cp -R Release-iphoneos/DigiPhone.app Payload/
+            mkdir -p Payload/DigiPhone.app/Watch
+            cp -R Release-watchos/DigiWatch.app Payload/DigiPhone.app/Watch/
+            BIN=Payload/DigiPhone.app/Watch/DigiWatch.app/DigiWatch
+            lipo "$BIN" -thin "$ARCH" -output "$BIN.thin" && mv "$BIN.thin" "$BIN"
+            lipo -info "$BIN"
+            # Companion mode: installed through the iPhone instead of watch-only
+            PLIST=Payload/DigiPhone.app/Watch/DigiWatch.app/Info.plist
+            /usr/libexec/PlistBuddy -c "Delete :WKWatchOnly" "$PLIST" || true
+            /usr/libexec/PlistBuddy -c "Add :WKCompanionAppBundleIdentifier string com.melmbrain.digi" "$PLIST"
+            # Ad-hoc signatures (inner first) so the sideloading tool has signature slots to replace
+            codesign --force --sign - --timestamp=none Payload/DigiPhone.app/Watch/DigiWatch.app
+            codesign --force --sign - --timestamp=none Payload/DigiPhone.app
+            zip -qry "$GITHUB_WORKSPACE/out/Digi-watch-$ARCH.ipa" Payload
+          done
           ls -la "$GITHUB_WORKSPACE/out"
 
       - uses: actions/upload-artifact@v4
         with:
           name: Digi-ipa
-          path: out/Digi.ipa
+          path: out/*.ipa
