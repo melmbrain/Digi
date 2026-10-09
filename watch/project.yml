@@ -40,6 +40,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.melmbrain.digi.watchkitapp
         INFOPLIST_KEY_CFBundleDisplayName: Digi
+        # The Kotlin core has no Intel simulator slice (watchosX64 is deprecated): Apple Silicon simulators only
+        "EXCLUDED_ARCHS[sdk=watchsimulator*]": x86_64
 schemes:
   DigiWatch:
     build:
