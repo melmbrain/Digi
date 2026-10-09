@@ -180,7 +180,7 @@ data class SaveGame(
         const val MAX_PETS = 3
         const val MAX_ENCOUNTERS = 9
         const val STEPS_PER_MILE = 10
-        const val MAX_MILES = 9_999
+        const val MAX_MILES = 999
     }
 }
 
