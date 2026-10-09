@@ -69,7 +69,7 @@ jobs:
           APP=$(find watch/build/Build/Products -name "DigiWatch.app" -maxdepth 3 | head -1)
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          xcrun simctl launch "$UDID" com.melmbrain.digi.watchkitapp
+          xcrun simctl launch "$UDID" com.melmbrain.digi.watchkitapp -demo home
           sleep 10
           xcrun simctl io "$UDID" screenshot shots/launch.png
           # Other screens via the app's -demo launch argument

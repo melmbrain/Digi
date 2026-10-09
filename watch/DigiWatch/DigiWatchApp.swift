@@ -10,7 +10,10 @@ struct DigiWatchApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(model)
-                .onAppear { AlertScheduler.requestAuthorization() }
+                .onAppear {
+                    // CI demo screenshots (-demo …) skip the permission prompt so it doesn't cover the screen
+                    if !ProcessInfo.processInfo.arguments.contains("-demo") { AlertScheduler.requestAuthorization() }
+                }
         }
         .onChange(of: phase) { _, newPhase in
             if newPhase == .active {
