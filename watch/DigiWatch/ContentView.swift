@@ -61,6 +61,7 @@ struct ContentView: View {
         case "grid": model.gridOpen = true
         case "settings": model.settingsOpen = true
         case "switch": model.switchOpen = true
+        case "theme": model.applySetting { s in s.theme = 3; s.speedHack = true } // themed LCD + C key
         default: break
         }
     }
@@ -68,6 +69,7 @@ struct ContentView: View {
 
 /// Home: pet dots / title, the LCD (inset from the round edge), back key when inside a menu
 struct PetScreen: View {
+    @EnvironmentObject var model: GameModel
     let screen: Screen
     let onTap: (Int32, Int32) -> Void
     let onBack: () -> Void
@@ -85,12 +87,16 @@ struct PetScreen: View {
             HStack(spacing: 2) {
                 // Mash phase: left = count, right = seconds left (beside the LCD, like Wear OS)
                 sideLabel(screen.tap.map { "\($0.count)" })
-                LcdView(frame: screen.lcd, onTap: onTap)
+                LcdView(frame: screen.lcd, theme: Int(model.settings.theme), onTap: onTap)
                 sideLabel(screen.tap.map { "\(($0.remainingMs + 999) / 1000)S" })
             }
             // Keep the layout stable: the back key's space is always reserved
             ZStack {
-                if !screen.idle { BackKey(action: onBack) }
+                if !screen.idle {
+                    BackKey(action: onBack)
+                } else if model.settings.speedHack {
+                    HackKey { model.holdSpeedHack($0) }
+                }
             }
             .frame(height: 26)
         }

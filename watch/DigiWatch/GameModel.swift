@@ -96,6 +96,12 @@ final class GameModel: ObservableObject {
         after()
     }
 
+    /// Speed hack C key: time flies while held (home screen, after the back-cover trick)
+    func holdSpeedHack(_ down: Bool) {
+        device.holdSpeedHack(down: down, nowMillis: GameModel.now())
+        after()
+    }
+
     func back() {
         device.back(nowMillis: GameModel.now())
         after()

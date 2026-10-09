@@ -73,7 +73,7 @@ jobs:
           sleep 10
           xcrun simctl io "$UDID" screenshot shots/launch.png
           # Other screens via the app's -demo launch argument
-          for SCREEN in grid settings switch; do
+          for SCREEN in grid settings switch theme; do
             xcrun simctl terminate "$UDID" com.melmbrain.digi.watchkitapp || true
             xcrun simctl launch "$UDID" com.melmbrain.digi.watchkitapp -demo "$SCREEN"
             sleep 6

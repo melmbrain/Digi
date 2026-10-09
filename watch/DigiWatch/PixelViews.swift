@@ -84,3 +84,19 @@ struct PillKey: View {
         .buttonStyle(.plain)
     }
 }
+
+/// Speed hack C key: time flies while it is held down (lit while pressed)
+struct HackKey: View {
+    let onHold: (Bool) -> Void
+    @State private var held = false
+    var body: some View {
+        DotText(text: "C", color: held ? Palette.panel : Palette.dotOn, dot: 2)
+            .frame(width: 44, height: 26)
+            .background(Capsule().fill(held ? Palette.dotOn : Palette.panel))
+            .overlay(Capsule().stroke(Palette.dotOn, lineWidth: 2))
+            .onLongPressGesture(minimumDuration: 60, maximumDistance: 40, pressing: { down in
+                held = down
+                onHold(down)
+            }, perform: {})
+    }
+}

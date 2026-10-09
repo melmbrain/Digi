@@ -26,6 +26,12 @@ struct SettingsView: View {
                 }
 
                 BackKey(action: onBack)
+
+                // Hidden past the end: keep scrolling and the Digivice's back cover turns up (speed hack)
+                Spacer().frame(height: 140)
+                BackCover(shorted: model.settings.speedHack) { on in model.applySetting { s in s.speedHack = on } }
+                    .padding(.horizontal, 6)
+                Spacer().frame(height: 40)
             }
             .padding(.vertical, 8)
         }
