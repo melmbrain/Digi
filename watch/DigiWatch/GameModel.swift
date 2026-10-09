@@ -2,6 +2,7 @@ import CoreMotion
 import DigiCore
 import Foundation
 import WatchKit
+import WidgetKit
 
 /// Owns the shared game core and turns its screen/cues into SwiftUI state and haptics.
 final class GameModel: ObservableObject {
@@ -17,8 +18,19 @@ final class GameModel: ObservableObject {
     private let pedometer = CMPedometer()
     private var pedometerStart: Date?
 
-    private static var saveURL: URL {
+    /// Save lives in the App Group so the watch-face complication can read it (falls back to Documents)
+    private static let appGroup = "group.com.melmbrain.digi"
+    private static var documentsSave: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("save.json")
+    }
+    private static var saveURL: URL {
+        guard let dir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) else { return documentsSave }
+        let url = dir.appendingPathComponent("save.json")
+        // One-time move of an older save from Documents
+        if !FileManager.default.fileExists(atPath: url.path), FileManager.default.fileExists(atPath: documentsSave.path) {
+            try? FileManager.default.copyItem(at: documentsSave, to: url)
+        }
+        return url
     }
 
     init() {
@@ -179,6 +191,7 @@ final class GameModel: ObservableObject {
 
     func scheduleAlert() {
         save()
+        WidgetCenter.shared.reloadAllTimelines() // complications show the latest state
         AlertScheduler.schedule(nextMillis: game.nextAlertMillis(nowMillis: GameModel.now()), lines: device.alertLines(), enabled: settings.alarms)
     }
 

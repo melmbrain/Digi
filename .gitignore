@@ -23,3 +23,5 @@ watch/build/
 watch/DigiWatch/Info.plist
 watch/DigiPhone/Info.plist
 dist/
+watch/DigiWidgets/Info.plist
+watch/*/*.entitlements

@@ -29,6 +29,12 @@ targets:
       # Static framework: linked, not embedded
       - framework: ../shared/build/XCFrameworks/release/DigiCore.xcframework
         embed: false
+      # Watch face complications
+      - target: DigiWidgets
+    entitlements:
+      path: DigiWatch/DigiWatch.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.melmbrain.digi]
     info:
       path: DigiWatch/Info.plist
       properties:
@@ -45,6 +51,36 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Digi
         # The Kotlin core has no Intel simulator slice (watchosX64 is deprecated): Apple Silicon simulators only
         "EXCLUDED_ARCHS[sdk=watchsimulator*]": x86_64
+  # WidgetKit complications: the current pet on the watch face (reads the save from the shared App Group)
+  DigiWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: DigiWidgets
+      - path: ../assets/species.json
+        buildPhase: resources
+      - path: ../assets/sprites.bin
+        buildPhase: resources
+      - path: ../assets/system_sprites.json
+        buildPhase: resources
+    dependencies:
+      - framework: ../shared/build/XCFrameworks/release/DigiCore.xcframework
+        embed: false
+    entitlements:
+      path: DigiWidgets/DigiWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.melmbrain.digi]
+    info:
+      path: DigiWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Digi
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.melmbrain.digi.watchkitapp.widgets
+        "EXCLUDED_ARCHS[sdk=watchsimulator*]": x86_64
+
   # iPhone shell for sideloading (Sideloadly etc.): CI copies the watch app into DigiPhone.app/Watch/ and patches its
   # Info.plist to companion mode (no WKWatchOnly, WKCompanionAppBundleIdentifier) — see .github/workflows/watchos-ipa.yml
   DigiPhone:
