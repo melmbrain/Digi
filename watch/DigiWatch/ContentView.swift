@@ -48,42 +48,58 @@ struct ContentView: View {
             }
         }
         .onReceive(timer) { _ in model.tick() }
+        .onAppear { openDemoScreen() }
+    }
+
+    /// CI screenshots: launch with `-demo grid|settings|switch` to open that screen directly
+    private func openDemoScreen() {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-demo"), i + 1 < args.count else { return }
+        switch args[i + 1] {
+        case "grid": model.gridOpen = true
+        case "settings": model.settingsOpen = true
+        case "switch": model.switchOpen = true
+        default: break
+        }
     }
 }
 
-/// Home: pet dots / title, the LCD, back key when inside a menu
+/// Home: pet dots / title, the LCD (inset from the round edge), back key when inside a menu
 struct PetScreen: View {
     let screen: Screen
     let onTap: (Int32, Int32) -> Void
     let onBack: () -> Void
 
     var body: some View {
-        VStack(spacing: 4) {
-            if let title = screen.title {
-                Text(title).font(.system(size: 14, weight: .bold, design: .monospaced)).foregroundColor(Palette.dotOn)
-            } else {
-                SlotDots(screen: screen)
-            }
-            ZStack {
-                LcdView(frame: screen.lcd, onTap: onTap)
-                if let tap = screen.tap {
-                    HStack {
-                        Text("\(tap.count)")
-                        Spacer()
-                        Text("\((tap.remainingMs + 999) / 1000)s")
-                    }
-                    .font(.system(size: 12, design: .monospaced))
-                    .foregroundColor(Palette.dotOn)
-                    .offset(y: 40)
+        VStack(spacing: 6) {
+            Group {
+                if let title = screen.title {
+                    DotText(text: title, dot: 2)
+                } else {
+                    SlotDots(screen: screen)
                 }
             }
-            if !screen.idle {
-                Button(action: onBack) { Image(systemName: "arrow.uturn.backward") }
-                    .buttonStyle(.bordered)
-                    .frame(width: 56, height: 28)
+            .frame(height: 18)
+            HStack(spacing: 2) {
+                // Mash phase: left = count, right = seconds left (beside the LCD, like Wear OS)
+                sideLabel(screen.tap.map { "\($0.count)" })
+                LcdView(frame: screen.lcd, onTap: onTap)
+                sideLabel(screen.tap.map { "\(($0.remainingMs + 999) / 1000)S" })
             }
+            // Keep the layout stable: the back key's space is always reserved
+            ZStack {
+                if !screen.idle { BackKey(action: onBack) }
+            }
+            .frame(height: 26)
         }
-        .padding(.horizontal, 6)
+        .padding(.horizontal, 2)
+    }
+
+    private func sideLabel(_ text: String?) -> some View {
+        ZStack {
+            if let text { DotText(text: text, dot: 1.5) }
+        }
+        .frame(width: 18)
     }
 }
 
@@ -99,9 +115,8 @@ struct SlotDots: View {
                     .frame(width: b.current ? 8 : 6, height: b.current ? 8 : 6)
             }
             if screen.encounters > 0 {
-                Text("!\(screen.encounters)").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundColor(Palette.alert)
+                DotText(text: "!\(screen.encounters)", color: Palette.alert, dot: 1.5)
             }
         }
-        .frame(height: 16)
     }
 }

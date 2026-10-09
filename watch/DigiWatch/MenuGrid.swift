@@ -9,7 +9,7 @@ struct MenuGrid: View {
     let onBack: () -> Void
 
     private static let icons: [String?] = ["menu1", "menu2", "menu3", "menu4", "menu5", nil, "menu7", nil, nil]
-    private static let symbols: [Int: String] = [5: "gearshape.fill", 7: "arrow.left.arrow.right", 8: "arrow.uturn.backward"]
+    private static let symbols: [Int: String] = [5: "gearshape.fill", 7: "arrow.left.arrow.right"]
 
     var body: some View {
         Grid(horizontalSpacing: 8, verticalSpacing: 8) {
@@ -36,6 +36,8 @@ struct MenuGrid: View {
                         .interpolation(.none)
                         .frame(width: 26, height: 26)
                         .foregroundColor(Palette.dotOn)
+                } else if i == 8 {
+                    PixelBackIcon(dot: 2.4)
                 } else if let symbol = MenuGrid.symbols[i] {
                     Image(systemName: symbol)
                         .foregroundColor(i == 7 && attention ? Palette.alert : Palette.dotOn)

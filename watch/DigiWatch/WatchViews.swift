@@ -11,7 +11,7 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 14) {
-                Text("SETTINGS").font(.system(size: 15, weight: .bold, design: .monospaced)).foregroundColor(Palette.dotOn)
+                DotText(text: "SETTINGS", dot: 2)
 
                 stepper("THEME", value: themeLabel) { dir in
                     model.applySetting { s in s.theme = Int32((Int(s.theme) + dir + 10) % 10) }
@@ -25,8 +25,7 @@ struct SettingsView: View {
                     }
                 }
 
-                Button(action: onBack) { Image(systemName: "arrow.uturn.backward") }
-                    .buttonStyle(.bordered).frame(width: 56, height: 30)
+                BackKey(action: onBack)
             }
             .padding(.vertical, 8)
         }
@@ -75,7 +74,7 @@ struct SwitchView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 10) {
-                Text("SWITCH").font(.system(size: 15, weight: .bold, design: .monospaced)).foregroundColor(Palette.dotOn)
+                DotText(text: "SWITCH", dot: 2)
                 ForEach(model.slots, id: \.id) { slot in
                     petRow(slot)
                 }
@@ -84,8 +83,7 @@ struct SwitchView: View {
                         Label("NEW EGG", systemImage: "plus").font(.system(size: 13, design: .monospaced))
                     }.buttonStyle(.bordered)
                 }
-                Button(action: onBack) { Image(systemName: "arrow.uturn.backward") }
-                    .buttonStyle(.bordered).frame(width: 56, height: 30)
+                BackKey(action: onBack)
             }
             .padding(.vertical, 8)
         }

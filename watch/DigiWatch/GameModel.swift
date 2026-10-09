@@ -105,6 +105,15 @@ final class GameModel: ObservableObject {
         after()
     }
 
+    /// Pixel-font rows for DotText (cached: titles repeat every frame)
+    private var dotCache: [String: [String]] = [:]
+    func dotRows(_ text: String) -> [String] {
+        if let rows = dotCache[text] { return rows }
+        let rows = game.dotRows(text: text)
+        dotCache[text] = rows
+        return rows
+    }
+
     // ── Pet switching ──
 
     var slots: [SlotSummary] { device.slots() }

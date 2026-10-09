@@ -1,0 +1,55 @@
+import SwiftUI
+
+/// Text in the same 5×7 pixel font as Wear OS (rows come from the shared Kotlin DotFont).
+struct DotText: View {
+    @EnvironmentObject var model: GameModel
+    let text: String
+    var color: Color = Palette.dotOn
+    var dot: CGFloat = 2
+
+    var body: some View {
+        let rows = model.dotRows(text)
+        let cols = rows.first?.count ?? 0
+        Canvas { ctx, _ in
+            for (r, line) in rows.enumerated() {
+                for (c, ch) in line.enumerated() where ch == "#" {
+                    ctx.fill(Path(CGRect(x: CGFloat(c) * dot, y: CGFloat(r) * dot, width: dot, height: dot)), with: .color(color))
+                }
+            }
+        }
+        .frame(width: CGFloat(cols) * dot, height: CGFloat(rows.count) * dot)
+    }
+}
+
+/// Pixel back arrow (Pixelarticons "undo", MIT, reduced to 9×8 like the Wear OS icon).
+struct PixelBackIcon: View {
+    var color: Color = Palette.dotOn
+    var dot: CGFloat = 2
+
+    private static let cells: [(Int, Int)] = [
+        (0, 2), (1, 1), (2, 0), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6),
+        (3, 1), (3, 7), (4, 2), (4, 7), (5, 7), (6, 7), (7, 4), (7, 5), (7, 6),
+    ]
+
+    var body: some View {
+        Canvas { ctx, _ in
+            for (r, c) in PixelBackIcon.cells {
+                ctx.fill(Path(CGRect(x: CGFloat(c) * dot, y: CGFloat(r) * dot, width: dot, height: dot)), with: .color(color))
+            }
+        }
+        .frame(width: 9 * dot, height: 8 * dot)
+    }
+}
+
+/// Small dark key with the pixel back arrow (replaces the big system button so it doesn't cover the LCD).
+struct BackKey: View {
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            PixelBackIcon(dot: 2)
+                .frame(width: 44, height: 26)
+                .background(Capsule().fill(Palette.panel))
+        }
+        .buttonStyle(.plain)
+    }
+}

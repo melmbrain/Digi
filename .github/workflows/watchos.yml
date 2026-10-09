@@ -68,10 +68,17 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           APP=$(find watch/build/Build/Products -name "DigiWatch.app" -maxdepth 3 | head -1)
           xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
           xcrun simctl launch "$UDID" com.melmbrain.digi.watchkitapp
           sleep 10
-          mkdir -p shots
           xcrun simctl io "$UDID" screenshot shots/launch.png
+          # Other screens via the app's -demo launch argument
+          for SCREEN in grid settings switch; do
+            xcrun simctl terminate "$UDID" com.melmbrain.digi.watchkitapp || true
+            xcrun simctl launch "$UDID" com.melmbrain.digi.watchkitapp -demo "$SCREEN"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$SCREEN.png"
+          done
 
       - uses: actions/upload-artifact@v4
         if: always()
