@@ -10,10 +10,17 @@ struct DigiWatchApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(model)
+                .onAppear { AlertScheduler.requestAuthorization() }
         }
         .onChange(of: phase) { _, newPhase in
-            // Watch apps get suspended without warning: save whenever we leave the foreground
-            if newPhase != .active { model.save() }
+            if newPhase == .active {
+                model.cancelAlert()      // on screen: the app shows calls itself
+                model.startPedometer()   // count steps walked while away, then live
+            } else {
+                // Watch apps get suspended without warning: save, stop sensors, and schedule the next call
+                model.stopPedometer()
+                model.scheduleAlert()
+            }
         }
     }
 }

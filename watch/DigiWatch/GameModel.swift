@@ -1,3 +1,4 @@
+import CoreMotion
 import DigiCore
 import Foundation
 import WatchKit
@@ -12,6 +13,9 @@ final class GameModel: ObservableObject {
     private let game: WatchGame
     private var device: Digivice { game.device }
     private var lastSave = Date()
+    private let sound = SoundFx()
+    private let pedometer = CMPedometer()
+    private var pedometerStart: Date?
 
     private static var saveURL: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("save.json")
@@ -131,23 +135,69 @@ final class GameModel: ObservableObject {
         objectWillChange.send()
     }
 
+    // ── Pedometer (mileage + random encounters) ──
+
+    /// App came to the foreground: count steps taken since we last looked, then keep counting live.
+    func startPedometer() {
+        guard CMPedometer.isStepCountingAvailable() else { return }
+        let since = pedometerStart ?? Calendar.current.startOfDay(for: Date())
+        pedometer.queryPedometerData(from: since, to: Date()) { [weak self] data, _ in
+            guard let self, let steps = data?.numberOfSteps else { return }
+            DispatchQueue.main.async { self.addSteps(steps.int64Value) }
+        }
+        pedometer.startUpdates(from: Date()) { [weak self] data, _ in
+            guard let self, let steps = data?.numberOfSteps else { return }
+            DispatchQueue.main.async {
+                self.addSteps(steps.int64Value)
+                self.pedometer.stopUpdates()
+                self.startPedometer()
+            }
+        }
+        pedometerStart = Date()
+    }
+
+    func stopPedometer() {
+        pedometer.stopUpdates()
+    }
+
+    private func addSteps(_ steps: Int64) {
+        guard steps > 0 else { return }
+        device.addSteps(steps: steps, nowMillis: GameModel.now())
+        screen = device.screen
+    }
+
+    // ── Notifications (calls while the app is closed) ──
+
+    func scheduleAlert() {
+        save()
+        AlertScheduler.schedule(nextMillis: game.nextAlertMillis(nowMillis: GameModel.now()), lines: device.alertLines(), enabled: settings.alarms)
+    }
+
+    func cancelAlert() { AlertScheduler.cancel() }
+
     // ── Haptics ──
 
     private func playCues() {
         let cues = game.drainCueNames()
         guard !cues.isEmpty else { return }
-        let haptic: WKHapticType
-        if cues.contains(where: { ["ALARM", "DEATH", "DYING"].contains($0) }) {
-            haptic = .notification
-        } else if cues.contains(where: { ["EVOLUTION", "JOGRESS", "HATCH", "HAPPY"].contains($0) }) {
-            haptic = .success
-        } else if cues.contains(where: { ["REFUSE", "ANGRY"].contains($0) }) {
-            haptic = .failure
-        } else if cues.contains(where: { ["ATTACK", "HIT", "BATTLE"].contains($0) }) {
-            haptic = .directionUp
-        } else {
-            haptic = .click
+        if settings.haptics {
+            let haptic: WKHapticType
+            if cues.contains(where: { ["ALARM", "DEATH", "DYING"].contains($0) }) {
+                haptic = .notification
+            } else if cues.contains(where: { ["EVOLUTION", "JOGRESS", "HATCH", "HAPPY"].contains($0) }) {
+                haptic = .success
+            } else if cues.contains(where: { ["REFUSE", "ANGRY"].contains($0) }) {
+                haptic = .failure
+            } else if cues.contains(where: { ["ATTACK", "HIT", "BATTLE"].contains($0) }) {
+                haptic = .directionUp
+            } else {
+                haptic = .click
+            }
+            WKInterfaceDevice.current().play(haptic)
         }
-        WKInterfaceDevice.current().play(haptic)
+        if settings.sound, let top = game.topCue(names: cues) {
+            let tone = game.toneFor(cueName: top).map { Int(truncating: $0) }
+            sound.play(tone)
+        }
     }
 }
