@@ -1,0 +1,50 @@
+# Builds iLoader with Apple Watch companion support FROM SOURCE on a GitHub Windows runner, so we don't run a
+# third-party prebuilt exe. Source: community fork Rzbck/iloader at its physically validated "known-good" commit,
+# which pins Rzbck/isideload f7b9f3d (watch UDID registration, watchOS profiles, direct watch install).
+# Not an official iLoader release. Manual only.
+name: iloader (watch, from source)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - name: Check out Rzbck/iloader (known-good watch commit)
+        uses: actions/checkout@v4
+        with:
+          repository: Rzbck/iloader
+          ref: 70f37e9b4afc659ab44ec1944c034093f4cda416
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Add MSVC to PATH
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install Perl and Make
+        run: choco install strawberryperl make --no-progress
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install frontend dependencies
+        run: bun i --frozen-lockfile
+
+      - name: Build (no updater, unsigned)
+        run: bun run tauri build --config src-tauri/ci.conf.json
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem src-tauri/target/release/bundle -Recurse -Include *.exe,*.msi | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_ -Algorithm SHA256).Hash, $_.FullName }
+          (Get-FileHash src-tauri/target/release/iloader.exe -Algorithm SHA256).Hash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iloader-watch-windows
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/iloader.exe
