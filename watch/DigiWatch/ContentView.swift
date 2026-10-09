@@ -19,8 +19,21 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             Palette.background.ignoresSafeArea()
-            if model.gridOpen {
-                MenuGrid(attention: model.screen.anyCalling, onSelect: model.selectMenu, onBack: { model.gridOpen = false })
+            if model.settingsOpen {
+                SettingsView(onBack: { model.settingsOpen = false })
+            } else if model.switchOpen {
+                SwitchView(onBack: { model.switchOpen = false })
+            } else if model.screen.prompt == Prompt.barcode {
+                BarcodePad(onSubmit: { model.submitBarcode($0) }, onCancel: { model.cancelPrompt() })
+            } else if model.gridOpen {
+                MenuGrid(
+                    attention: model.screen.anyCalling,
+                    onSelect: { i in
+                        model.gridOpen = false
+                        if i == 5 { model.settingsOpen = true } else if i == 7 { model.switchOpen = true } else { model.selectMenu(i) }
+                    },
+                    onBack: { model.gridOpen = false }
+                )
             } else {
                 PetScreen(screen: model.screen, onTap: model.tapLcd, onBack: model.back)
             }

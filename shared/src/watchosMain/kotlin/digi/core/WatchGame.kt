@@ -35,6 +35,22 @@ class WatchGame(speciesJson: String, sprites: NSData, systemSpritesJson: String,
 
     /** Cue names since the last call (BUTTON, ALARM, …) for haptics/sound on the Swift side */
     fun drainCueNames(): List<String> = device.drainCues().map { it.name }
+
+    /** Pixel-font rows for [text] ('#' = dot), same 5×7 font as Wear OS, for SwiftUI to draw */
+    fun dotRows(text: String): List<String> = (0 until DotFont.H).map { r ->
+        text.map { ch -> DotFont.glyph(ch)[r] }.joinToString(".")
+    }
+
+    /** Next notification time in epoch ms, or 0 if nothing is coming (avoids optional boxing in Swift) */
+    fun nextAlertMillis(nowMillis: Long): Long = device.nextAlertAtMillis(nowMillis) ?: 0L
+
+    /** Notes of the sound for a cue name: flat [hz, ms, hz, ms, …] */
+    fun toneFor(cueName: String): List<Int> =
+        Cue.entries.firstOrNull { it.name == cueName }?.let { cue -> Chiptune.notes(cue).flatMap { listOf(it.hz, it.ms) } } ?: emptyList()
+
+    /** The most important of several cue names (same order as vibration) */
+    fun topCue(names: List<String>): String? =
+        names.mapNotNull { n -> Cue.entries.firstOrNull { it.name == n } }.maxByOrNull { Chiptune.priority(it) }?.name
 }
 
 /** Local hour on the watch, for bedtime rules */

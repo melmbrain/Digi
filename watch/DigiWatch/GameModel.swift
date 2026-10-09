@@ -6,6 +6,8 @@ import WatchKit
 final class GameModel: ObservableObject {
     @Published private(set) var screen: Screen
     @Published var gridOpen = false
+    @Published var settingsOpen = false
+    @Published var switchOpen = false
 
     private let game: WatchGame
     private var device: Digivice { game.device }
@@ -87,6 +89,46 @@ final class GameModel: ObservableObject {
         gridOpen = false
         device.selectMenu(index: index, nowMillis: GameModel.now())
         after()
+    }
+
+    func submitBarcode(_ code: String) {
+        device.submitBarcode(code: code, nowMillis: GameModel.now())
+        after()
+    }
+
+    func cancelPrompt() {
+        device.back(nowMillis: GameModel.now())
+        after()
+    }
+
+    // ── Pet switching ──
+
+    var slots: [SlotSummary] { device.slots() }
+    var canAddPet: Bool { Int(device.save.pets.count) < Int(SaveGame.companion.MAX_PETS) }
+
+    func switchTo(_ id: String) {
+        device.switchTo(id: id, nowMillis: GameModel.now())
+        after()
+    }
+
+    func addPet() {
+        _ = device.addPet(nowMillis: GameModel.now())
+        after()
+    }
+
+    func releasePet(_ id: String) {
+        device.releasePet(id: id, nowMillis: GameModel.now())
+        after()
+    }
+
+    // ── Settings (saved immediately) ──
+
+    var settings: Settings { device.save.settings }
+
+    func applySetting(_ change: (Settings) -> Void) {
+        change(device.save.settings)
+        save()
+        objectWillChange.send()
     }
 
     // ── Haptics ──

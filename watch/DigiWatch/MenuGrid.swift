@@ -26,7 +26,7 @@ struct MenuGrid: View {
     @ViewBuilder
     private func cell(_ i: Int) -> some View {
         Button {
-            if i == 8 { onBack() } else if i == 5 || i == 7 { /* coming soon on Apple Watch */ } else { onSelect(Int32(i)) }
+            if i == 8 { onBack() } else { onSelect(Int32(i)) }
         } label: {
             ZStack {
                 Circle().fill(Palette.panel)
