@@ -451,7 +451,7 @@ private fun PetScreen(
 private fun SlotDots(screen: Screen, onTap: () -> Unit) {
     Row(
         Modifier
-            .size(width = 72.dp, height = 24.dp)
+            .size(width = 96.dp, height = 24.dp)
             .pointerInput(Unit) { detectTapGestures { onTap() } },
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -463,6 +463,10 @@ private fun SlotDots(screen: Screen, onTap: () -> Unit) {
                 else -> Palette.dotOff
             }
             Box(Modifier.padding(horizontal = 3.dp).size(if (b.current) 8.dp else 6.dp).background(color, CircleShape))
+        }
+        // Wild opponents collected while walking (Battle menu → WILD)
+        if (screen.encounters > 0) {
+            DotText("!${screen.encounters}", Palette.alert, dot = 1.5.dp, modifier = Modifier.padding(start = 6.dp))
         }
     }
 }

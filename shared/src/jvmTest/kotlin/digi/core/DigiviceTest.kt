@@ -677,47 +677,68 @@ class DigiviceTest {
     }
 
     @Test
-    fun pedometerEncounterAfterEnoughSteps() {
-        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; dp = 20 })
+    fun pedometerEncountersCollectInAList() {
+        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000 })
         d.addSteps(Digivice.ENCOUNTER_STEPS_MIN - 1L, t0 + 100)
-        assertFalse(d.save.encounterPending, "not enough steps yet")
-        assertTrue(d.screen.idle)
-        d.addSteps(Digivice.ENCOUNTER_STEPS_MAX.toLong(), t0 + 200)
+        d.tick(t0 + 100)
+        assertTrue(d.save.encounters.isEmpty(), "not enough steps yet")
+        d.addSteps(3L * Digivice.ENCOUNTER_STEPS_MAX, t0 + 200)
         d.tick(t0 + 200)
-        // The encounter shows up right away on the home screen
-        assertFalse(d.save.encounterPending)
-        assertFalse(d.screen.idle, "encounter on screen")
-        assertTrue(Cue.ALARM in d.drainCues())
-        assertFrame(Expect.place(sys("battle"), 0), d.screen.lcd, "BATTLE banner first")
-        // Accept: READY -> COUNT (taps) -> battle against the wild opponent, results recorded
-        d.press(Button.B, t0 + 1_000)
-        for (k in 0 until 4) d.shake(t0 + 1_000 + 3_500 + k * 200L)
-        d.tick(t0 + 1_000 + 7_000)
-        d.tick(t0 + 1_000 + 7_100)
-        assertEquals(1, d.slot.pet.battleTotal)
-        assertEquals(18, d.slot.pet.dp, "costs DP like a barcode battle")
-        assertTrue(d.save.seen.isNotEmpty(), "the opponent goes in the dex")
+        assertTrue(d.save.encounters.size >= 3, "one per distance walked: ${d.save.encounters}")
+        assertTrue(d.save.encounters.all { data.species(it).stage == 4 }, "same stage as the pet (Champion)")
+        assertEquals(d.save.encounters.size, d.screen.encounters, "home screen badge")
+        assertTrue(d.screen.idle, "collected: nothing pops up")
+        d.addSteps(100L * Digivice.ENCOUNTER_STEPS_MAX, t0 + 300)
+        assertEquals(SaveGame.MAX_ENCOUNTERS, d.save.encounters.size, "capped")
+    }
+
+    private fun openWild(d: Digivice, at: Long) {
+        d.selectMenu(3, at)
+        d.press(Button.A, at + 100)
+        d.press(Button.A, at + 200) // 3rd page: WILD
+        d.press(Button.B, at + 300)
     }
 
     @Test
-    fun pedometerEncounterWaitsUntilThePetCanBattleAndRunsAwayIfIgnored() {
-        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; lightOn = false })
-        d.addSteps(Digivice.ENCOUNTER_STEPS_MAX.toLong(), t0 + 100)
-        assertTrue(d.save.encounterPending, "lights off: it waits")
-        d.slot.pet.lightOn = true
-        d.tick(t0 + 200)
-        assertFalse(d.save.encounterPending)
-        assertFalse(d.screen.idle)
-        d.tick(t0 + 200 + Digivice.ENCOUNTER_TIMEOUT_MS)
-        assertTrue(d.screen.idle, "ignored for a minute: it runs away")
+    fun wildListShowsTheOpponentsAndYouPickOne() {
+        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; dp = 40 })
+        d.save.encounters += listOf(7, 8, 6)
+        openWild(d, t0 + 100)
+        assertEquals("WILD 1/3", d.screen.title)
+        fun withArrows(n: Int) = Expect.or(
+            Expect.place(spr(n, SpriteKind.MOVE0), 8),
+            Expect.place(sys("arrow"), 24, 4),
+            Expect.place(sys("arrow"), -8, 4, mirror = true),
+        )
+        assertFrame(withArrows(7), d.screen.lcd, "first opponent")
+        d.choose(Scenes.PICK_NEXT, t0 + 600)
+        assertEquals("WILD 2/3", d.screen.title)
+        assertFrame(withArrows(8), d.screen.lcd, "next opponent")
+        d.choose(Scenes.PICK_OK, t0 + 700) // fight Meramon
+        assertEquals(listOf(7, 6), d.save.encounters, "picked one leaves the list")
+        assertNull(d.screen.title)
+        d.tick(t0 + 700 + 7_000)
+        assertEquals(1, d.slot.pet.battleTotal)
+        assertTrue(8 in d.save.seen)
+        // Battle animation over → back to the list
+        var t = t0 + 700 + 7_000
+        while (d.screen.title == null && t < t0 + 60_000) { t += 250; d.tick(t) }
+        assertEquals("WILD 1/2", d.screen.title)
+    }
+
+    @Test
+    fun wildListBackAndEmpty() {
+        val d = device(greymon().apply { hungerTimer = 1_000_000; strengthTimer = 1_000_000; dp = 40 })
+        openWild(d, t0 + 100)
+        d.tick(t0 + 10_000)
+        assertNull(d.screen.title, "nothing collected: refused")
         assertEquals(0, d.slot.pet.battleTotal)
-        // Back also runs away
-        d.addSteps(Digivice.ENCOUNTER_STEPS_MAX.toLong(), t0 + 70_000)
-        d.tick(t0 + 70_000)
-        assertFalse(d.screen.idle)
-        d.back(t0 + 70_100)
+        d.save.encounters += 7
+        openWild(d, t0 + 20_000)
+        assertEquals("WILD 1/1", d.screen.title)
+        d.back(t0 + 20_500)
         assertTrue(d.screen.idle)
-        assertEquals(0, d.slot.pet.battleTotal)
+        assertEquals(listOf(7), d.save.encounters, "backing out keeps them")
     }
 
     @Test

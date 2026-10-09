@@ -309,13 +309,21 @@ internal class Scenes(private val data: GameData) {
 
     fun full(name: String): Dots = Dots().enter(-8, sys(name))
 
-    /** New: pedometer random encounter — "BATTLE" and the wild opponent take turns every 500 ms until you accept */
-    fun encounter(opponent: Int, elapsed: Long): Dots = Dots().apply {
-        if ((elapsed / Motion.DELAY_MS) % 2 == 0L) {
-            enter(-8, sys("battle"))
-            closeBannerTop()
-        } else {
-            enter(0, spr(opponent, SpriteKind.MOVE0))
+    /**
+     * New: Battle menu page 3, "WILD" with the number of waiting encounters (dot font, arrow like the other menu pages).
+     * 2-line menus put the arrow on the selected line; this page has one item, so the arrow sits on the first line.
+     */
+    fun wildMenu(count: Int): Dots = Dots().apply {
+        add(-8, 0, sys("arrow"))
+        text("WILD", 0, 0)
+        text("x$count", 4, 9)
+    }
+
+    /** Dot-font text at original column [x] (LCD column x+8), row [y] */
+    private fun Dots.text(s: String, x: Int, y: Int) {
+        s.forEachIndexed { i, ch ->
+            val g = DotFont.glyph(ch)
+            for (r in 0 until DotFont.H) for (c in 0 until DotFont.W) if (g[r][c] == '#') put(y + r, x + i * (DotFont.W + 1) + c)
         }
     }
 

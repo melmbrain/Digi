@@ -100,8 +100,8 @@ class Digivice(
         data class Memories(val list: List<Int>, val cursor: Int) : Mode
         data class MemoryAction(val species: Int, val cursor: Int) : Mode
         data class EggSelect(val cursor: Int) : Mode
-        /** Pedometer random encounter waiting for you to accept (tap) or run (back) */
-        data class Encounter(val opponent: Int, val start: Long) : Mode
+        /** Pedometer encounters to pick from (Battle menu → WILD); [cursor] indexes [SaveGame.encounters] */
+        data class Wild(val cursor: Int) : Mode
         class Playing(val anim: Anim, val start: Long, val next: (Long) -> Mode) : Mode {
             var cueIndex = 0
         }
@@ -285,6 +285,10 @@ class Digivice(
                 when (m) {
                     is Mode.Partners -> mode = m.copy(cursor = (m.cursor + m.options.size - 1) % m.options.size)
                     is Mode.Memories -> mode = m.copy(cursor = (m.cursor + m.list.size - 1) % m.list.size)
+                    is Mode.Wild -> {
+                        val n = save.encounters.size.coerceAtLeast(1)
+                        mode = Mode.Wild((m.cursor + n - 1) % n)
+                    }
                     is Mode.EggSelect -> {
                         val n = Lifecycle.eggChoices(save).size
                         mode = Mode.EggSelect((m.cursor + n - 1) % n)
@@ -433,11 +437,6 @@ class Digivice(
                 finishReady(m, m.start + READY_MS + COUNT_MS)
                 continue
             }
-            // An encounter nobody answers runs away (no penalty)
-            if (m is Mode.Encounter && now - m.start >= ENCOUNTER_TIMEOUT_MS) {
-                mode = Mode.Idle
-                continue
-            }
             val q = pending.firstOrNull()
             if (q != null && (q.interrupt || m == Mode.Idle) && !p.dying) {
                 pending.removeFirst()
@@ -482,13 +481,12 @@ class Digivice(
             icon = null
         }
 
-        maybeStartEncounter(now)
     }
 
     private fun isTimeoutable(m: Mode): Boolean = when (m) {
         Mode.Idle -> icon != null
         is Mode.Status, is Mode.Feed, is Mode.Train, is Mode.Gauge, is Mode.BattleMenu, is Mode.Partners,
-        is Mode.Clean, is Mode.Light, is Mode.Memories, is Mode.MemoryAction -> true
+        is Mode.Clean, is Mode.Light, is Mode.Memories, is Mode.MemoryAction, is Mode.Wild -> true
         else -> false
     }
 
@@ -562,8 +560,9 @@ class Digivice(
             is Mode.Feed -> { feedCursor = (m.cursor + 1) % 4; mode = Mode.Feed(feedCursor) }
             is Mode.Train -> mode = Mode.Train((m.cursor + 1) % 3)
             is Mode.Gauge -> stopGauge(m, now)
-            is Mode.Ready, is Mode.AwaitBarcode, is Mode.Encounter -> Unit
-            is Mode.BattleMenu -> mode = Mode.BattleMenu((m.cursor + 1) % 2)
+            is Mode.Ready, is Mode.AwaitBarcode -> Unit
+            is Mode.Wild -> mode = Mode.Wild((m.cursor + 1) % save.encounters.size.coerceAtLeast(1))
+            is Mode.BattleMenu -> mode = Mode.BattleMenu((m.cursor + 1) % 3)
             is Mode.Partners -> mode = m.copy(cursor = (m.cursor + 1) % m.options.size)
             is Mode.Clean -> { cleanCursor = (m.cursor + 1) % 2; mode = Mode.Clean(cleanCursor) }
             is Mode.Light -> mode = Mode.Light((m.cursor + 1) % 2)
@@ -590,7 +589,11 @@ class Digivice(
             is Mode.Train -> train(m.cursor, now)
             is Mode.Gauge -> stopGauge(m, now)
             is Mode.Ready, is Mode.AwaitBarcode -> Unit
-            is Mode.Encounter -> startReady(Purpose.Encounter(m.opponent), now)
+            is Mode.Wild -> {
+                // Fight this one: it leaves the list
+                val opponent = save.encounters.removeAt(m.cursor.coerceIn(0, save.encounters.lastIndex))
+                startReady(Purpose.Encounter(opponent), now)
+            }
             is Mode.BattleMenu -> battleMenu(m.cursor, now)
             is Mode.Partners -> partner(m, now)
             is Mode.Clean -> if (m.cursor == 0) clean(now) else mode = Mode.Light(0)
@@ -694,37 +697,31 @@ class Digivice(
     // ── Pedometer (new) ─────────────────────────────────
 
     /**
-     * Steps walked since the last call. Every few hundred steps ([ENCOUNTER_STEPS_MIN]..[ENCOUNTER_STEPS_MAX]) a random
-     * encounter becomes due; it shows up on the home screen once the current pet can battle (at most one waits at a time).
+     * Steps walked since the last call. Every few hundred steps ([ENCOUNTER_STEPS_MIN]..[ENCOUNTER_STEPS_MAX]) a wild opponent
+     * (same stage as the current pet; Rookie if it's younger) joins the list, up to [SaveGame.MAX_ENCOUNTERS].
+     * They don't interrupt: Battle menu → WILD shows them and you pick which to fight.
      */
     fun addSteps(steps: Long, nowMillis: Long) {
         if (steps <= 0) return
         update(nowMillis)
         if (save.stepsToEncounter <= 0) save.stepsToEncounter = nextEncounterDistance()
-        val left = save.stepsToEncounter - steps.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
-        if (left <= 0) {
-            save.encounterPending = true
+        val stage = pet.stage.coerceIn(3, 6) // Rookie..Mega
+        var left = steps
+        while (left >= save.stepsToEncounter) {
+            left -= save.stepsToEncounter
+            if (save.encounters.size < SaveGame.MAX_ENCOUNTERS) Battle.encounterOpponent(data, stage, rng)?.let { save.encounters += it }
             save.stepsToEncounter = nextEncounterDistance()
-        } else {
-            save.stepsToEncounter = left
         }
-        // The next tick shows it (the UI refreshes on tick)
+        save.stepsToEncounter -= left.toInt()
+        // The next tick shows the new count (the UI refreshes on tick)
         update(nowMillis)
     }
 
     private fun nextEncounterDistance(): Int = ENCOUNTER_STEPS_MIN + rng.nextInt(ENCOUNTER_STEPS_MAX - ENCOUNTER_STEPS_MIN + 1)
 
-    /** A waiting encounter appears when the pet is on the home screen and able to battle */
-    private fun maybeStartEncounter(now: Long) {
-        if (!save.encounterPending || mode != Mode.Idle || icon != null || pending.isNotEmpty()) return
-        val p = pet
-        if (p.isEgg || p.isDead || p.dying || p.asleep || Battle.readyForPetBattle(p, data.species(p.number)) != null) return
-        save.encounterPending = false
-        val opponent = Battle.encounterOpponent(data, p.stage, rng) ?: return
-        cues += Cue.ALARM
-        lastInput = now
-        mode = Mode.Encounter(opponent, now)
-    }
+    /** WILD list: after a fight, back to the list while there are more */
+    private fun wildList(cursor: Int = 0): Mode =
+        if (save.encounters.isEmpty()) Mode.Idle else Mode.Wild(cursor.coerceIn(0, save.encounters.lastIndex))
 
     /** Original C (:4100~4120): process_stage = 0, imsi = 0, imsi2 = 0. Icon selection remains */
     private fun closeMenu() {
@@ -879,8 +876,15 @@ class Digivice(
                 }
             }
             is Purpose.Encounter -> when (val out = Battle.encounterBattle(save, p, data, pp.opponent, count, rng)) {
-                is BattleOutcome.Fought -> play(scenes.battle(p.number, pp.opponent, out.report.rounds), at)
-                else -> play(scenes.deny(p.number, p.sick, p.injured), at)
+                // Back to the WILD list while there are more (and the pet can still fight)
+                is BattleOutcome.Fought -> play(scenes.battle(p.number, pp.opponent, out.report.rounds), at) { end ->
+                    lastInput = end // the list's menu timeout starts again
+                    if (Battle.readyForPetBattle(pet, data.species(pet.number)) == null) wildList() else Mode.Idle
+                }
+                else -> {
+                    save.encounters.add(0, pp.opponent) // couldn't fight: it stays on the list
+                    play(scenes.deny(p.number, p.sick, p.injured), at)
+                }
             }
         }
     }
@@ -892,6 +896,11 @@ class Digivice(
         Care.wakeIfAsleep(p) // original: wake if asleep + care mistake
         if (p.injured || p.dp < 1 || !sp.battle) {
             play(scenes.deny(p.number, p.sick, p.injured), now)
+            return
+        }
+        if (cursor == 2) {
+            // New: WILD — the opponents met while walking; pick one to fight
+            if (save.encounters.isEmpty()) play(scenes.deny(p.number, p.sick, p.injured), now) else mode = Mode.Wild(0)
             return
         }
         val others = save.pets.filter { it.id != slotId && !it.pet.isEgg && !it.pet.isDead }
@@ -972,8 +981,8 @@ class Digivice(
             is Mode.Gauge -> scenes.gauge(gaugeValue(m, now)).frame()
             is Mode.Ready -> scenes.ready(now - m.start >= READY_MS).frame()
             is Mode.AwaitBarcode -> scenes.search().frame()
-            is Mode.Encounter -> scenes.encounter(m.opponent, now - m.start).frame()
-            is Mode.BattleMenu -> scenes.twoLineMenu("BJ", m.cursor).frame()
+            is Mode.Wild -> scenes.pick(save.encounters[m.cursor.coerceIn(0, save.encounters.lastIndex)], save.encounters.size > 1).frame()
+            is Mode.BattleMenu -> if (m.cursor < 2) scenes.twoLineMenu("BJ", m.cursor).frame() else scenes.wildMenu(save.encounters.size).frame()
             is Mode.Partners -> scenes.pick(m.options[m.cursor].number, m.options.size > 1).frame()
             is Mode.Clean -> scenes.twoLineMenu("TL", m.cursor).frame()
             is Mode.Light -> scenes.lightMenu(m.cursor).frame()
@@ -995,7 +1004,12 @@ class Digivice(
                 else -> null
             },
             tap = tapInfo(now),
-            title = if (m is Mode.Partners && !m.jogress) "VS" else null,
+            title = when {
+                m is Mode.Partners && !m.jogress -> "VS"
+                m is Mode.Wild -> "WILD ${m.cursor + 1}/${save.encounters.size}"
+                else -> null
+            },
+            encounters = save.encounters.size,
             slots = save.pets.map { SlotBadge(it.id == slotId, calling(it.pet)) },
         )
         val changed = next != screen
@@ -1067,8 +1081,6 @@ class Digivice(
         const val ENCOUNTER_STEPS_MIN = 400
         const val ENCOUNTER_STEPS_MAX = 1_200
 
-        /** An unanswered encounter runs away after this long */
-        const val ENCOUNTER_TIMEOUT_MS = 60_000L
 
         /** Speed hack: game seconds per real second while C is held (5 game minutes per second) */
         const val SPEED_HACK_RATE = 300L
@@ -1160,6 +1172,8 @@ data class Screen(
     val prompt: Prompt? = null,
     /** Tap count/time remaining in a tap window. null outside tap windows */
     val tap: TapInfo? = null,
+    /** Pedometer encounters waiting (home screen badge) */
+    val encounters: Int = 0,
     /** Short heading shown above the LCD in place of the slot dots (e.g. "VS" when picking a battle partner) */
     val title: String? = null,
     /** Pets being raised (save order): whether currently viewed, whether calling — for the dot indicators on top */

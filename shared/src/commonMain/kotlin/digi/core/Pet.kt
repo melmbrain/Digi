@@ -169,11 +169,12 @@ data class SaveGame(
     var stepCounterLast: Long = -1,
     /** Pedometer: steps left until the next random encounter (0 = pick a new distance) */
     var stepsToEncounter: Int = 0,
-    /** Pedometer: a random encounter is waiting; it shows up once the current pet is able to battle */
-    var encounterPending: Boolean = false,
+    /** Pedometer: wild opponents met while walking (species numbers), waiting in Battle menu → WILD to be picked, up to [MAX_ENCOUNTERS] */
+    val encounters: MutableList<Int> = mutableListOf(),
 ) {
     companion object {
         const val MAX_PETS = 3
+        const val MAX_ENCOUNTERS = 9
     }
 }
 
