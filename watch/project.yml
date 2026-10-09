@@ -1,0 +1,47 @@
+# Apple Watch app (SwiftUI) — generated into an Xcode project by XcodeGen on the macOS CI runner:
+#   ./gradlew :shared:assembleDigiCoreReleaseXCFramework && cd watch && xcodegen generate
+# The game core is the shared Kotlin module (DigiCore.xcframework), same as the Wear OS app.
+name: DigiWatch
+options:
+  bundleIdPrefix: com.melmbrain.digi
+  deploymentTarget:
+    watchOS: "10.0"
+settings:
+  base:
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  DigiWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: DigiWatch
+      # Game data, shared with Wear OS
+      - path: ../assets/species.json
+        buildPhase: resources
+      - path: ../assets/sprites.bin
+        buildPhase: resources
+      - path: ../assets/system_sprites.json
+        buildPhase: resources
+    dependencies:
+      # Static framework: linked, not embedded
+      - framework: ../shared/build/XCFrameworks/release/DigiCore.xcframework
+        embed: false
+    info:
+      path: DigiWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Digi
+        # Standalone watch app (no iPhone app); TestFlight install fails without WKWatchOnly
+        WKApplication: true
+        WKWatchOnly: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.melmbrain.digi.watchkitapp
+        INFOPLIST_KEY_CFBundleDisplayName: Digi
+schemes:
+  DigiWatch:
+    build:
+      targets:
+        DigiWatch: all

@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
+
 plugins {
     kotlin("multiplatform")
     kotlin("plugin.serialization")
@@ -13,11 +15,14 @@ kotlin {
     // Wear OS
     androidTarget()
 
-    // Apple Watch: Series 4~8 (arm64_32), Series 9+ (arm64), simulator
+    // Apple Watch: Series 4~8 (arm64_32), Series 9+ on watchOS 26 (arm64), simulator.
+    // Packed as one XCFramework for the SwiftUI app: ./gradlew :shared:assembleDigiCoreReleaseXCFramework (macOS only)
+    val xcf = XCFramework("DigiCore")
     listOf(watchosArm64(), watchosDeviceArm64(), watchosSimulatorArm64()).forEach {
         it.binaries.framework {
             baseName = "DigiCore"
             isStatic = true
+            xcf.add(this)
         }
     }
 

@@ -346,3 +346,11 @@ Build: `JAVA_HOME=C:\Users\josh2\.digi-tools\jdk21 ./gradlew :shared:jvmTest`
 - **All on-screen text in English + dot font** (user decision): settings (SETTINGS / MENU TIMEOUT / THEME / VIBRATION / ALERTS / ON·OFF / 10S), switch "+ NEW EGG", tap count·seconds remaining, system names (Digi status, Open Digi, Digi Digivice). Dot font data moved to `shared/.../DotFont.kt`, shared by the app and the watch face
 - Watch face clock also uses the dot font: WFF `BitmapFonts` (0~9, colon PNGs, `dot` for the active screen / `dotdim` for always-on)
 - When the template changes (app update), clear the watch face cache and rebuild·replace it for the current pet's species (detected via CRC)
+
+## 10. Apple Watch (started)
+
+- No Mac: build on GitHub Actions `macos-26` (manual `workflow_dispatch`, `.github/workflows/watchos.yml`), TestFlight later (needs Apple Developer Program + the paired iPhone's TestFlight app).
+- Kotlin 2.2.21 (first version compatible with Xcode 26, required for App Store uploads since 2026-04). `shared` builds `DigiCore.xcframework` for `watchosArm64` (S4–S8), `watchosDeviceArm64` (S9+ on watchOS 26) and `watchosSimulatorArm64`; `./gradlew :shared:assembleDigiCoreReleaseXCFramework` (macOS only; skipped on Windows).
+- `shared/src/watchosMain/.../WatchGame.kt`: Swift entry point (assets as String/NSData, save JSON in/out, cue names, `appleClock`).
+- `watch/project.yml` (XcodeGen, single-target watch-only app, `WKWatchOnly`), SwiftUI sources in `watch/DigiWatch/`: LCD canvas with cell taps, 3×3 menu with the original icons, crown = A, back key, haptics per cue, autosave. Not yet: settings, pet switching, barcode pad, WidgetKit complications, notifications, CMPedometer, sound.
+- CI v1: XCFramework → xcodegen → simulator build (no signing) → launch → screenshot artifact.
