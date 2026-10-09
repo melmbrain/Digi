@@ -694,6 +694,37 @@ class Digivice(
         }
     }
 
+    // ── Call notifications (new) ────────────────────────
+
+    /**
+     * When the next thing worth a notification happens to any pet (call, near death, poop, sickness), in real epoch ms,
+     * assuming nobody touches the watch until then; null if nothing within [ALERT_HORIZON_SECONDS].
+     * Original rules: calls at night count too, so they're notified too.
+     */
+    fun nextAlertAtMillis(nowMillis: Long): Long? {
+        update(nowMillis)
+        return save.pets.mapNotNull { s ->
+            Engine.predictNotifications(s, save, clock, data, evolution, ALERT_HORIZON_SECONDS)
+                .map { (it.atEpoch - s.clockOffsetSeconds) * 1000 }
+                .firstOrNull { it > nowMillis }
+        }.minOrNull()
+    }
+
+    /** What needs attention right now, one line per pet ("アグモン: hungry"), for the notification text */
+    fun alertLines(): List<String> = save.pets.mapNotNull { s ->
+        val p = s.pet
+        if (p.isDead || (p.isEgg && p.life == 0L)) return@mapNotNull null
+        val needs = buildList {
+            if (p.dying) add("dying!")
+            if (p.alarmHungerActive) add("hungry")
+            if (p.alarmStrengthActive) add("weak")
+            if (p.alarmSleepActive) add("lights off")
+            if (p.sick) add("sick")
+            if (p.poop > 0) add("poop")
+        }
+        if (needs.isEmpty()) null else "${data.species(p.number).name}: ${needs.joinToString(", ")}"
+    }
+
     // ── Pedometer (new) ─────────────────────────────────
 
     /**
@@ -1076,6 +1107,9 @@ class Digivice(
         const val COUNT_MS = 4_000L
         /** Events older than this are skipped without animation */
         const val LIVE_MS = 5_000L
+
+        /** How far ahead the next notification is looked for (the schedule is refreshed every time the app or complication runs) */
+        const val ALERT_HORIZON_SECONDS = 12L * 3600
 
         /** Pedometer: steps between random encounters (picked at random in this range) */
         const val ENCOUNTER_STEPS_MIN = 400

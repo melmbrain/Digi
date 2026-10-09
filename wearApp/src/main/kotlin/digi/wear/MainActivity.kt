@@ -107,6 +107,10 @@ class MainActivity : ComponentActivity() {
         val ask = buildList {
             if (facePush.supported && !facePush.canActivate()) add(FacePush.PERMISSION_SET_ACTIVE)
             if (steps.available && !steps.permitted()) add(android.Manifest.permission.ACTIVITY_RECOGNITION)
+            // - notifications for calls while the app is closed
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                add(android.Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
         if (ask.isNotEmpty()) {
             registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
@@ -121,6 +125,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         visible = true
         steps.start()
+        AlertScheduler.cancel(this)
     }
 
     override fun onPause() {
@@ -128,6 +133,7 @@ class MainActivity : ComponentActivity() {
         visible = false
         steps.stop()
         store.save(device.save)
+        AlertScheduler.schedule(this, device)
     }
 
     companion object {
@@ -196,9 +202,12 @@ private fun DigiviceApp(device: Digivice, persist: () -> Unit, facePush: FacePus
     }
     val focus = remember { FocusRequester() }
     val haptics = rememberHaptics()
-    // If vibration is disabled in settings, just drop the cue
+    val sounds = rememberSoundFx()
+    // Vibration and sound each follow their setting; cues are dropped when off
     fun buzz(cues: List<digi.core.Cue>) {
+        if (cues.isEmpty()) return
         if (device.save.settings.haptics) haptics.play(cues)
+        if (device.save.settings.sound) sounds.play(cues)
     }
     val settingsScroll = rememberScrollState()
     val settingsCrown = remember { CrownRelay() }

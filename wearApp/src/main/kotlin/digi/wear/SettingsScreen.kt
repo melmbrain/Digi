@@ -72,6 +72,7 @@ fun SettingsScreen(settings: Settings, scroll: ScrollState, crown: CrownRelay, o
     var timeout by remember { mutableIntStateOf(settings.menuTimeoutSeconds) }
     var theme by remember { mutableIntStateOf(settings.theme) }
     var haptics by remember { mutableStateOf(settings.haptics) }
+    var sound by remember { mutableStateOf(settings.sound) }
     var alarms by remember { mutableStateOf(settings.alarms) }
     var hack by remember { mutableStateOf(settings.speedHack) }
     val buzz = rememberHaptics()
@@ -224,6 +225,7 @@ fun SettingsScreen(settings: Settings, scroll: ScrollState, crown: CrownRelay, o
         }
 
         // Vibration / notifications
+        Item("SOUND") { Toggle(sound) { settings.sound = !sound; sound = settings.sound; onChanged() } }
         Item("VIBRATION") { Toggle(haptics) { settings.haptics = !haptics; haptics = settings.haptics; onChanged() } }
         Item("ALERTS") { Toggle(alarms) { settings.alarms = !alarms; alarms = settings.alarms; onChanged() } }
 

@@ -23,7 +23,9 @@ import digi.core.Digivice
 import digi.core.Rng
 import digi.core.SlotSummary
 import digi.core.Sprite
+import digi.wear.AlertScheduler
 import digi.wear.MainActivity
+import digi.wear.loadDevice
 import digi.wear.face.FacePush
 import kotlinx.coroutines.withTimeoutOrNull
 import digi.wear.SaveStore
@@ -50,6 +52,8 @@ class StatusComplicationService : SuspendingComplicationDataSourceService() {
             describe(slots),
         )
         syncFace(device)
+        // Keep the call-notification alarm fresh too (cheap; the app also does it when it goes away)
+        if (!MainActivity.visible) AlertScheduler.schedule(this, device)
         return result
     }
 
@@ -94,12 +98,6 @@ class OpenAppComplicationService : SuspendingComplicationDataSourceService() {
 
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? =
         if (request.complicationType == ComplicationType.SMALL_IMAGE) image(this, clear, clear, "Open Digi") else null
-}
-
-private fun loadDevice(context: Context): Digivice {
-    val save = SaveStore(context.filesDir).loadOrNew(System.currentTimeMillis() / 1000)
-    val start = save.pets.firstOrNull { it.id == save.currentSlotId } ?: save.pets.first()
-    return Digivice(save, start.id, context.loadGameData(), systemClock, Rng.of()).also { it.tick(System.currentTimeMillis()) }
 }
 
 private fun image(context: Context, bitmap: Bitmap, ambient: Bitmap, description: String): ComplicationData {

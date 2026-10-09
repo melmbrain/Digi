@@ -742,6 +742,26 @@ class DigiviceTest {
     }
 
     @Test
+    fun nextAlertIsTheNextCallAndLinesSayWhatsNeeded() {
+        // Hunger runs out in 100 s → the call starts then
+        val d = device(greymon().apply { hunger = 0; hungerTimer = 100; strengthTimer = 1_000_000 })
+        val at = assertNotNull(d.nextAlertAtMillis(t0 + 1_000))
+        assertTrue(at in t0 + 90_000..t0 + 110_000, "around 100 s from the start: ${at - t0}")
+        assertTrue(d.alertLines().isEmpty(), "nothing yet")
+        d.tick(at + 1_000)
+        assertEquals(listOf("${data.species(56).name}: hungry"), d.alertLines())
+    }
+
+    @Test
+    fun nextAlertFollowsAPetsClockOffset() {
+        val d = device(greymon().apply { hunger = 0; hungerTimer = 100; strengthTimer = 1_000_000 })
+        d.slot.clockOffsetSeconds = 3_600
+        d.slot.simulatedUntilEpoch += 3_600
+        val at = assertNotNull(d.nextAlertAtMillis(t0 + 1_000))
+        assertTrue(at in t0 + 90_000..t0 + 110_000, "still ~100 real seconds away: ${at - t0}")
+    }
+
+    @Test
     fun encounterOpponentIsSameStageAndBattleCapable() {
         val rng = Rng.of(Random(3))
         repeat(50) {
