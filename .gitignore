@@ -25,3 +25,6 @@ watch/DigiPhone/Info.plist
 dist/
 watch/DigiWidgets/Info.plist
 watch/*/*.entitlements
+
+# Locally downloaded third-party sources (not part of this project)
+pymobiledevice3-*/
