@@ -64,15 +64,24 @@ jobs:
             cp -R Release-iphoneos/DigiPhone.app Payload/
             mkdir -p Payload/DigiPhone.app/Watch
             cp -R Release-watchos/DigiWatch.app Payload/DigiPhone.app/Watch/
-            BIN=Payload/DigiPhone.app/Watch/DigiWatch.app/DigiWatch
-            lipo "$BIN" -thin "$ARCH" -output "$BIN.thin" && mv "$BIN.thin" "$BIN"
-            lipo -info "$BIN"
+            WATCH=Payload/DigiPhone.app/Watch/DigiWatch.app
+            # Thin the watch app and its embedded extensions (widgets) to one CPU
+            for BIN in "$WATCH/DigiWatch" "$WATCH"/PlugIns/*.appex/*; do
+              [ -f "$BIN" ] && lipo -info "$BIN" >/dev/null 2>&1 || continue
+              if lipo "$BIN" -verify_arch "$ARCH" 2>/dev/null && [ "$(lipo -archs "$BIN" | wc -w)" -gt 1 ]; then
+                lipo "$BIN" -thin "$ARCH" -output "$BIN.thin" && mv "$BIN.thin" "$BIN"
+              fi
+              lipo -info "$BIN"
+            done
             # Companion mode: installed through the iPhone instead of watch-only
             PLIST=Payload/DigiPhone.app/Watch/DigiWatch.app/Info.plist
             /usr/libexec/PlistBuddy -c "Delete :WKWatchOnly" "$PLIST" || true
             /usr/libexec/PlistBuddy -c "Add :WKCompanionAppBundleIdentifier string com.melmbrain.digi" "$PLIST"
             # Ad-hoc signatures (inner first) so the sideloading tool has signature slots to replace
-            codesign --force --sign - --timestamp=none Payload/DigiPhone.app/Watch/DigiWatch.app
+            for APPEX in "$WATCH"/PlugIns/*.appex; do
+              [ -d "$APPEX" ] && codesign --force --sign - --timestamp=none "$APPEX"
+            done
+            codesign --force --sign - --timestamp=none "$WATCH"
             codesign --force --sign - --timestamp=none Payload/DigiPhone.app
             zip -qry "$GITHUB_WORKSPACE/out/Digi-watch-$ARCH.ipa" Payload
           done
